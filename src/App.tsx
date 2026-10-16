@@ -7,6 +7,7 @@ import { Layout } from './components/layout'
 import { PrivateRoute } from './components/routes'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { AppointmentNotifications } from './components/AppointmentNotifications'
+import { BirthdayGreetingModal } from './components/BirthdayGreetingModal'
 import { onForegroundMessage } from './lib/firebase'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -48,6 +49,7 @@ function App() {
         <BrowserRouter>
           <AuthProvider>
             <AppointmentNotifications />
+            <BirthdayGreetingModal />
             <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route path="/login" element={<Login />} />

@@ -31,6 +31,9 @@ interface AdminAppointment {
   date: string
   time: string
   status: 'pending' | 'confirmed' | 'completed' | 'cancelled'
+  totalPrice?: number
+  originalPrice?: number
+  discountReason?: 'birthday' | null
 }
 
 interface PendingReview {
@@ -73,6 +76,13 @@ function getServiceName(
 ): string {
   return typeof serviceId === 'object'
     ? serviceId.name : 'Servicio'
+}
+
+function formatPrice(price?: number | string): string {
+  if (price === undefined || price === null || price === '') return '-'
+  const num = typeof price === 'string' ? parseFloat(price) : price
+  if (isNaN(num)) return '-'
+  return `$${Math.round(num).toLocaleString('es-CO')}`
 }
 
 function StatSkeleton() {
@@ -500,6 +510,10 @@ export default function AdminDashboard() {
                   </th>
                   <th className="pb-3 text-xs uppercase
                     tracking-[0.2em] text-gold font-semibold">
+                    Total
+                  </th>
+                  <th className="pb-3 text-xs uppercase
+                    tracking-[0.2em] text-gold font-semibold">
                     Estado
                   </th>
                 </tr>
@@ -531,6 +545,23 @@ export default function AdminDashboard() {
                     <td className="py-4 pr-4 text-sm
                       text-[var(--text-secondary)]">
                       {formatDate(appt.date)} {appt.time}
+                    </td>
+                    <td className="py-4 pr-4">
+                      <div className="flex flex-wrap items-center gap-2 text-sm text-gold">
+                        {appt.discountReason === 'birthday' && appt.originalPrice !== undefined && (
+                          <span className="text-[var(--text-muted)] line-through">
+                            {formatPrice(appt.originalPrice)}
+                          </span>
+                        )}
+                        <span className="font-semibold">
+                          {formatPrice(appt.totalPrice)}
+                        </span>
+                        {appt.discountReason === 'birthday' && (
+                          <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px] font-semibold text-gold">
+                            🎂 Cumpleaños
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="py-4">
                       <span className={`rounded-full px-3 py-1

@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { X } from 'lucide-react'
 import type { Reward } from '@/types'
+import type { Resolver } from 'react-hook-form'
 
 const REWARD_TYPES = [
   { value: 'corte', label: 'Corte' },
@@ -22,11 +23,11 @@ const rewardSchema = z.object({
     'corte', 'descuento', 'bebida',
     'tratamiento', 'kit', 'perfilado'
   ]),
-  isActive: z.boolean().default(true),
-  isLoyaltyReward: z.boolean().default(false),
+  isActive: z.boolean(),
+  isLoyaltyReward: z.boolean(),
 })
 
-type RewardFormData = z.infer<typeof rewardSchema>
+type RewardFormData = z.output<typeof rewardSchema>
 
 interface RewardFormModalProps {
   isOpen: boolean
@@ -50,7 +51,7 @@ export function RewardFormModal({
     watch,
     formState: { errors },
   } = useForm<RewardFormData>({
-    resolver: zodResolver(rewardSchema),
+    resolver: zodResolver(rewardSchema) as Resolver<RewardFormData>,
     defaultValues: {
       name: '',
       description: '',

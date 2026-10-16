@@ -1,5 +1,6 @@
 import { Clock, Scissors, Check } from 'lucide-react'
 import { Button } from '@/components/ui'
+import { useBirthdayPerk } from '@/hooks/useBirthdayPerk'
 import type { Service } from '@/types'
 
 interface ServiceSelectorProps {
@@ -38,6 +39,18 @@ function getDisplayDesc(service: Service): string {
   return service.description || service.desc || ''
 }
 
+function isBirthdayEligible(
+  service: Service,
+  eligibleCategories?: string[]
+): boolean {
+  const category = service.category?.toLowerCase()
+  if (!category) return false
+  if (eligibleCategories && eligibleCategories.length > 0) {
+    return eligibleCategories.some((c) => c.toLowerCase() === category)
+  }
+  return category === 'corte'
+}
+
 export function ServiceSelector({
   services,
   selectedService,
@@ -47,6 +60,9 @@ export function ServiceSelector({
   onContinue,
   canContinue,
 }: ServiceSelectorProps) {
+  const { data: birthdayPerk } = useBirthdayPerk()
+  const birthdayAvailable = birthdayPerk?.available ?? false
+
   if (loading) {
     return (
       <section className="flex items-center justify-center py-20">
@@ -105,9 +121,16 @@ export function ServiceSelector({
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--bg-tertiary)] text-gold">
                 <Scissors size={28} />
               </div>
-              <h3 className="mt-6 text-2xl font-semibold text-[var(--text-primary)]">
-                {getDisplayName(service)}
-              </h3>
+              <div className="mt-6 flex flex-wrap items-center gap-2">
+                <h3 className="text-2xl font-semibold text-[var(--text-primary)]">
+                  {getDisplayName(service)}
+                </h3>
+                {birthdayAvailable && isBirthdayEligible(service, birthdayPerk?.eligibleCategories) && (
+                  <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-xs font-semibold text-gold">
+                    −{birthdayPerk?.discountPercent ?? 20}% hoy
+                  </span>
+                )}
+              </div>
               {getDisplayDesc(service) && (
                 <p className="mt-2 text-sm text-[var(--text-secondary)]">
                   {getDisplayDesc(service)}

@@ -1,18 +1,29 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Helmet } from 'react-helmet-async'
 import { useAuth } from '@/hooks/useAuth'
 import { Input } from '@/components/ui'
+import { BirthdayField } from '@/components/BirthdayField'
+import { daysInMonth } from '@/lib/birthday'
 import logoBersulm from '@/assets/logo-bersulm.svg'
+
+const birthdaySchema = z.object({
+  month: z.number().int().min(1).max(12),
+  day: z.number().int().min(1),
+}).refine((value) => value.day <= daysInMonth(value.month), {
+  message: 'El día no es válido para el mes seleccionado',
+  path: ['day'],
+})
 
 const registerSchema = z.object({
   name: z.string().min(2, 'Mínimo 2 caracteres'),
   email: z.string().email('Email inválido'),
   phone: z.string().min(9, 'Teléfono inválido'),
   password: z.string().min(6, 'Mínimo 6 caracteres'),
+  birthday: birthdaySchema.nullable().optional(),
 })
 
 type RegisterForm = z.infer<typeof registerSchema>
@@ -25,15 +36,25 @@ export default function Register() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
+    defaultValues: {
+      birthday: null,
+    },
   })
 
   const onSubmit = async (data: RegisterForm) => {
     setServerError('')
     try {
-      await registerUser(data)
+      const payload = {
+        ...data,
+        birthday: data.birthday && data.birthday.month && data.birthday.day
+          ? data.birthday
+          : undefined,
+      }
+      await registerUser(payload)
       navigate('/login', { replace: true })
     } catch (err) {
       setServerError(err instanceof Error ? err.message : 'Ocurrió un error al crear la cuenta')
@@ -87,6 +108,27 @@ export default function Register() {
               error={errors.phone?.message}
               {...register('phone')}
             />
+
+            <div className="space-y-2">
+              <label className="block text-sm font-medium text-[var(--text-secondary)]">
+                Cumpleaños
+              </label>
+              <Controller
+                name="birthday"
+                control={control}
+                render={({ field }) => (
+                  <BirthdayField
+                    value={field.value ?? null}
+                    onChange={field.onChange}
+                    error={errors.birthday?.message}
+                    disabled={isSubmitting}
+                  />
+                )}
+              />
+              <p className="pl-2 text-xs text-[var(--text-muted)]">
+                Opcional · recibe 20% de descuento en tu corte el día de tu cumpleaños.
+              </p>
+            </div>
 
             <Input
               label="Contraseña"

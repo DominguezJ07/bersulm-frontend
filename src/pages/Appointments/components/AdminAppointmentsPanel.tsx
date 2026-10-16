@@ -26,6 +26,9 @@ interface AdminAppointment {
   time: string
   status: 'pending' | 'confirmed' | 'completed' | 'cancelled'
   totalPrice?: number
+  originalPrice?: number
+  discountPercent?: number
+  discountReason?: 'birthday' | null
   cancelReason?: string
   createdAt?: string
 }
@@ -84,6 +87,13 @@ function getServiceName(
     return serviceId.name || 'Servicio'
   }
   return 'Servicio'
+}
+
+function formatPrice(price?: number | string): string {
+  if (price === undefined || price === null || price === '') return ''
+  const num = typeof price === 'string' ? parseFloat(price) : price
+  if (isNaN(num)) return ''
+  return `$${Math.round(num).toLocaleString('es-CO')}`
 }
 
 export function AdminAppointmentsPanel() {
@@ -335,7 +345,7 @@ export function AdminAppointmentsPanel() {
                         </p>
                       )}
 
-                      {/* Servicio, fecha y hora */}
+                      {/* Servicio, fecha, hora y precio */}
                       <div className="mt-2 flex flex-wrap
                         items-center gap-3 text-xs
                         text-[var(--text-secondary)]">
@@ -353,6 +363,21 @@ export function AdminAppointmentsPanel() {
                           <Clock size={11} className="text-gold" />
                           {appt.time}
                         </span>
+                        {appt.totalPrice !== undefined && appt.totalPrice !== null && (
+                          <span className="flex items-center gap-1.5 font-semibold text-gold">
+                            {appt.discountReason === 'birthday' && appt.originalPrice !== undefined && (
+                              <span className="font-normal text-[var(--text-muted)] line-through">
+                                {formatPrice(appt.originalPrice)}
+                              </span>
+                            )}
+                            {formatPrice(appt.totalPrice)}
+                            {appt.discountReason === 'birthday' && (
+                              <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px] font-semibold text-gold">
+                                🎂 Cumpleaños
+                              </span>
+                            )}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>

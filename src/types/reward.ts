@@ -9,6 +9,10 @@ export interface Reward {
   votes?: number
   voteCount?: number
   image?: string
+  icon?: string
+  type?: 'corte' | 'descuento' | 'bebida' | 'tratamiento' | 'kit' | 'perfilado'
+  isActive?: boolean
+  isLoyaltyReward?: boolean
 }
 
 export interface Prize {

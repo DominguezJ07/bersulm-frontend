@@ -46,11 +46,19 @@ function formatDate(dateStr: string): string {
 }
 
 function formatPrice(price?: number | string): string {
-  if (!price && price !== 0) return ''
+  if (price === undefined || price === null || price === '') return ''
   const num = typeof price === 'string'
     ? parseFloat(price) : price
   if (isNaN(num)) return ''
-  return `$${num.toLocaleString('es-CO')}`
+  return `$${Math.round(num).toLocaleString('es-CO')}`
+}
+
+function formatOriginalPrice(price?: number | string): string {
+  if (price === undefined || price === null || price === '') return ''
+  const num = typeof price === 'string'
+    ? parseFloat(price) : price
+  if (isNaN(num)) return ''
+  return `$${Math.round(num).toLocaleString('es-CO')}`
 }
 
 function isCancellable(appointment: Appointment): boolean {
@@ -495,10 +503,23 @@ export function AppointmentHistory() {
                           tracking-[0.2em] text-gold">
                           Total
                         </p>
-                        <p className="mt-2 text-sm font-bold
-                          text-gold">
-                          {formatPrice(appointment.totalPrice)}
-                        </p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          {appointment.discountReason === 'birthday' &&
+                            appointment.originalPrice !== undefined &&
+                            appointment.originalPrice !== null && (
+                            <p className="text-xs text-[var(--text-muted)] line-through">
+                              {formatOriginalPrice(appointment.originalPrice)}
+                            </p>
+                          )}
+                          <p className="text-sm font-bold text-gold">
+                            {formatPrice(appointment.totalPrice)}
+                          </p>
+                          {appointment.discountReason === 'birthday' && (
+                            <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px] font-semibold text-gold">
+                              🎂 Cumpleaños
+                            </span>
+                          )}
+                        </div>
                       </div>
                     )}
                   </div>

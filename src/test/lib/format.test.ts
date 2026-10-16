@@ -21,8 +21,8 @@ describe('formatCurrency', () => {
 })
 
 describe('formatISODate', () => {
-  it('formats date to ISO string date part', () => {
-    const date = new Date('2026-06-01')
+  it('formats local date to ISO string date part', () => {
+    const date = new Date(2026, 5, 1)
     expect(formatISODate(date)).toBe('2026-06-01')
   })
 

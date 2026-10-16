@@ -55,6 +55,7 @@ export default function Appointments() {
         selectedService={flow.selectedService}
         selectedDate={flow.selectedDate}
         selectedTime={flow.selectedTime}
+        confirmedBooking={flow.confirmedBooking}
         onReset={() => {
           flow.resetFlow()
           setActiveTab('nueva')
@@ -191,6 +192,7 @@ export default function Appointments() {
                 selectedService={flow.selectedService}
                 selectedDate={flow.selectedDate}
                 selectedTime={flow.selectedTime}
+                quote={flow.quote}
                 submitting={flow.submitting}
                 requestError={flow.requestError}
                 onBack={flow.handleBack}

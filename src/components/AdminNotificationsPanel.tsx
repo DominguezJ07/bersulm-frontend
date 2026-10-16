@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react'
-import { Bell, X, Trash2, CalendarDays, XCircle } from 'lucide-react'
+import { Bell, X, Trash2, CalendarDays, XCircle, CheckCircle } from 'lucide-react'
 import { useAdminNotifications } from '@/hooks/useAdminNotifications'
 import type { AdminNotification } from '@/hooks/useAdminNotifications'
 
@@ -38,6 +38,12 @@ const TYPE_CONFIG: Record<
     color: 'text-red-400',
     bg: 'bg-red-500/10',
     border: 'border-red-500/20',
+  },
+  completed_appointment: {
+    icon: CheckCircle,
+    color: 'text-green-400',
+    bg: 'bg-green-500/10',
+    border: 'border-green-500/20',
   },
 }
 

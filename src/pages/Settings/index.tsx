@@ -6,9 +6,12 @@ import { z } from 'zod'
 import { useAuth } from '@/hooks/useAuth'
 import { useAuthProfile } from '@/hooks/useAuthProfile'
 import { Button, Card } from '@/components/ui'
+import { BirthdayField } from '@/components/BirthdayField'
+import { formatBirthday, isValidBirthdayDay } from '@/lib/birthday'
 import toast from 'react-hot-toast'
-import { Camera, X, Eye, EyeOff } from 'lucide-react'
+import { Camera, X, Eye, EyeOff, Cake } from 'lucide-react'
 import api from '@/lib/api'
+import type { Birthday } from '@/types'
 
 const THEME_KEY = 'bersulm_theme'
 const NOTIFICATIONS_KEY = 'bersulm_notifications'
@@ -105,6 +108,9 @@ export default function Settings() {
 
   const [showEditProfile, setShowEditProfile] = useState(false)
   const [showChangePassword, setShowChangePassword] = useState(false)
+  const [showBirthdayModal, setShowBirthdayModal] = useState(false)
+  const [birthdayDraft, setBirthdayDraft] = useState<Birthday | null>(null)
+  const [birthdayError, setBirthdayError] = useState('')
 
   const [avatarPreview, setAvatarPreview] = useState<string | null>(
     user?.avatar || null
@@ -186,6 +192,13 @@ export default function Settings() {
       })
     }
   }, [showEditProfile, user, profileForm])
+
+  useEffect(() => {
+    if (showBirthdayModal) {
+      setBirthdayDraft(user?.birthday ?? null)
+      setBirthdayError('')
+    }
+  }, [showBirthdayModal, user?.birthday])
 
   useEffect(() => {
     setAvatarPreview(user?.avatar || null)
@@ -277,6 +290,34 @@ export default function Settings() {
     }
   }
 
+  const handleBirthdaySave = async () => {
+    setBirthdayError('')
+    if (!birthdayDraft || !birthdayDraft.month || !birthdayDraft.day) {
+      toast.error('Selecciona un mes y un día válidos')
+      return
+    }
+    if (!isValidBirthdayDay(birthdayDraft.month, birthdayDraft.day)) {
+      setBirthdayError('El día no es válido para el mes seleccionado')
+      return
+    }
+    try {
+      await authProfile.setBirthday(birthdayDraft)
+      setShowBirthdayModal(false)
+    } catch {
+      // el toast de error ya se muestra en la mutación
+    }
+  }
+
+  const handleBirthdayRemove = async () => {
+    setBirthdayError('')
+    try {
+      await authProfile.setBirthday(null)
+      setShowBirthdayModal(false)
+    } catch {
+      // el toast de error ya se muestra en la mutación
+    }
+  }
+
   const initials = getInitials(user?.name, user?.email)
   const roleLabel =
     user?.role === 'admin' ? 'Administrador' : 'Cliente VIP'
@@ -358,6 +399,74 @@ export default function Settings() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Cumpleaños */}
+      {showBirthdayModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
+          onClick={(e) =>
+            e.target === e.currentTarget &&
+            !authProfile.isSettingBirthday &&
+            setShowBirthdayModal(false)}
+        >
+          <div className="w-full max-w-md rounded-[24px] border border-gold/20 bg-[var(--bg-secondary)] p-8 shadow-2xl">
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <p className="text-xs uppercase tracking-[0.2em] text-gold">Mi cuenta</p>
+                <h2 className="mt-1 text-xl font-semibold text-[var(--text-primary)]">
+                  Cumpleaños
+                </h2>
+              </div>
+              <button
+                onClick={() => setShowBirthdayModal(false)}
+                disabled={authProfile.isSettingBirthday}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-color)] text-[var(--text-secondary)] transition hover:border-gold hover:text-gold disabled:opacity-50"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <BirthdayField
+                value={birthdayDraft}
+                onChange={setBirthdayDraft}
+                error={birthdayError}
+                disabled={authProfile.isSettingBirthday}
+              />
+              <p className="text-xs text-[var(--text-muted)]">
+                Solo se usa para tu regalo de cumpleaños. No guardamos el año.
+              </p>
+
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => setShowBirthdayModal(false)}
+                  disabled={authProfile.isSettingBirthday}
+                  className="flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] py-3 text-sm font-semibold text-[var(--text-secondary)] transition hover:border-gold hover:text-[var(--text-primary)] disabled:opacity-50"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleBirthdayRemove}
+                  disabled={authProfile.isSettingBirthday || !user?.birthday}
+                  className="flex-1 rounded-xl border border-red-500/20 bg-red-500/10 py-3 text-sm font-semibold text-red-400 transition hover:bg-red-500/20 disabled:opacity-50"
+                >
+                  Quitar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleBirthdaySave}
+                  disabled={authProfile.isSettingBirthday}
+                  className="flex-1 rounded-xl bg-gold py-3 text-sm font-semibold text-surface-dark transition hover:brightness-110 disabled:opacity-60"
+                >
+                  {authProfile.isSettingBirthday ? 'Guardando...' : 'Guardar'}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -661,6 +770,35 @@ export default function Settings() {
             </div>
           </Card>
         </div>
+
+        <Card className="p-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold">
+                <Cake size={22} />
+              </div>
+              <div>
+                <p className="text-sm uppercase tracking-[0.35em] text-gold">Regalo de cumpleaños</p>
+                <h2 className="mt-2 text-2xl font-semibold">Cumpleaños</h2>
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                  {user?.birthday
+                    ? formatBirthday(user.birthday)
+                    : 'No configurado'}
+                </p>
+                <p className="mt-2 text-xs text-[var(--text-muted)]">
+                  Solo se usa para tu regalo de cumpleaños. No guardamos el año.
+                </p>
+              </div>
+            </div>
+            <Button
+              variant="secondary"
+              className="w-full sm:w-auto"
+              onClick={() => setShowBirthdayModal(true)}
+            >
+              {user?.birthday ? 'Editar' : 'Agregar'}
+            </Button>
+          </div>
+        </Card>
 
         <Card className="p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">

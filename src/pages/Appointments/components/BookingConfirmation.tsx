@@ -1,25 +1,34 @@
 import { Check, Scissors, CalendarDays } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { formatSpanishDate } from '@/lib/format'
-import type { Service } from '@/types'
+import type { Service, Appointment } from '@/types'
 
 interface BookingConfirmationProps {
   selectedService: Service | null
   selectedDate: Date | null
   selectedTime: string
+  confirmedBooking?: Appointment | null
   onReset: () => void
   onViewHistory?: () => void
 }
 
-function formatPrice(service: Service): string {
+function formatServicePrice(service: Service): string {
   if (typeof service.price === 'number') return `$${service.price}`
   return service.price || '-'
+}
+
+function formatBookingPrice(value: number | string | undefined): string {
+  if (value === undefined || value === null) return '-'
+  const num = typeof value === 'string' ? parseFloat(value) : value
+  if (isNaN(num)) return String(value)
+  return `$${Math.round(num).toLocaleString('es-CO')}`
 }
 
 export function BookingConfirmation({
   selectedService,
   selectedDate,
   selectedTime,
+  confirmedBooking,
   onReset,
   onViewHistory,
 }: BookingConfirmationProps) {
@@ -90,11 +99,22 @@ export function BookingConfirmation({
             <div>
               <p className="text-sm uppercase
                 tracking-[0.35em] text-gold">Total</p>
-              <p className="mt-2 text-2xl font-bold text-gold">
-                {selectedService
-                  ? formatPrice(selectedService)
-                  : '-'}
-              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                {confirmedBooking?.discountReason === 'birthday' &&
+                  confirmedBooking.originalPrice !== undefined && (
+                  <p className="text-base text-[var(--text-muted)] line-through">
+                    {formatBookingPrice(confirmedBooking.originalPrice)}
+                  </p>
+                )}
+                <p className="text-2xl font-bold text-gold">
+                  {formatBookingPrice(confirmedBooking?.totalPrice)}
+                </p>
+                {confirmedBooking?.discountReason === 'birthday' && (
+                  <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-xs font-semibold text-gold">
+                    🎂 Cumpleaños
+                  </span>
+                )}
+              </div>
             </div>
           </div>
         </div>

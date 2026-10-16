@@ -1,5 +1,5 @@
 import api from '@/lib/api'
-import type { LoginPayload, RegisterPayload, AuthResponse, ApiResponse, User } from '@/types'
+import type { LoginPayload, RegisterPayload, AuthResponse, ApiResponse, User, Birthday } from '@/types'
 
 export const authService = {
   login: async (credentials: LoginPayload): Promise<ApiResponse<AuthResponse>> => {
@@ -36,6 +36,10 @@ export const authService = {
     const response = await api.post('/auth/avatar', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     })
+    return response.data
+  },
+  setBirthday: async (birthday: Birthday | null): Promise<ApiResponse<User>> => {
+    const response = await api.patch('/auth/profile/birthday', { birthday })
     return response.data
   },
 }

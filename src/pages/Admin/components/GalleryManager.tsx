@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import toast from 'react-hot-toast'
+import type { Resolver } from 'react-hook-form'
 import { Image, Plus, Trash2, X, Upload, Link } from 'lucide-react'
 import api from '@/lib/api'
 
@@ -19,10 +20,13 @@ interface GalleryItem {
 const gallerySchema = z.object({
   title: z.string().min(1, 'El título es requerido'),
   category: z.enum(['todos', 'cortes', 'barba']),
-  order: z.coerce.number().default(0),
+  order: z.preprocess(
+    (val) => (typeof val === 'string' ? Number(val) : val),
+    z.number().min(0),
+  ),
 })
 
-type GalleryFormData = z.infer<typeof gallerySchema>
+type GalleryFormData = z.output<typeof gallerySchema>
 
 export function GalleryManager() {
   const queryClient = useQueryClient()
@@ -43,7 +47,7 @@ export function GalleryManager() {
     register, handleSubmit, reset,
     formState: { errors },
   } = useForm<GalleryFormData>({
-    resolver: zodResolver(gallerySchema),
+    resolver: zodResolver(gallerySchema) as Resolver<GalleryFormData>,
     defaultValues: { title: '', category: 'cortes', order: 0 },
   })
 

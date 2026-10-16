@@ -17,7 +17,7 @@ describe('Button', () => {
   it('applies secondary variant', () => {
     render(<Button variant="secondary">Click</Button>)
     const btn = screen.getByRole('button')
-    expect(btn.className).toContain('bg-surface-light')
+    expect(btn.className).toContain('bg-[var(--bg-secondary)]')
   })
 
   it('handles disabled state', () => {

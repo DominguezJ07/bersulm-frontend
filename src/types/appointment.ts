@@ -5,6 +5,9 @@ export interface Appointment {
   date: string
   time: string
   totalPrice?: number | string
+  originalPrice?: number | string
+  discountPercent?: number
+  discountReason?: 'birthday' | null
   notes?: string
   status?: 'pending' | 'confirmed' | 'cancelled' | 'completed'
   service?: import('./service').Service
@@ -16,11 +19,25 @@ export interface TimeSlot {
   available: boolean
 }
 
+export interface AppointmentQuote {
+  originalPrice: number
+  discountPercent: number
+  discountAmount: number
+  finalPrice: number
+  reason?: string | null
+}
+
+export interface BirthdayPerk {
+  isBirthday: boolean
+  available: boolean
+  discountPercent: number
+  eligibleCategories?: string[]
+  today: string
+}
+
 export interface CreateAppointmentPayload {
-  userId: string
   serviceId: string
   date: string
   time: string
-  totalPrice?: number | string
   notes?: string
 }

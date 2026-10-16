@@ -1,3 +1,8 @@
+export interface Birthday {
+  month: number
+  day: number
+}
+
 export interface User {
   _id: string
   id?: string
@@ -7,6 +12,7 @@ export interface User {
   role?: 'user' | 'admin' | 'client'
   isAdmin?: boolean
   avatar?: string | null
+  birthday?: Birthday | null
 }
 
 export interface LoginPayload {
@@ -19,6 +25,7 @@ export interface RegisterPayload {
   email: string
   phone: string
   password: string
+  birthday?: Birthday | null
 }
 
 export interface AuthResponse {

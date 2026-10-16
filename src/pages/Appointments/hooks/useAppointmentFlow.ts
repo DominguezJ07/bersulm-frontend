@@ -1,10 +1,12 @@
 import { useState, useCallback, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 import { useServices } from '@/hooks/useServices'
 import { useAuth } from '@/hooks/useAuth'
+import { useAppointmentQuote } from '@/hooks/useAppointmentQuote'
 import { appointmentsService } from '@/services/appointments.service'
 import { formatISODate } from '@/lib/format'
-import type { Service, TimeSlot } from '@/types'
+import type { Service, TimeSlot, Appointment } from '@/types'
 
 function generateAllSlots(): string[] {
   const slots: string[] = []
@@ -26,6 +28,7 @@ function generateAllSlots(): string[] {
 export function useAppointmentFlow() {
   const navigate = useNavigate()
   const location = useLocation()
+  const queryClient = useQueryClient()
   const { isAuthenticated, user } = useAuth()
 
   const [step, setStep] = useState(0)
@@ -36,13 +39,14 @@ export function useAppointmentFlow() {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
   const [selectedTime, setSelectedTime] = useState('')
   const [confirmed, setConfirmed] = useState(false)
-  const [confirmedBooking, setConfirmedBooking] = useState<unknown>(null)
+  const [confirmedBooking, setConfirmedBooking] = useState<Appointment | null>(null)
   const [slots, setSlots] = useState<TimeSlot[]>([])
   const [slotsLoading, setSlotsLoading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [requestError, setRequestError] = useState('')
 
   const { data: services, isLoading: servicesLoading, error: servicesError } = useServices()
+  const { data: quote } = useAppointmentQuote(selectedService?._id || selectedService?.id)
 
   useEffect(() => {
     if (location.state?.selectedService) {
@@ -133,27 +137,50 @@ export function useAppointmentFlow() {
     try {
       setSubmitting(true)
       const result = await appointmentsService.createAppointment({
-        userId: user._id || user.id || '',
         serviceId: selectedService?._id || selectedService?.id || '',
         date: formatISODate(selectedDate) || '',
         time: selectedTime,
-        totalPrice: selectedService?.price,
         notes: '',
       })
       setConfirmed(true)
-      setConfirmedBooking(result.data)
+      setConfirmedBooking(result.data ?? null)
     } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string }; status?: number }; message?: string }
-      const msg = error?.response?.data?.message || error?.message || 'Error al crear la reserva'
-      if (error?.response?.status === 409 || /taken|ocupad|no disponible|409/i.test(msg)) {
-        setRequestError('Este horario ya no está disponible')
+      const error = err as {
+        response?: {
+          data?: { message?: string; error?: string }
+          status?: number
+        }
+        message?: string
+      }
+      const msg =
+        error?.response?.data?.message ||
+        error?.response?.data?.error ||
+        error?.message ||
+        'Error al crear la reserva'
+
+      if (error?.response?.status === 409) {
+        if (/cumpleaños|birthday|descuento/i.test(msg)) {
+          setRequestError(msg)
+          queryClient.invalidateQueries({ queryKey: ['appointment-quote'] })
+        } else {
+          setRequestError('Este horario ya no está disponible')
+        }
       } else {
         setRequestError(msg)
       }
     } finally {
       setSubmitting(false)
     }
-  }, [navigate, location, selectedService, selectedDate, selectedTime, isAuthenticated, user])
+  }, [
+    navigate,
+    location,
+    selectedService,
+    selectedDate,
+    selectedTime,
+    isAuthenticated,
+    user,
+    queryClient,
+  ])
 
   const canContinueStep1 = Boolean(selectedService)
   const canContinueStep2 = Boolean(selectedDate && selectedTime)
@@ -181,6 +208,7 @@ export function useAppointmentFlow() {
     canContinueStep1,
     canContinueStep2,
     isAuthenticated,
+    quote,
     handleNext,
     handleBack,
     resetFlow,

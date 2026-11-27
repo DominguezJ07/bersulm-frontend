@@ -5,12 +5,12 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import {
   CalendarDays, TrendingUp, Clock, CheckCircle,
-  Award, Scissors, ChevronRight, Users,
+  Award, Scissors, ChevronRight, Users, Medal,
   RefreshCw, Star, CheckCircle2,
   XCircle, User
 } from 'lucide-react'
 import { ROUTES } from '@/constants/routes'
-import { GalleryManager } from './components'
+import { GalleryManager, AppearanceManager } from './components'
 import api from '@/lib/api'
 
 interface AppointmentStats {
@@ -324,7 +324,7 @@ export default function AdminDashboard() {
               Sorteo actual
             </h2>
             <button
-              onClick={() => navigate(ROUTES.REWARDS)}
+              onClick={() => navigate(ROUTES.SORTEO)}
               className="flex items-center gap-1 text-sm
                 text-gold hover:underline"
             >
@@ -393,6 +393,20 @@ export default function AdminDashboard() {
           <div className="space-y-3">
             {[
               {
+                icon: Users,
+                label: 'Clientes',
+                desc: 'Historial y datos de clientes',
+                action: () => navigate(ROUTES.ADMIN_CLIENTS),
+                color: 'text-purple-400',
+              },
+              {
+                icon: Medal,
+                label: 'Liga',
+                desc: 'Ranking, tienda y premios',
+                action: () => navigate(ROUTES.ADMIN_LEAGUE),
+                color: 'text-amber-400',
+              },
+              {
                 icon: Award,
                 label: 'Gestionar Fidelidad',
                 desc: 'Agregar visitas a clientes',
@@ -410,7 +424,7 @@ export default function AdminDashboard() {
                 icon: CalendarDays,
                 label: 'Ver Sorteos',
                 desc: 'Gestionar sorteo mensual',
-                action: () => navigate(ROUTES.REWARDS),
+                action: () => navigate(ROUTES.SORTEO),
                 color: 'text-amber-400',
               },
             ].map(({ icon: Icon, label, desc, action, color }) => (
@@ -444,6 +458,11 @@ export default function AdminDashboard() {
           </div>
         </section>
       </div>
+
+      {/* APARIENCIA DE TEMPORADA */}
+      <section className="mb-10">
+        <AppearanceManager />
+      </section>
 
       {/* RESERVAS RECIENTES */}
       <section className="mb-10 rounded-[24px] border

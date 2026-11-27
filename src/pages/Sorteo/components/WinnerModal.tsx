@@ -42,7 +42,7 @@ export function WinnerModal({ isOpen, winnerName, prizeName, onClose }: WinnerMo
           )}
           <button
             onClick={onClose}
-            className="mt-8 w-full rounded-full bg-gold px-6 py-3 text-sm font-semibold text-surface-dark transition hover:brightness-110"
+            className="mt-8 w-full rounded-full bg-gold px-6 py-3 text-sm font-semibold text-on-accent transition hover:brightness-110"
           >
             Cerrar
           </button>

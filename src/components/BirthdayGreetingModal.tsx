@@ -94,7 +94,7 @@ export function BirthdayGreetingModal() {
           <button
             type="button"
             onClick={handleReserve}
-            className="flex-1 rounded-xl bg-gold py-3 text-sm font-semibold text-surface-dark transition hover:brightness-110"
+            className="flex-1 rounded-xl bg-gold py-3 text-sm font-semibold text-on-accent transition hover:brightness-110"
           >
             Reservar con descuento
           </button>

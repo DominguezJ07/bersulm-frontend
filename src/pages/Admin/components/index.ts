@@ -1,1 +1,5 @@
 export { GalleryManager } from './GalleryManager'
+export { AppearanceManager } from './AppearanceManager'
+export { ThemePreviewCard } from './ThemePreviewCard'
+export { ScheduleList } from './ScheduleList'
+export { PreviewBar } from './PreviewBar'

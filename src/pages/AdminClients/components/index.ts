@@ -1,0 +1,5 @@
+export { ClientsSummary } from './ClientsSummary'
+export { ClientsToolbar } from './ClientsToolbar'
+export { ClientsTable } from './ClientsTable'
+export { ClientCardMobile } from './ClientCardMobile'
+export { ClientDetailDrawer } from './ClientDetailDrawer'

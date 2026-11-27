@@ -289,7 +289,7 @@ export function RewardFormModal({
               type="submit"
               disabled={isSubmitting}
               className="flex-1 rounded-xl bg-gold py-3
-                text-sm font-semibold text-surface-dark
+                text-sm font-semibold text-on-accent
                 transition hover:brightness-110
                 disabled:opacity-60 disabled:cursor-not-allowed"
             >

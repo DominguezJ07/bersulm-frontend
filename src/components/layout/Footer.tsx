@@ -1,13 +1,13 @@
 import { useNavigate } from 'react-router-dom'
 import { Scissors, Phone, Mail, MapPin, Clock } from 'lucide-react'
 import { ROUTES } from '@/constants/routes'
-import logoBersulm from '@/assets/logo-bersulm.svg'
+import { LogoOrnament, DecorStrip } from '@/components/season'
+import logoBersulm from '@/assets/logo-bersulm-512.png'
 
 const navLinks = [
   { label: 'Inicio', path: ROUTES.HOME },
   { label: 'Servicios', path: ROUTES.SERVICES },
   { label: 'Reservas', path: ROUTES.RESERVAS },
-  { label: 'Premios', path: ROUTES.REWARDS },
   { label: 'Fidelidad', path: ROUTES.LOYALTY },
   { label: 'Ajustes', path: ROUTES.SETTINGS },
 ]
@@ -24,13 +24,15 @@ export function Footer() {
   const navigate = useNavigate()
 
   return (
-    <footer className="bg-surface-dark text-white">
+    <footer className="relative bg-surface-dark text-[var(--text-primary)]">
+      <DecorStrip position="footer" />
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)] py-10 sm:px-6 lg:px-8">
         <div className="grid gap-y-8 gap-x-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-[14px] uppercase tracking-[0.35em] text-gold">
-              <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-gold bg-surface-dark overflow-hidden">
-                <img src={logoBersulm} alt="BERSULM" className="h-full w-full object-cover" />
+              <div className="relative flex h-10 w-10 items-center justify-center rounded-full">
+                <img src={logoBersulm} alt="BERSULM" className="h-full w-full rounded-full object-contain drop-shadow-md" />
+                <LogoOrnament />
               </div>
               <span className="font-medium">BERSULM</span>
             </div>

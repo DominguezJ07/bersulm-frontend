@@ -8,7 +8,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { Input } from '@/components/ui'
 import { BirthdayField } from '@/components/BirthdayField'
 import { daysInMonth } from '@/lib/birthday'
-import logoBersulm from '@/assets/logo-bersulm.svg'
+import logoBersulm from '@/assets/logo-bersulm-512.png'
 
 const birthdaySchema = z.object({
   month: z.number().int().min(1).max(12),
@@ -69,7 +69,11 @@ export default function Register() {
       <main className="flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)]">
         <div className="w-full max-w-md rounded-[32px] border border-[var(--border-color)] bg-[var(--bg-secondary)] p-8 shadow-xl">
           <div className="flex flex-col items-center gap-4 text-center">
-            <img src={logoBersulm} alt="BERSULM" className="h-20 w-20 object-contain" />
+            <img
+              src={logoBersulm}
+              alt="BERSULM"
+              className="h-24 w-24 rounded-full object-contain drop-shadow-[0_8px_24px_var(--accent-glow-soft)]"
+            />
             <div>
               <h1 className="text-3xl font-semibold">Crea tu cuenta</h1>
               <p className="mt-2 text-sm text-[var(--text-secondary)]">
@@ -80,7 +84,7 @@ export default function Register() {
 
           <form className="mt-8 space-y-5" onSubmit={handleSubmit(onSubmit)}>
             {serverError && (
-              <div className="rounded-3xl bg-[#7f1d1d] px-4 py-3 text-sm text-[#ffb3b3]">
+              <div className="rounded-3xl bg-red-500/15 px-4 py-3 text-sm text-red-400">
                 {serverError}
               </div>
             )}
@@ -141,7 +145,7 @@ export default function Register() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-full bg-gold px-6 py-3 text-base font-semibold text-surface-dark transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-full bg-gold px-6 py-3 text-base font-semibold text-on-accent transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSubmitting ? 'Creando cuenta...' : 'Crear Cuenta'}
             </button>

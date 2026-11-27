@@ -1,23 +1,34 @@
 import { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Home, Scissors, CalendarDays, Gift, Trophy, Wallet, Settings, ChevronUp, X, Bell } from 'lucide-react'
+import { Home, Scissors, CalendarDays, Trophy, Medal, Wallet, Settings, ChevronUp, X, Bell, LayoutDashboard, Users } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminNotifications } from '@/hooks/useAdminNotifications'
 import { AdminNotificationsPanel } from '@/components/AdminNotificationsPanel'
 import { ROUTES } from '@/constants/routes'
-import logoBersulm from '@/assets/logo-bersulm.svg'
+import { LogoOrnament, DecorStrip } from '@/components/season'
+import logoBersulm from '@/assets/logo-bersulm-512.png'
 
 const mainTabs = [
   { label: 'Inicio', path: ROUTES.HOME, Icon: Home },
   { label: 'Servicios', path: ROUTES.SERVICES, Icon: Scissors },
   { label: 'Reservas', path: ROUTES.RESERVAS, Icon: CalendarDays },
-  { label: 'Premios', path: ROUTES.REWARDS, Icon: Gift },
-  { label: 'Sorteo', path: ROUTES.SORTEO, Icon: Trophy },
+  { label: 'Liga', path: ROUTES.LEAGUE, Icon: Medal },
+  { label: 'Fidelidad', path: ROUTES.LOYALTY, Icon: Wallet },
 ]
 
 const moreTabs = [
-  { label: 'Fidelidad', path: ROUTES.LOYALTY, Icon: Wallet },
+  { label: 'Sorteo', path: ROUTES.SORTEO, Icon: Trophy },
   { label: 'Ajustes', path: ROUTES.SETTINGS, Icon: Settings },
+]
+
+const desktopTabs = [
+  { label: 'Inicio', path: ROUTES.HOME },
+  { label: 'Servicios', path: ROUTES.SERVICES },
+  { label: 'Reservas', path: ROUTES.RESERVAS },
+  { label: 'Liga', path: ROUTES.LEAGUE },
+  { label: 'Sorteo', path: ROUTES.SORTEO },
+  { label: 'Fidelidad', path: ROUTES.LOYALTY },
+  { label: 'Ajustes', path: ROUTES.SETTINGS },
 ]
 
 export function BottomNav() {
@@ -47,23 +58,24 @@ export function BottomNav() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-shadow duration-300 ${
+      className={`relative sticky top-0 z-50 transition-shadow duration-300 ${
         scrolled ? 'shadow-lg shadow-black/20' : ''
       }`}
     >
       {/* Desktop header */}
-      <div className="hidden border-b border-[var(--border-color)] bg-surface-dark/95 backdrop-blur-md md:flex">
+      <div className="relative hidden border-b border-[var(--border-color)] bg-surface-dark/95 backdrop-blur-md md:flex">
         <div className="mx-auto flex w-full max-w-[var(--container-max)] items-center justify-between px-[var(--page-px)] py-4">
           <NavLink to={ROUTES.HOME} className="flex items-center gap-3 text-base uppercase tracking-[0.35em] text-gold">
-            <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-gold bg-surface-dark">
-              <img src={logoBersulm} alt="BERSULM" className="h-full w-full object-cover" />
+            <div className="relative flex h-12 w-12 items-center justify-center rounded-full">
+              <img src={logoBersulm} alt="BERSULM" className="h-full w-full rounded-full object-contain drop-shadow-md" />
+              <LogoOrnament />
             </div>
             <span className="hidden font-medium sm:inline">BERSULM</span>
           </NavLink>
 
           <nav>
             <ul className="flex items-center gap-1 lg:gap-8">
-              {[...mainTabs, ...moreTabs].map(({ label, path }) => (
+              {desktopTabs.map(({ label, path }) => (
                 <li key={path}>
                   <NavLink
                     to={path}
@@ -71,7 +83,7 @@ export function BottomNav() {
                       `rounded-full px-3 py-2 text-sm font-medium transition lg:px-4 ${
                         isActive
                           ? 'bg-gold/10 text-gold'
-                          : 'text-white/80 hover:bg-white/5 hover:text-white'
+                          : 'text-[var(--text-secondary)] hover:bg-[var(--text-primary)]/5 hover:text-[var(--text-primary)]'
                       }`
                     }
                   >
@@ -79,6 +91,52 @@ export function BottomNav() {
                   </NavLink>
                 </li>
               ))}
+              {isAdmin && (
+                <>
+                  <li>
+                    <NavLink
+                      to={ROUTES.ADMIN_CLIENTS}
+                      className={({ isActive }: { isActive: boolean }) =>
+                        `rounded-full px-3 py-2 text-sm font-medium transition lg:px-4 ${
+                          isActive
+                            ? 'bg-gold/10 text-gold'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--text-primary)]/5 hover:text-[var(--text-primary)]'
+                        }`
+                      }
+                    >
+                      Clientes
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink
+                      to={ROUTES.ADMIN_LEAGUE}
+                      className={({ isActive }: { isActive: boolean }) =>
+                        `rounded-full px-3 py-2 text-sm font-medium transition lg:px-4 ${
+                          isActive
+                            ? 'bg-gold/10 text-gold'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--text-primary)]/5 hover:text-[var(--text-primary)]'
+                        }`
+                      }
+                    >
+                      Liga admin
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink
+                      to={ROUTES.ADMIN}
+                      className={({ isActive }: { isActive: boolean }) =>
+                        `rounded-full px-3 py-2 text-sm font-medium transition lg:px-4 ${
+                          isActive
+                            ? 'bg-gold/10 text-gold'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--text-primary)]/5 hover:text-[var(--text-primary)]'
+                        }`
+                      }
+                    >
+                      Admin
+                    </NavLink>
+                  </li>
+                </>
+              )}
             </ul>
           </nav>
 
@@ -98,7 +156,7 @@ export function BottomNav() {
                   <span className="absolute -right-1 -top-1
                     flex h-5 w-5 items-center justify-center
                     rounded-full bg-gold text-xs font-bold
-                    text-surface-dark">
+                    text-on-accent">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -113,6 +171,7 @@ export function BottomNav() {
 
           {!isAdmin && <div className="w-16" />}
         </div>
+        <DecorStrip position="header" />
       </div>
 
       {/* Mobile bottom nav */}
@@ -126,7 +185,7 @@ export function BottomNav() {
                   `flex flex-col items-center justify-center rounded-2xl px-1 py-1.5 text-[10px] font-semibold transition sm:text-[11px] ${
                     isActive
                       ? 'bg-surface-light text-gold'
-                      : 'text-[var(--text-secondary)] hover:bg-surface-light/50 hover:text-white'
+                      : 'text-[var(--text-secondary)] hover:bg-surface-light/50 hover:text-[var(--text-primary)]'
                   }`
                 }
               >
@@ -143,7 +202,7 @@ export function BottomNav() {
               className={`flex w-full flex-col items-center justify-center rounded-2xl px-1 py-1.5 text-[10px] font-semibold transition sm:text-[11px] ${
                 moreOpen
                   ? 'bg-surface-light text-gold'
-                  : 'text-[var(--text-secondary)] hover:bg-surface-light/50 hover:text-white'
+                  : 'text-[var(--text-secondary)] hover:bg-surface-light/50 hover:text-[var(--text-primary)]'
               }`}
             >
               <ChevronUp size={20} className="mb-0.5" />
@@ -168,7 +227,7 @@ export function BottomNav() {
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/70 hover:bg-white/20 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--text-primary)]/10 text-[var(--text-secondary)] hover:bg-[var(--text-primary)]/20 hover:text-[var(--text-primary)]"
               >
                 <X size={18} />
               </button>
@@ -183,7 +242,7 @@ export function BottomNav() {
                       `flex items-center gap-4 rounded-2xl px-5 py-4 text-base font-medium transition ${
                         isActive
                           ? 'bg-gold/10 text-gold'
-                          : 'text-[var(--text-secondary)] hover:bg-white/5 hover:text-white'
+                          : 'text-[var(--text-secondary)] hover:bg-[var(--text-primary)]/5 hover:text-[var(--text-primary)]'
                       }`
                     }
                   >
@@ -192,6 +251,58 @@ export function BottomNav() {
                   </NavLink>
                 </li>
               ))}
+              {isAdmin && (
+                <>
+                  <li>
+                    <NavLink
+                      to={ROUTES.ADMIN_CLIENTS}
+                      onClick={() => setMoreOpen(false)}
+                      className={({ isActive }) =>
+                        `flex items-center gap-4 rounded-2xl px-5 py-4 text-base font-medium transition ${
+                          isActive
+                            ? 'bg-gold/10 text-gold'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--text-primary)]/5 hover:text-[var(--text-primary)]'
+                        }`
+                      }
+                    >
+                      <Users size={22} />
+                      Clientes
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink
+                      to={ROUTES.ADMIN_LEAGUE}
+                      onClick={() => setMoreOpen(false)}
+                      className={({ isActive }) =>
+                        `flex items-center gap-4 rounded-2xl px-5 py-4 text-base font-medium transition ${
+                          isActive
+                            ? 'bg-gold/10 text-gold'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--text-primary)]/5 hover:text-[var(--text-primary)]'
+                        }`
+                      }
+                    >
+                      <Medal size={22} />
+                      Liga admin
+                    </NavLink>
+                  </li>
+                  <li>
+                    <NavLink
+                      to={ROUTES.ADMIN}
+                      onClick={() => setMoreOpen(false)}
+                      className={({ isActive }) =>
+                        `flex items-center gap-4 rounded-2xl px-5 py-4 text-base font-medium transition ${
+                          isActive
+                            ? 'bg-gold/10 text-gold'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--text-primary)]/5 hover:text-[var(--text-primary)]'
+                        }`
+                      }
+                    >
+                      <LayoutDashboard size={22} />
+                      Panel admin
+                    </NavLink>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
         </div>

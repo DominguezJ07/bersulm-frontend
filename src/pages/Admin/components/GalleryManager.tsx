@@ -179,7 +179,7 @@ export function GalleryManager() {
             showForm ? handleCloseForm() : setShowForm(true)}
           className="flex items-center gap-2 rounded-full
             bg-gold px-5 py-2.5 text-sm font-semibold
-            text-surface-dark transition hover:brightness-110"
+            text-on-accent transition hover:brightness-110"
         >
           {showForm ? <X size={16} /> : <Plus size={16} />}
           {showForm ? 'Cancelar' : 'Añadir foto'}
@@ -199,7 +199,7 @@ export function GalleryManager() {
               className={`flex items-center gap-2 rounded-full
                 px-4 py-2 text-sm font-semibold transition ${
                   uploadMode === 'file'
-                    ? 'bg-gold text-surface-dark'
+                    ? 'bg-gold text-on-accent'
                     : 'border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-gold'
                 }`}
             >
@@ -212,7 +212,7 @@ export function GalleryManager() {
               className={`flex items-center gap-2 rounded-full
                 px-4 py-2 text-sm font-semibold transition ${
                   uploadMode === 'url'
-                    ? 'bg-gold text-surface-dark'
+                    ? 'bg-gold text-on-accent'
                     : 'border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-gold'
                 }`}
             >
@@ -273,7 +273,7 @@ export function GalleryManager() {
                       }}
                       className="absolute right-2 top-2 flex
                         h-8 w-8 items-center justify-center
-                        rounded-full bg-black/60 text-white
+                        rounded-full bg-black/60 text-[var(--text-primary)]
                         hover:bg-black/80"
                     >
                       <X size={14} />
@@ -398,7 +398,7 @@ export function GalleryManager() {
               type="submit"
               disabled={isSubmitting}
               className="w-full rounded-xl bg-gold py-3
-                text-sm font-semibold text-surface-dark
+                text-sm font-semibold text-on-accent
                 transition hover:brightness-110
                 disabled:opacity-60 disabled:cursor-not-allowed"
             >
@@ -407,8 +407,8 @@ export function GalleryManager() {
                   justify-center gap-2">
                   <span className="h-4 w-4 animate-spin
                     rounded-full border-2
-                    border-t-surface-dark
-                    border-surface-dark/30" />
+                    border-t-on-accent
+                    border-on-accent/30" />
                   Subiendo...
                 </span>
               ) : 'Añadir a la galería'}

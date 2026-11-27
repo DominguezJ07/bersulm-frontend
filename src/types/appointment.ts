@@ -10,7 +10,7 @@ export interface Appointment {
   discountReason?: 'birthday' | null
   notes?: string
   status?: 'pending' | 'confirmed' | 'cancelled' | 'completed'
-  service?: import('./service').Service
+  service?: { _id: string; name: string; category?: string; durationMin?: number } | null
 }
 
 export interface TimeSlot {

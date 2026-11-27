@@ -1,9 +1,17 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { getMonthDays, isPastDay } from '@/lib/format'
 
-const weekdays = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
+const WEEKDAYS = [
+  { short: 'L', full: 'Lunes' },
+  { short: 'M', full: 'Martes' },
+  { short: 'X', full: 'Miércoles' },
+  { short: 'J', full: 'Jueves' },
+  { short: 'V', full: 'Viernes' },
+  { short: 'S', full: 'Sábado' },
+  { short: 'D', full: 'Domingo' },
+]
 
-interface CalendarPickerProps {
+export interface CalendarPickerProps {
   calendarMonth: Date
   selectedDate: Date | null
   onMonthChange: (date: Date) => void
@@ -21,71 +29,120 @@ export function CalendarPicker({
     calendarMonth.getMonth(),
   )
 
+  const today = new Date()
+  const isPastOrCurrentMonth =
+    calendarMonth.getFullYear() < today.getFullYear() ||
+    (calendarMonth.getFullYear() === today.getFullYear() &&
+      calendarMonth.getMonth() <= today.getMonth())
+
+  const isToday = (date: Date) =>
+    date.getDate() === today.getDate() &&
+    date.getMonth() === today.getMonth() &&
+    date.getFullYear() === today.getFullYear()
+
   const isSelected = (date: Date) =>
-    selectedDate?.toDateString() === date.toDateString()
+    Boolean(
+      selectedDate &&
+        date.getDate() === selectedDate.getDate() &&
+        date.getMonth() === selectedDate.getMonth() &&
+        date.getFullYear() === selectedDate.getFullYear(),
+    )
 
   return (
-    <div className="rounded-[28px] border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
-      <div className="flex items-center justify-between gap-4">
+    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5">
+      {/* Cabecera */}
+      <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm uppercase tracking-[0.35em] text-gold">Selecciona fecha</p>
-          <p className="mt-2 text-[var(--text-primary)]">Elige tu día preferido en el calendario.</p>
+          <h3 className="text-base font-semibold capitalize text-[var(--text-primary)]">
+            {calendarMonth.toLocaleString('es-CO', {
+              month: 'long',
+              year: 'numeric',
+            })}
+          </h3>
+          <p className="text-xs text-[var(--text-muted)]">Elige un día</p>
         </div>
-        <div className="flex items-center gap-3">
+
+        <div className="flex items-center gap-2">
           <button
             type="button"
+            aria-label="Mes anterior"
+            disabled={isPastOrCurrentMonth}
             onClick={() =>
               onMonthChange(
-                new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1),
+                new Date(
+                  calendarMonth.getFullYear(),
+                  calendarMonth.getMonth() - 1,
+                  1,
+                ),
               )
             }
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-primary)] text-gold"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-color)] text-gold transition hover:border-gold disabled:cursor-not-allowed disabled:opacity-30"
           >
-            <ChevronLeft size={20} />
+            <ChevronLeft size={18} aria-hidden="true" />
           </button>
-          <span className="text-lg font-semibold text-[var(--text-primary)]">
-            {calendarMonth.toLocaleString('es-ES', { month: 'long', year: 'numeric' })}
-          </span>
           <button
             type="button"
+            aria-label="Mes siguiente"
             onClick={() =>
               onMonthChange(
-                new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1),
+                new Date(
+                  calendarMonth.getFullYear(),
+                  calendarMonth.getMonth() + 1,
+                  1,
+                ),
               )
             }
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-primary)] text-gold"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-color)] text-gold transition hover:border-gold disabled:cursor-not-allowed disabled:opacity-30"
           >
-            <ChevronRight size={20} />
+            <ChevronRight size={18} aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-7 gap-2 text-center text-xs uppercase tracking-[0.35em] text-[var(--text-muted)]">
-        {weekdays.map((day) => (
-          <span key={day}>{day}</span>
+      {/* Días de la semana */}
+      <div className="mt-5 grid grid-cols-7 text-center text-[11px] font-medium uppercase text-[var(--text-muted)]">
+        {WEEKDAYS.map((day) => (
+          <span key={day.short} aria-label={day.full}>
+            {day.short}
+          </span>
         ))}
       </div>
 
-      <div className="mt-3 grid grid-cols-7 gap-1 sm:gap-2">
+      {/* Días */}
+      <div className="mt-2 grid grid-cols-7 gap-1">
         {calendarDays.map((date, index) => {
-          const disabled = !date || isPastDay(date)
-          const selected = Boolean(date && isSelected(date))
+          if (!date) {
+            return <span key={`empty-${index}`} />
+          }
+
+          const past = isPastDay(date)
+          const selected = isSelected(date)
+          const currentDay = isToday(date)
+
+          let stateStyles = 'text-[var(--text-primary)] hover:bg-gold/10 hover:text-gold cursor-pointer'
+          if (past) {
+            stateStyles = 'text-[var(--text-muted)] opacity-40 cursor-not-allowed'
+          } else if (selected) {
+            stateStyles = 'bg-gold font-semibold text-on-accent shadow-[0_6px_16px_-4px_var(--accent-glow)] cursor-pointer'
+          } else if (currentDay) {
+            stateStyles = 'font-semibold text-gold ring-1 ring-gold/60 hover:bg-gold/10 cursor-pointer'
+          }
 
           return (
             <button
-              key={date?.toDateString() ?? `empty-${index}`}
+              key={date.toISOString()}
               type="button"
-              onClick={() => date && !disabled && onDateSelect(date)}
-              disabled={disabled}
-              className={`min-h-[52px] rounded-3xl border p-2 transition duration-300 ${
-                disabled
-                  ? 'cursor-not-allowed border-transparent bg-[var(--bg-secondary)] text-[var(--text-muted)]'
-                  : selected
-                    ? 'border-gold bg-gold text-surface-dark'
-                    : 'border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-gold hover:bg-[var(--bg-tertiary)]'
-              }`}
+              disabled={past}
+              onClick={() => !past && onDateSelect(date)}
+              aria-label={date.toLocaleDateString('es-CO', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+              })}
+              aria-pressed={selected}
+              className={`mx-auto flex h-10 w-10 items-center justify-center rounded-full text-sm tabular-nums transition ${stateStyles}`}
             >
-              {date ? date.getDate() : ''}
+              {date.getDate()}
             </button>
           )
         })}
@@ -93,3 +150,4 @@ export function CalendarPicker({
     </div>
   )
 }
+export default CalendarPicker

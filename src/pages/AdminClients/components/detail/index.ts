@@ -1,0 +1,5 @@
+export { ClientOverview } from './ClientOverview'
+export { ClientAppointments } from './ClientAppointments'
+export { ClientLoyalty } from './ClientLoyalty'
+export { ClientRaffles } from './ClientRaffles'
+export { ClientReviews } from './ClientReviews'

@@ -37,12 +37,13 @@ function formatDate(dateStr: string): string {
   if (!dateStr) return 'Fecha pendiente'
   const [year, month, day] = dateStr.split('-').map(Number)
   const date = new Date(year, month - 1, day)
-  return new Intl.DateTimeFormat('es-ES', {
+  const formatted = new Intl.DateTimeFormat('es-ES', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   }).format(date)
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1)
 }
 
 function formatPrice(price?: number | string): string {
@@ -112,13 +113,11 @@ function CancelModal({
             <p className="mt-2 text-sm
               text-[var(--text-secondary)]">
               Vas a cancelar tu cita del{' '}
-              <span className="font-semibold
-                text-[var(--text-primary)] capitalize">
+              <span className="font-semibold text-[var(--text-primary)]">
                 {formatDate(appointment.date)}
               </span>{' '}
               a las{' '}
-              <span className="font-semibold
-                text-[var(--text-primary)]">
+              <span className="font-semibold text-[var(--text-primary)]">
                 {appointment.time}
               </span>.
               Esta acción no se puede deshacer.
@@ -181,7 +180,7 @@ function CancelModal({
             onClick={() => onConfirm(reason)}
             disabled={isSubmitting}
             className="flex-1 rounded-xl bg-red-500 py-3
-              text-sm font-semibold text-white transition
+              text-sm font-semibold text-[var(--text-primary)] transition
               hover:bg-red-600 disabled:opacity-60
               disabled:cursor-not-allowed"
           >
@@ -189,8 +188,8 @@ function CancelModal({
               <span className="flex items-center
                 justify-center gap-2">
                 <span className="h-4 w-4 animate-spin
-                  rounded-full border-2 border-t-white
-                  border-white/30" />
+                  rounded-full border-2 border-t-[var(--text-primary)]
+                  border-[var(--text-primary)]/30" />
                 Cancelando...
               </span>
             ) : (
@@ -319,7 +318,7 @@ export function AppointmentHistory() {
               className={`rounded-full px-4 py-2 text-sm
                 font-semibold transition ${
                   filter === f.key
-                    ? 'bg-gold text-surface-dark'
+                    ? 'bg-gold text-on-accent'
                     : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-gold hover:text-[var(--text-primary)]'
                 }`}
             >
@@ -385,10 +384,8 @@ export function AppointmentHistory() {
               text-[var(--text-primary)]">
               Aún no tienes citas
             </p>
-            <p className="mt-2 text-sm
-              text-[var(--text-secondary)]">
-              Crea tu primera reserva usando el formulario
-              de arriba.
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+              Crea tu primera reserva desde la pestaña Nueva Reserva.
             </p>
           </div>
         )}
@@ -418,146 +415,118 @@ export function AppointmentHistory() {
               const StatusIcon = config.icon
               const cancellable = isCancellable(appointment)
 
-              return (
-                <div
-                  key={appointment._id}
-                  className={`rounded-[24px] border
-                    bg-[var(--bg-secondary)] p-6 transition
-                    hover:border-gold/30 ${
-                      status === 'cancelled'
-                        ? 'border-red-500/20 opacity-75'
-                        : 'border-[var(--border-color)]'
-                    }`}
-                >
-                  {/* Cabecera */}
-                  <div className="flex items-start
-                    justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0
-                        items-center justify-center rounded-2xl
-                        bg-[var(--bg-tertiary)] text-gold">
-                        <Scissors size={20} />
-                      </div>
-                      <div>
-                        <p className="text-xs uppercase
-                          tracking-[0.2em]
-                          text-[var(--text-muted)]">
-                          Servicio
-                        </p>
-                        <p className="font-semibold
-                          text-[var(--text-primary)]">
-                          {(appointment as any).serviceName
-                            || appointment.service?.name
-                            || 'Servicio reservado'}
-                        </p>
-                      </div>
-                    </div>
+              const [year, month, day] = appointment.date
+                ? appointment.date.split('-').map(Number)
+                : []
+              const dateObj =
+                year && month && day ? new Date(year, month - 1, day) : null
+              const dayStr = day ? String(day) : '--'
+              const monthStr = dateObj
+                ? dateObj
+                    .toLocaleString('es-CO', { month: 'short' })
+                    .replace('.', '')
+                    .toUpperCase()
+                : '--'
 
-                    {/* Badge estado */}
-                    <span className={`flex shrink-0
-                      items-center gap-1.5 rounded-full
-                      border px-3 py-1.5 text-xs font-semibold
-                      ${config.classes}`}>
-                      <StatusIcon size={12} />
-                      {config.label}
+              const serviceName =
+                appointment.service?.name ||
+                (appointment as any).serviceName ||
+                'Servicio'
+
+              const hasPrice =
+                appointment.totalPrice !== undefined &&
+                appointment.totalPrice !== null &&
+                appointment.totalPrice !== 0
+
+              const isBirthday = appointment.discountReason === 'birthday'
+
+              return (
+                <article
+                  key={appointment._id}
+                  className={`flex gap-4 rounded-2xl border p-4 sm:p-5 transition hover:border-gold/40 bg-[var(--bg-secondary)] ${
+                    status === 'cancelled'
+                      ? 'border-red-500/20 opacity-70'
+                      : 'border-[var(--border-color)]'
+                  }`}
+                >
+                  {/* 1. Bloque fecha */}
+                  <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-gold/10 ring-1 ring-gold/30">
+                    <span className="text-2xl font-bold leading-none text-gold">
+                      {dayStr}
+                    </span>
+                    <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--text-secondary)]">
+                      {monthStr}
                     </span>
                   </div>
 
-                  {/* Detalles */}
-                  <div className="mt-5 grid grid-cols-2 gap-3
-                    sm:grid-cols-3">
-                    <div className="rounded-2xl
-                      bg-[var(--bg-card)] p-4">
-                      <div className="flex items-center gap-2
-                        text-xs uppercase tracking-[0.2em]
-                        text-gold">
-                        <CalendarDays size={12} />
-                        Fecha
-                      </div>
-                      <p className="mt-2 text-sm font-medium
-                        text-[var(--text-primary)] capitalize">
-                        {formatDate(appointment.date)}
-                      </p>
+                  {/* 2. Centro */}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="truncate font-semibold text-[var(--text-primary)]">
+                        {serviceName}
+                      </h3>
+                      <span
+                        className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${config.classes}`}
+                      >
+                        <StatusIcon size={12} />
+                        {config.label}
+                      </span>
                     </div>
 
-                    <div className="rounded-2xl
-                      bg-[var(--bg-card)] p-4">
-                      <div className="flex items-center gap-2
-                        text-xs uppercase tracking-[0.2em]
-                        text-gold">
-                        <Clock size={12} />
-                        Hora
-                      </div>
-                      <p className="mt-2 text-sm font-medium
-                        text-[var(--text-primary)]">
-                        {appointment.time || 'Por confirmar'}
-                      </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--text-secondary)]">
+                      <span className="inline-flex items-center gap-1">
+                        <Clock size={13} aria-hidden="true" />
+                        <span>{appointment.time || 'Por confirmar'}</span>
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{formatDate(appointment.date)}</span>
+                      {hasPrice && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="flex items-center gap-1.5 font-semibold text-gold">
+                            {isBirthday &&
+                              appointment.originalPrice !== undefined &&
+                              appointment.originalPrice !== null && (
+                                <span className="text-xs text-[var(--text-muted)] line-through">
+                                  {formatOriginalPrice(appointment.originalPrice)}
+                                </span>
+                              )}
+                            <span>{formatPrice(appointment.totalPrice)}</span>
+                            {isBirthday && (
+                              <span aria-label="Cumpleaños">🎂</span>
+                            )}
+                          </span>
+                        </>
+                      )}
                     </div>
 
-                    {appointment.totalPrice !== undefined
-                      && appointment.totalPrice !== null
-                      && appointment.totalPrice !== 0 && (
-                      <div className="rounded-2xl
-                        bg-[var(--bg-card)] p-4">
-                        <p className="text-xs uppercase
-                          tracking-[0.2em] text-gold">
-                          Total
-                        </p>
-                        <div className="mt-2 flex flex-wrap items-center gap-2">
-                          {appointment.discountReason === 'birthday' &&
-                            appointment.originalPrice !== undefined &&
-                            appointment.originalPrice !== null && (
-                            <p className="text-xs text-[var(--text-muted)] line-through">
-                              {formatOriginalPrice(appointment.originalPrice)}
-                            </p>
-                          )}
-                          <p className="text-sm font-bold text-gold">
-                            {formatPrice(appointment.totalPrice)}
-                          </p>
-                          {appointment.discountReason === 'birthday' && (
-                            <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 text-[10px] font-semibold text-gold">
-                              🎂 Cumpleaños
-                            </span>
-                          )}
-                        </div>
+                    {/* 3. Acciones (si cancellable o completed) */}
+                    {(cancellable || status === 'completed') && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {cancellable && (
+                          <button
+                            type="button"
+                            onClick={() => handleCancelClick(appointment)}
+                            className="flex items-center gap-1.5 rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-400 transition hover:border-red-500/40 hover:bg-red-500/20 cursor-pointer"
+                          >
+                            <XCircle size={14} />
+                            Cancelar cita
+                          </button>
+                        )}
+                        {status === 'completed' && (
+                          <button
+                            type="button"
+                            onClick={() => setReviewingAppointment(appointment)}
+                            className="flex items-center gap-1.5 rounded-full border border-gold/20 bg-gold/10 px-3 py-1.5 text-xs font-semibold text-gold transition hover:border-gold/40 hover:bg-gold/20 cursor-pointer"
+                          >
+                            <Star size={14} />
+                            Dejar reseña
+                          </button>
+                        )}
                       </div>
                     )}
                   </div>
-
-                  {/* Botones de acción */}
-                  {(cancellable || status === 'completed') && (
-                    <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border-color)] pt-4">
-                      {cancellable && (
-                        <button
-                          onClick={() =>
-                            handleCancelClick(appointment)}
-                          className="flex items-center gap-2
-                            rounded-xl border border-red-500/20
-                            bg-red-500/10 px-4 py-2.5 text-sm
-                            font-semibold text-red-400 transition
-                            hover:bg-red-500/20
-                            hover:border-red-500/40"
-                        >
-                          <XCircle size={16} />
-                          Cancelar cita
-                        </button>
-                      )}
-                      {status === 'completed' && (
-                        <button
-                          onClick={() =>
-                            setReviewingAppointment(appointment)}
-                          className="flex items-center gap-2 rounded-xl
-                            border border-gold/20 bg-gold/10 px-4 py-2.5
-                            text-sm font-semibold text-gold transition
-                            hover:bg-gold/20 hover:border-gold/40"
-                        >
-                          <Star size={16} />
-                          Dejar reseña
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
+                </article>
               )
             })}
           </div>

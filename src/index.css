@@ -2,12 +2,16 @@
 
 @theme {
   --color-gold: #f5a623;
-  --color-surface: #24180f;
-  --color-surface-light: #2a1f0e;
-  --color-surface-dark: #1a1208;
-  --color-border: rgba(245, 166, 35, 0.2);
-  --color-text-muted: #999999;
-  --color-text-secondary: #cccccc;
+  --color-on-accent: #1a1208;
+}
+
+@theme inline {
+  --color-surface: var(--bg-tertiary);
+  --color-surface-light: var(--bg-secondary);
+  --color-surface-dark: var(--bg-primary);
+  --color-border: var(--border-color);
+  --color-text-muted: var(--text-muted);
+  --color-text-secondary: var(--text-secondary);
 }
 
 :root {
@@ -20,6 +24,9 @@
   --text-muted: #999999;
   --border-color: rgba(245, 166, 35, 0.2);
   --accent: #f5a623;
+  --gold-text: #f5a623;
+  --accent-glow: color-mix(in srgb, var(--color-gold) 45%, transparent);
+  --accent-glow-soft: color-mix(in srgb, var(--color-gold) 16%, transparent);
   --page-px: clamp(1rem, 5vw, 4rem);
   --container-max: 1400px;
 }
@@ -34,6 +41,7 @@ html.light-mode {
   --text-muted: #7a6a58;
   --border-color: rgba(26, 18, 8, 0.2);
   --accent: #f5a623;
+  --gold-text: #8a5500;
 }
 
 *, *::before, *::after {
@@ -61,4 +69,20 @@ body {
   overflow-x: clip;
   -webkit-overflow-scrolling: touch;
 }
+
+@keyframes season-twinkle { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.season-twinkle { animation: season-twinkle 1.6s ease-in-out infinite; }
+@keyframes season-shimmer { 0% { transform: translateX(-100%) } 100% { transform: translateX(100%) } }
+.season-shimmer { animation: season-shimmer 4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .season-twinkle, .season-shimmer { animation: none; } }
+
+@keyframes season-fall { from { transform: translate3d(0,-10vh,0) rotate(0deg) } to { transform: translate3d(var(--drift),100vh,0) rotate(360deg) } }
+.season-fall { position: absolute; top: -5%; animation-name: season-fall; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+@keyframes season-rise { from { transform: translate3d(0,100vh,0); opacity: 0 } 15% { opacity: 1 } to { transform: translate3d(var(--drift),-10vh,0); opacity: 0 } }
+@keyframes season-fly { from { transform: translate3d(-10vw,20vh,0) } to { transform: translate3d(110vw,-10vh,0) } }
+@keyframes season-twinkle-float { 0%,100% { opacity: .2; transform: translateY(0) scale(.8) } 50% { opacity: 1; transform: translateY(-12px) scale(1) } }
+.season-paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .season-fall { animation: none; display: none; } }
+
+
 

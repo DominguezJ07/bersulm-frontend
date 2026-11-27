@@ -1,1 +1,5 @@
 export { AdminLoyaltyPanel } from './AdminLoyaltyPanel'
+export { HowLoyaltyWorks } from './HowLoyaltyWorks'
+export { LoyaltyMemberCard } from './LoyaltyMemberCard'
+export { LoyaltyProgressPanel } from './LoyaltyProgressPanel'
+export { RewardsWallet } from './RewardsWallet'

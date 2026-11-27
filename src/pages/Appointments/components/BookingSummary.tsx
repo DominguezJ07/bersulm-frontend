@@ -1,9 +1,9 @@
-import { Scissors } from 'lucide-react'
-import { Button } from '@/components/ui'
+import { CalendarDays, Clock, Timer } from 'lucide-react'
 import { formatSpanishDate } from '@/lib/format'
+import { getCategoryMeta } from '@/components/services/serviceCategoryMeta'
 import type { Service, AppointmentQuote } from '@/types'
 
-interface BookingSummaryProps {
+export interface BookingSummaryProps {
   selectedService: Service | null
   selectedDate: Date | null
   selectedTime: string
@@ -14,9 +14,13 @@ interface BookingSummaryProps {
   onConfirm: () => void
 }
 
-function formatServicePrice(service: Service): string {
-  if (typeof service.price === 'number') return `$${service.price}`
-  return service.price || '-'
+function formatServicePrice(service: Service | null): string {
+  if (!service) return '-'
+  const numeric = typeof service.price === 'number' ? service.price : Number(service.price)
+  if (!Number.isNaN(numeric)) {
+    return `$${numeric.toLocaleString('es-CO')}`
+  }
+  return String(service.price || '-')
 }
 
 function formatQuotePrice(value: number | string | undefined): string {
@@ -24,6 +28,12 @@ function formatQuotePrice(value: number | string | undefined): string {
   const num = typeof value === 'string' ? parseFloat(value) : value
   if (isNaN(num)) return String(value)
   return `$${Math.round(num).toLocaleString('es-CO')}`
+}
+
+function formatCapitalizedDate(date: Date | null): string {
+  if (!date) return '-'
+  const str = formatSpanishDate(date)
+  return str.charAt(0).toUpperCase() + str.slice(1)
 }
 
 export function BookingSummary({
@@ -40,93 +50,167 @@ export function BookingSummary({
   const finalPrice = hasDiscount ? quote?.finalPrice : selectedService?.price
   const originalPrice = hasDiscount ? quote?.originalPrice : undefined
 
+  const { Icon: ServiceIcon } = getCategoryMeta(selectedService?.category)
+  const duration =
+    selectedService?.durationMin ??
+    selectedService?.duration ??
+    selectedService?.length ??
+    selectedService?.duration_minutes ??
+    30
+
+  const discountAmount =
+    hasDiscount && quote ? quote.originalPrice - quote.finalPrice : 0
+
   return (
-    <section className="space-y-8">
-      <div className="rounded-[32px] border border-[var(--border-color)] bg-[var(--bg-secondary)] p-8 shadow-xl">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.35em] text-gold">Resumen de la reserva</p>
-            <h2 className="mt-3 text-3xl font-semibold text-[var(--text-primary)]">Confirma tu cita</h2>
-          </div>
-          <div className="rounded-3xl bg-[var(--bg-tertiary)] px-4 py-3 text-sm uppercase tracking-[0.35em] text-gold">
-            Total {selectedService
-              ? (hasDiscount ? formatQuotePrice(quote?.finalPrice) : formatServicePrice(selectedService))
-              : '-'}
-          </div>
-        </div>
+    <section className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)]">
+      <div className="grid md:grid-cols-[1fr_320px]">
+        {/* IZQUIERDA */}
+        <div className="p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+            Resumen
+          </p>
+          <h2 className="mt-2 text-2xl font-semibold text-[var(--text-primary)]">
+            Revisa y confirma
+          </h2>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <div className="rounded-[28px] border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--bg-tertiary)] text-gold">
-              <Scissors size={22} />
+          <dl className="mt-6 divide-y divide-[var(--border-color)]">
+            {/* 1. Servicio */}
+            <div className="flex items-center gap-4 py-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
+                <ServiceIcon size={20} aria-hidden="true" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <dt className="text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  Servicio
+                </dt>
+                <dd className="truncate text-base font-semibold text-[var(--text-primary)]">
+                  {selectedService?.name || selectedService?.title || 'Servicio'}
+                </dd>
+              </div>
             </div>
-            <p className="mt-4 text-sm uppercase tracking-[0.35em] text-gold">Servicio</p>
-            <p className="mt-3 text-lg font-semibold text-[var(--text-primary)]">
-              {selectedService?.name || selectedService?.title}
-            </p>
-          </div>
-          <div className="rounded-[28px] border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
-            <p className="text-sm uppercase tracking-[0.35em] text-gold">Fecha</p>
-            <p className="mt-3 text-lg font-semibold text-[var(--text-primary)]">
-              {selectedDate ? formatSpanishDate(selectedDate) : '-'}
-            </p>
-          </div>
-          <div className="rounded-[28px] border border-[var(--border-color)] bg-[var(--bg-card)] p-6">
-            <p className="text-sm uppercase tracking-[0.35em] text-gold">Hora</p>
-            <p className="mt-3 text-lg font-semibold text-[var(--text-primary)]">{selectedTime || '-'}</p>
-          </div>
+
+            {/* 2. Fecha */}
+            <div className="flex items-center gap-4 py-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
+                <CalendarDays size={20} aria-hidden="true" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <dt className="text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  Fecha
+                </dt>
+                <dd className="truncate text-base font-semibold text-[var(--text-primary)]">
+                  {formatCapitalizedDate(selectedDate)}
+                </dd>
+              </div>
+            </div>
+
+            {/* 3. Hora */}
+            <div className="flex items-center gap-4 py-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
+                <Clock size={20} aria-hidden="true" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <dt className="text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  Hora
+                </dt>
+                <dd className="truncate text-base font-semibold text-[var(--text-primary)]">
+                  {selectedTime || '-'}
+                </dd>
+              </div>
+            </div>
+
+            {/* 4. Duración */}
+            <div className="flex items-center gap-4 py-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
+                <Timer size={20} aria-hidden="true" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <dt className="text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  Duración
+                </dt>
+                <dd className="truncate text-base font-semibold text-[var(--text-primary)]">
+                  {duration} min
+                </dd>
+              </div>
+            </div>
+          </dl>
         </div>
 
-        {requestError && (
-          <div className="mt-6 rounded-lg bg-red-500/10 p-4 text-sm text-red-400">
-            {requestError}
-          </div>
-        )}
+        {/* DERECHA */}
+        <div className="flex flex-col border-t border-dashed border-[var(--border-color)] bg-[var(--bg-tertiary)] p-6 sm:p-8 md:border-t-0 md:border-l">
+          <div className="space-y-3">
+            <div className="flex justify-between text-sm">
+              <span className="text-[var(--text-secondary)]">Subtotal</span>
+              <span className="font-semibold text-[var(--text-primary)]">
+                {hasDiscount && quote && originalPrice !== undefined
+                  ? formatQuotePrice(originalPrice)
+                  : formatServicePrice(selectedService)}
+              </span>
+            </div>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.35em] text-gold">Total</p>
-            <div className="mt-2 flex flex-wrap items-center gap-3">
-              {hasDiscount && originalPrice !== undefined && (
-                <p className="text-xl text-[var(--text-muted)] line-through">
-                  {formatQuotePrice(originalPrice)}
-                </p>
-              )}
-              <p className="text-4xl font-bold text-gold">
-                {selectedService
-                  ? (hasDiscount ? formatQuotePrice(finalPrice) : formatServicePrice(selectedService))
-                  : '-'}
-              </p>
-              {hasDiscount && (
-                <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
-                  🎂 Cumpleaños −{quote?.discountPercent}%
+            {hasDiscount && quote && (
+              <div className="flex justify-between text-sm">
+                <span className="font-medium text-gold">
+                  Cumpleaños −{quote.discountPercent}%
                 </span>
-              )}
-            </div>
-            {hasDiscount && (
-              <p className="mt-2 text-sm text-[var(--text-secondary)]">
-                Descuento de cumpleaños aplicado hoy a tu reserva.
-              </p>
+                <span className="font-semibold text-gold">
+                  −{formatQuotePrice(discountAmount)}
+                </span>
+              </div>
             )}
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button
-              variant="secondary"
-              onClick={onBack}
-              className="w-full px-8 py-4 sm:w-auto"
-            >
-              Atrás
-            </Button>
-            <Button
+
+          <div className="my-5 h-px w-full bg-[var(--border-color)]" />
+
+          <div className="flex items-baseline justify-between">
+            <span className="text-base font-semibold text-[var(--text-primary)]">
+              Total
+            </span>
+            <span className="text-3xl font-bold tabular-nums text-[var(--gold-text)]">
+              {hasDiscount && quote
+                ? formatQuotePrice(finalPrice)
+                : formatServicePrice(selectedService)}
+            </span>
+          </div>
+
+          {requestError && (
+            <div className="mt-4 rounded-xl bg-red-500/10 p-3 text-sm text-red-400">
+              {requestError}
+            </div>
+          )}
+
+          <div className="mt-auto pt-6">
+            <button
+              type="button"
               onClick={onConfirm}
               disabled={submitting}
-              className="w-full px-8 py-4 sm:w-auto"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-gold py-3.5 text-sm font-semibold text-on-accent transition hover:brightness-110 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
-              {submitting ? 'Procesando...' : 'Confirmar Reserva'}
-            </Button>
+              {submitting ? (
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-on-accent border-t-transparent" />
+                  <span>Confirmando...</span>
+                </>
+              ) : (
+                'Confirmar reserva'
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onBack}
+              className="mt-3 w-full text-center text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              Cambiar fecha u hora
+            </button>
+
+            <p className="mt-4 text-center text-xs text-[var(--text-muted)]">
+              Puedes cancelar desde Mis citas.
+            </p>
           </div>
         </div>
       </div>
     </section>
   )
 }
+export default BookingSummary

@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import toast from 'react-hot-toast'
 import { AuthProvider } from './context/AuthContext'
+import { AdminNotificationsProvider } from './context/AdminNotificationsContext'
+import { SeasonThemeProvider } from './context/SeasonThemeContext'
 import { Layout } from './components/layout'
 import { PrivateRoute } from './components/routes'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
@@ -13,19 +15,21 @@ import { onForegroundMessage } from './lib/firebase'
 const Home = lazy(() => import('./pages/Home'))
 const Services = lazy(() => import('./pages/Services'))
 const Appointments = lazy(() => import('./pages/Appointments'))
-const Rewards = lazy(() => import('./pages/Rewards'))
 const Sorteo = lazy(() => import('./pages/Sorteo'))
+const League = lazy(() => import('./pages/League'))
 const Loyalty = lazy(() => import('./pages/Loyalty'))
 const LoyaltyMinigame = lazy(() => import('./pages/Loyalty/Minigame'))
 const Settings = lazy(() => import('./pages/Settings'))
 const Login = lazy(() => import('./pages/Auth/Login'))
 const Register = lazy(() => import('./pages/Auth/Register'))
 const AdminDashboard = lazy(() => import('./pages/Admin'))
+const AdminClients = lazy(() => import('./pages/AdminClients'))
+const AdminLeague = lazy(() => import('./pages/AdminLeague'))
 
 function PageLoader() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-gold border-gray-700" />
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-gold border-[var(--border-color)]" />
     </div>
   )
 }
@@ -48,10 +52,12 @@ function App() {
       <HelmetProvider>
         <BrowserRouter>
           <AuthProvider>
-            <AppointmentNotifications />
-            <BirthdayGreetingModal />
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
+            <AdminNotificationsProvider>
+              <SeasonThemeProvider>
+                <AppointmentNotifications />
+                <BirthdayGreetingModal />
+                <Suspense fallback={<PageLoader />}>
+                <Routes>
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
 
@@ -70,10 +76,13 @@ function App() {
                   />
                   <Route path="/appointments" element={<Navigate to="/reservas" replace />} />
 
-                  <Route path="/premios" element={<Rewards />} />
-                  <Route path="/rewards" element={<Navigate to="/premios" replace />} />
+                  <Route path="/premios" element={<Navigate to="/sorteo" replace />} />
+                  <Route path="/rewards" element={<Navigate to="/sorteo" replace />} />
 
                   <Route path="/sorteo" element={<Sorteo />} />
+
+                  <Route path="/liga" element={<League />} />
+                  <Route path="/league" element={<Navigate to="/liga" replace />} />
 
                   <Route
                     path="/fidelidad"
@@ -106,11 +115,29 @@ function App() {
                       </PrivateRoute>
                     }
                   />
+                  <Route
+                    path="/admin/clientes"
+                    element={
+                      <PrivateRoute adminOnly>
+                        <AdminClients />
+                      </PrivateRoute>
+                    }
+                  />
+                  <Route
+                    path="/admin/liga"
+                    element={
+                      <PrivateRoute adminOnly>
+                        <AdminLeague />
+                      </PrivateRoute>
+                    }
+                  />
 
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Route>
               </Routes>
             </Suspense>
+            </SeasonThemeProvider>
+            </AdminNotificationsProvider>
           </AuthProvider>
         </BrowserRouter>
       </HelmetProvider>

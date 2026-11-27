@@ -13,6 +13,10 @@ export const authService = {
     }
     return response.data
   },
+  me: async (): Promise<User> => {
+    const r = await api.get('/auth/me')
+    return r.data?.data ?? r.data
+  },
   sendFcmToken: async (fcmToken: string): Promise<void> => {
     await api.post('/auth/fcm-token', { fcmToken })
   },

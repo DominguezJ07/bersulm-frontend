@@ -12,6 +12,7 @@ export interface Service {
   length?: number
   duration_minutes?: number
   category?: 'corte' | 'barba' | 'color' | 'extra' | string
+  leaguePoints?: number
   image?: string
   icon?: string
   isActive?: boolean

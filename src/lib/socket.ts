@@ -1,5 +1,6 @@
 import { io, Socket } from 'socket.io-client'
 import toast from 'react-hot-toast'
+import { getAuthToken } from './api'
 
 let socket: Socket | null = null
 let isConnecting = false
@@ -14,13 +15,15 @@ const listeners: Record<string, Function[]> = {
   'appointment:completed': [],
   'appointment:cancelled': [],
   'appointment:cancelled-by-admin': [],
+  'appearance:updated': [],
+  'league:updated': [],
 }
 
 function notify(event: string, data: unknown) {
   listeners[event]?.forEach((fn) => fn(data))
 }
 
-export function connectSocket(token: string, userId: string) {
+export function connectSocket(_token?: string, _userId?: string) {
   if (socket?.connected || isConnecting) return
   isConnecting = true
 
@@ -29,8 +32,12 @@ export function connectSocket(token: string, userId: string) {
     socket = null
   }
 
-  socket = io('http://localhost:3000', {
-    auth: { token },
+  const socketUrl = import.meta.env.VITE_SOCKET_URL || window.location.origin
+
+  socket = io(socketUrl, {
+    auth: (cb: (data: { token: string | null }) => void) => {
+      cb({ token: getAuthToken() })
+    },
     transports: ['websocket', 'polling'],
     reconnection: true,
     reconnectionAttempts: 5,
@@ -39,7 +46,6 @@ export function connectSocket(token: string, userId: string) {
 
   socket.on('connect', () => {
     isConnecting = false
-    socket?.emit('join-user', userId)
   })
 
   socket.on('connect_error', () => {
@@ -68,6 +74,10 @@ export function connectSocket(token: string, userId: string) {
     notify('raffle:updated', data)
   })
 
+  socket.on('appearance:updated', (data) => {
+    notify('appearance:updated', data)
+  })
+
   socket.on('appointment:created', (data) => {
     notify('appointment:created', data)
   })
@@ -88,6 +98,10 @@ export function connectSocket(token: string, userId: string) {
     notify('appointment:cancelled-by-admin', data)
   })
 
+  socket.on('league:updated', (data) => {
+    notify('league:updated', data)
+  })
+
   socket.on('disconnect', () => {
     isConnecting = false
   })
@@ -104,12 +118,12 @@ export function disconnectSocket() {
   })
 }
 
-export function onSocketEvent(
+export function onSocketEvent<T = any>(
   event: string,
-  handler: (data: unknown) => void
+  handler: (data: T) => void
 ): () => void {
   if (!listeners[event]) listeners[event] = []
-  listeners[event].push(handler)
+  listeners[event].push(handler as Function)
   return () => {
     listeners[event] =
       listeners[event]?.filter((fn) => fn !== handler) ?? []

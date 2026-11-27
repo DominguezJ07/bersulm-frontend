@@ -1,9 +1,9 @@
-import { Clock, Scissors, Check } from 'lucide-react'
-import { Button } from '@/components/ui'
+import { Clock, Check } from 'lucide-react'
 import { useBirthdayPerk } from '@/hooks/useBirthdayPerk'
+import { getCategoryMeta } from '@/components/services/serviceCategoryMeta'
 import type { Service } from '@/types'
 
-interface ServiceSelectorProps {
+export interface ServiceSelectorProps {
   services: Service[]
   selectedService: Service | null
   loading: boolean
@@ -13,30 +13,31 @@ interface ServiceSelectorProps {
   canContinue: boolean
 }
 
-function formatPrice(service: Service): string {
-  if (typeof service.price === 'number') return `$${service.price}`
-  return service.price || service.cost || '-'
+function formatPrice(price: unknown): string {
+  if (price === undefined || price === null || price === '') return '-'
+  const numeric = typeof price === 'number' ? price : Number(price)
+  if (!Number.isNaN(numeric)) {
+    return `$${numeric.toLocaleString('es-CO')}`
+  }
+  return String(price).startsWith('$') ? String(price) : `$${price}`
 }
 
-function formatDuration(service: Service): string {
-  const duration = service.durationMin || service.duration || service.length || service.duration_minutes
-  return duration ? `${duration} min` : '-'
+function getDuration(service: Service): number | string {
+  return (
+    service.durationMin ??
+    service.duration ??
+    service.length ??
+    service.duration_minutes ??
+    30
+  )
 }
 
 function getDisplayKey(service: Service): string {
-  return String(service._id || service.id || service.name || service.title || crypto.randomUUID())
+  return String(service._id || service.id || service.name || service.title || '')
 }
 
 function getServiceKey(service: Service | null): string {
   return service ? String(service._id || service.id || service.name || service.title || '') : ''
-}
-
-function getDisplayName(service: Service): string {
-  return service.name || service.title || 'Servicio'
-}
-
-function getDisplayDesc(service: Service): string {
-  return service.description || service.desc || ''
 }
 
 function isBirthdayEligible(
@@ -57,8 +58,8 @@ export function ServiceSelector({
   loading,
   error,
   onSelect,
-  onContinue,
-  canContinue,
+  onContinue: _onContinue,
+  canContinue: _canContinue,
 }: ServiceSelectorProps) {
   const { data: birthdayPerk } = useBirthdayPerk()
   const birthdayAvailable = birthdayPerk?.available ?? false
@@ -67,7 +68,7 @@ export function ServiceSelector({
     return (
       <section className="flex items-center justify-center py-20">
         <div className="flex items-center gap-3">
-          <div className="h-6 w-6 animate-spin rounded-full border-4 border-t-gold border-gray-200" />
+          <div className="h-6 w-6 animate-spin rounded-full border-4 border-t-gold border-[var(--border-color)]" />
           <span className="text-[var(--text-secondary)]">Cargando servicios...</span>
         </div>
       </section>
@@ -91,75 +92,95 @@ export function ServiceSelector({
   }
 
   return (
-    <section className="space-y-8">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+    <section>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {services.map((service) => {
           const selected =
             Boolean(selectedService) &&
             getServiceKey(selectedService) === getServiceKey(service)
+          const { Icon, label } = getCategoryMeta(service.category)
+          const duration = getDuration(service)
+          const description = service.description || service.desc
 
           return (
             <button
               key={getDisplayKey(service)}
               type="button"
+              aria-pressed={selected}
               onClick={() => onSelect(service)}
-              className={`relative flex flex-col items-start rounded-[28px] border p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_20px_50px_rgba(245,166,35,0.18)] ${
+              className={`group relative flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 selected
-                  ? 'border-gold bg-[var(--bg-secondary)]'
-                  : 'border-[var(--border-color)] bg-[var(--bg-tertiary)]'
+                  ? 'border-gold bg-gold/5 shadow-[0_12px_30px_-10px_var(--accent-glow)]'
+                  : 'border-[var(--border-color)] bg-[var(--bg-secondary)] hover:-translate-y-0.5 hover:border-gold/50'
               }`}
             >
+              {/* 1. Icono de la categoría */}
               <div
-                className={`absolute top-3 right-3 flex h-6 w-6 items-center justify-center rounded-full border transition-all duration-300 ${
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ring-1 ring-gold/30 transition-colors ${
                   selected
-                    ? 'border-transparent bg-gold'
-                    : 'border-[var(--border-color)] bg-[var(--bg-tertiary)]'
+                    ? 'bg-gold text-on-accent'
+                    : 'bg-gold/10 text-gold'
                 }`}
               >
-                {selected ? <Check size={14} className="text-surface-dark" strokeWidth={3} /> : null}
+                <Icon size={22} aria-hidden="true" />
               </div>
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--bg-tertiary)] text-gold">
-                <Scissors size={28} />
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <h3 className="text-2xl font-semibold text-[var(--text-primary)]">
-                  {getDisplayName(service)}
-                </h3>
-                {birthdayAvailable && isBirthdayEligible(service, birthdayPerk?.eligibleCategories) && (
-                  <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-xs font-semibold text-gold">
-                    −{birthdayPerk?.discountPercent ?? 20}% hoy
+
+              {/* 2. Columna central */}
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="truncate text-base font-semibold text-[var(--text-primary)]">
+                    {service.name || service.title || 'Servicio'}
                   </span>
+                  {birthdayAvailable &&
+                    isBirthdayEligible(service, birthdayPerk?.eligibleCategories) && (
+                      <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-xs font-semibold text-gold">
+                        −{birthdayPerk?.discountPercent ?? 20}% hoy
+                      </span>
+                    )}
+                </div>
+
+                {description && (
+                  <p className="mt-1 line-clamp-1 text-sm text-[var(--text-secondary)]">
+                    {description}
+                  </p>
                 )}
+
+                <div className="mt-3 flex items-center gap-3 text-xs text-[var(--text-muted)]">
+                  <span className="inline-flex items-center gap-1">
+                    <Clock size={13} aria-hidden="true" />
+                    <span>{duration} min</span>
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="uppercase tracking-wider">{label}</span>
+                </div>
               </div>
-              {getDisplayDesc(service) && (
-                <p className="mt-2 text-sm text-[var(--text-secondary)]">
-                  {getDisplayDesc(service)}
-                </p>
-              )}
-              <div className="mt-3 flex items-center gap-2 text-sm leading-6 text-[var(--text-secondary)]">
-                <Clock size={16} />
-                <span>Duración {formatDuration(service)}</span>
-              </div>
-              <div className="mt-6 flex w-full items-center justify-between gap-4">
-                <span className="text-2xl font-bold text-gold">{formatPrice(service)}</span>
-                <span className="rounded-full bg-[var(--bg-tertiary)] px-3 py-2 text-xs uppercase tracking-[0.35em] text-[var(--text-secondary)]">
-                  {formatDuration(service)}
+
+              {/* 3. Columna derecha */}
+              <div className="flex flex-col items-end gap-3">
+                <span className="text-lg font-bold tabular-nums text-[var(--gold-text)]">
+                  {formatPrice(service.price)}
                 </span>
+                <div
+                  className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${
+                    selected
+                      ? 'bg-gold'
+                      : 'border border-[var(--border-color)]'
+                  }`}
+                >
+                  {selected && (
+                    <Check
+                      size={14}
+                      strokeWidth={3}
+                      className="text-on-accent"
+                    />
+                  )}
+                </div>
               </div>
             </button>
           )
         })}
       </div>
-
-      <div className="flex justify-end">
-        <Button
-          onClick={onContinue}
-          disabled={!canContinue}
-          className={`px-8 py-4 ${!canContinue ? 'cursor-not-allowed opacity-50' : ''}`}
-        >
-          Continuar
-        </Button>
-      </div>
     </section>
   )
 }
+export default ServiceSelector

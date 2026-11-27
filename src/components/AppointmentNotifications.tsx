@@ -29,19 +29,25 @@ export function AppointmentNotifications() {
         if (!isAdmin) return
 
         const d = data as {
-          userId?: { name?: string; email?: string }
-          serviceId?: { name?: string; price?: number }
+          _id?: string
           date?: string
           time?: string
+          status?: string
+          serviceName?: string
+          clientName?: string
+          userId?: { name?: string; email?: string }
+          serviceId?: { name?: string; price?: number }
         }
 
         const clientName =
-          typeof d.userId === 'object' && d.userId?.name
-            ? d.userId.name : 'Un cliente'
+          d.clientName ||
+          (typeof d.userId === 'object' && d.userId?.name
+            ? d.userId.name : 'Un cliente')
 
         const serviceName =
-          typeof d.serviceId === 'object' && d.serviceId?.name
-            ? d.serviceId.name : 'un servicio'
+          d.serviceName ||
+          (typeof d.serviceId === 'object' && d.serviceId?.name
+            ? d.serviceId.name : 'un servicio')
 
         const price =
           typeof d.serviceId === 'object' && d.serviceId?.price
@@ -57,7 +63,7 @@ export function AppointmentNotifications() {
               <p style={{
                 fontWeight: 'bold',
                 marginBottom: '6px',
-                color: '#f5a623',
+                color: 'var(--color-gold)',
                 fontSize: '15px'
               }}>
                 📅 Nueva reserva
@@ -78,7 +84,7 @@ export function AppointmentNotifications() {
               <p style={{
                 marginTop: '8px',
                 fontSize: '11px',
-                color: '#888'
+                color: 'var(--text-muted)'
               }}>
                 Toca para cerrar
               </p>
@@ -87,9 +93,9 @@ export function AppointmentNotifications() {
           {
             duration: 15000,
             style: {
-              background: '#1a1209',
-              color: '#fff',
-              border: '1px solid rgba(245,166,35,0.3)',
+              background: 'var(--bg-secondary)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--accent-glow)',
               borderRadius: '16px',
               padding: '16px',
               maxWidth: '320px',
@@ -99,7 +105,24 @@ export function AppointmentNotifications() {
         )
 
         queryClient.invalidateQueries({
+          queryKey: ['admin-appointments']
+        })
+        queryClient.invalidateQueries({
           queryKey: ['admin-appointments-recent']
+        })
+        queryClient.invalidateQueries({
+          queryKey: ['admin-stats']
+        })
+      }
+    )
+
+    // Cita cancelada — admin
+    const unsubCancelled = onSocketEvent(
+      'appointment:cancelled',
+      () => {
+        if (!isAdmin) return
+        queryClient.invalidateQueries({
+          queryKey: ['admin-appointments']
         })
         queryClient.invalidateQueries({
           queryKey: ['admin-stats']
@@ -112,7 +135,14 @@ export function AppointmentNotifications() {
       'appointment:confirmed',
       (data: unknown) => {
         if (isAdmin) return
-        const d = data as { date?: string; time?: string }
+        const d = data as {
+          _id?: string
+          date?: string
+          time?: string
+          status?: string
+          serviceName?: string
+          clientName?: string
+        }
         toast.success(
           `✅ Cita confirmada para el ${d.date} a las ${d.time}`,
           { duration: 6000 }
@@ -127,12 +157,23 @@ export function AppointmentNotifications() {
     const unsubCompleted = onSocketEvent(
       'appointment:completed',
       (data: unknown) => {
-        if (isAdmin) return
+        if (isAdmin) {
+          queryClient.invalidateQueries({
+            queryKey: ['admin-appointments']
+          })
+          queryClient.invalidateQueries({
+            queryKey: ['admin-stats']
+          })
+          return
+        }
         const d = data as {
+          _id?: string
           appointmentId?: string
           serviceName?: string
           date?: string
           time?: string
+          status?: string
+          clientName?: string
         }
 
         toast.success(
@@ -142,7 +183,7 @@ export function AppointmentNotifications() {
 
         setTimeout(() => {
           setPendingReview({
-            appointmentId: d.appointmentId || '',
+            appointmentId: d._id || d.appointmentId || '',
             serviceName: d.serviceName || 'tu servicio',
             date: d.date || '',
             time: d.time || '',
@@ -160,7 +201,14 @@ export function AppointmentNotifications() {
       'appointment:cancelled-by-admin',
       (data: unknown) => {
         if (isAdmin) return
-        const d = data as { date?: string; time?: string }
+        const d = data as {
+          _id?: string
+          date?: string
+          time?: string
+          status?: string
+          serviceName?: string
+          clientName?: string
+        }
         toast.error(
           `❌ Tu cita del ${d.date} a las ${d.time} fue cancelada`,
           { duration: 8000 }
@@ -173,6 +221,7 @@ export function AppointmentNotifications() {
 
     return () => {
       unsubCreated()
+      unsubCancelled()
       unsubConfirmed()
       unsubCompleted()
       unsubCancelledByAdmin()

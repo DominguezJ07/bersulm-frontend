@@ -13,6 +13,7 @@ export interface User {
   isAdmin?: boolean
   avatar?: string | null
   birthday?: Birthday | null
+  memberCode?: string | null
 }
 
 export interface LoginPayload {

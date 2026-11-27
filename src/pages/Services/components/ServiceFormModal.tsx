@@ -13,6 +13,7 @@ const serviceSchema = z.object({
   icon: z.string().min(1, 'El ícono es requerido'),
   category: z.enum(['corte', 'barba', 'color', 'extra']),
   order: z.coerce.number().default(0),
+  leaguePoints: z.coerce.number().min(0, 'No puede ser negativo').max(1000, 'Máximo 1000 puntos').default(0),
 })
 
 type ServiceFormData = {
@@ -23,6 +24,7 @@ type ServiceFormData = {
   icon: string
   category: 'corte' | 'barba' | 'color' | 'extra'
   order: number
+  leaguePoints: number
 }
 
 interface ServiceFormModalProps {
@@ -55,6 +57,7 @@ export function ServiceFormModal({
       icon: '\u2702\ufe0f',
       category: 'corte',
       order: 0,
+      leaguePoints: 0,
     },
   })
 
@@ -72,6 +75,7 @@ export function ServiceFormModal({
         icon: editingService.icon || '\u2702\ufe0f',
         category: (editingService.category as any) || 'corte',
         order: editingService.order || 0,
+        leaguePoints: editingService.leaguePoints ?? 0,
       })
     } else {
       reset({
@@ -82,6 +86,7 @@ export function ServiceFormModal({
         icon: '\u2702\ufe0f',
         category: 'corte',
         order: 0,
+        leaguePoints: 0,
       })
     }
   }, [editingService, reset, isOpen])
@@ -287,6 +292,32 @@ export function ServiceFormModal({
             </p>
           </div>
 
+          {/* Puntos de Liga */}
+          <div>
+            <label className="mb-1.5 block text-sm font-medium
+              text-[var(--text-primary)]">
+              Puntos de Liga
+            </label>
+            <input
+              {...register('leaguePoints')}
+              type="number"
+              min="0"
+              max="1000"
+              placeholder="0"
+              className="w-full rounded-xl border border-[var(--border-color)]
+                bg-[var(--bg-card)] px-4 py-3 text-sm font-bold text-[var(--gold-text)]
+                outline-none transition focus:border-gold"
+            />
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
+              Se suman al completar la cita
+            </p>
+            {errors.leaguePoints && (
+              <p className="mt-1 text-xs text-red-400">
+                {errors.leaguePoints.message}
+              </p>
+            )}
+          </div>
+
           {/* Botones */}
           <div className="flex gap-3 pt-2">
             <button
@@ -303,7 +334,7 @@ export function ServiceFormModal({
               type="submit"
               disabled={isSubmitting}
               className="flex-1 rounded-xl bg-gold py-3 text-sm
-                font-semibold text-surface-dark transition
+                font-semibold text-on-accent transition
                 hover:brightness-110 disabled:opacity-60
                 disabled:cursor-not-allowed"
             >

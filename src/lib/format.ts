@@ -1,5 +1,7 @@
+import { parseLocalDate } from './dates'
+
 export function formatSpanishDate(date: Date | string): string {
-  const d = typeof date === 'string' ? new Date(date) : date
+  const d = typeof date === 'string' ? parseLocalDate(date) || new Date(date) : date
   return new Intl.DateTimeFormat('es-ES', {
     weekday: 'long',
     day: 'numeric',

@@ -69,7 +69,7 @@ export function PostCompletionReviewModal({
           </p>
           <button
             onClick={onClose}
-            className="mt-6 w-full rounded-xl bg-gold py-3 text-sm font-semibold text-surface-dark transition hover:brightness-110"
+            className="mt-6 w-full rounded-xl bg-gold py-3 text-sm font-semibold text-on-accent transition hover:brightness-110"
           >
             Cerrar
           </button>
@@ -178,11 +178,11 @@ export function PostCompletionReviewModal({
             type="button"
             onClick={handleSubmit}
             disabled={isSubmitting || rating === 0}
-            className="flex-1 rounded-xl bg-gold py-3 text-sm font-semibold text-surface-dark transition hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex-1 rounded-xl bg-gold py-3 text-sm font-semibold text-on-accent transition hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <span className="flex items-center justify-center gap-2">
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-t-surface-dark border-surface-dark/30" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-t-on-accent border-on-accent/30" />
                 Enviando...
               </span>
             ) : (

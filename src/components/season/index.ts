@@ -1,0 +1,6 @@
+export { SEASON_DECOR, getSeasonDecor } from './seasonDecor'
+export type { Ornament, Strip, HeroEffect } from './seasonDecor'
+export { useSeasonEffects } from './useSeasonEffects'
+export { LogoOrnament } from './LogoOrnament'
+export { DecorStrip } from './DecorStrip'
+export { HeroEffects } from './HeroEffects'

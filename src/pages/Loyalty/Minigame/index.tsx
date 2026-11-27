@@ -18,7 +18,7 @@ interface CardState {
   flipping: boolean
 }
 
-const CONFETTI_COLORS = ['#f5a623', '#d4891a', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#dfe6e9']
+const CONFETTI_COLORS = ['rgb(245,166,35)', 'rgb(212,137,26)', 'rgb(255,107,107)', 'rgb(78,205,196)', 'rgb(69,183,209)', 'rgb(150,206,180)', 'rgb(255,234,167)', 'rgb(223,230,233)']
 const CONFETTI_COUNT = 40
 
 export default function LoyaltyMinigame() {
@@ -133,7 +133,7 @@ export default function LoyaltyMinigame() {
   if (phase === 'loading') {
     return (
       <main className="flex min-h-screen items-center justify-center px-6 pb-24 pt-8 sm:px-8 lg:px-10">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-gold border-gray-700" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-gold border-[var(--border-color)]" />
       </main>
     )
   }
@@ -147,7 +147,7 @@ export default function LoyaltyMinigame() {
             <p className="mb-4 text-lg text-[var(--text-secondary)]">{error}</p>
             <button
               onClick={handleBack}
-              className="inline-flex items-center gap-2 rounded-lg bg-gold px-6 py-2 font-semibold text-surface-dark transition-all hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-lg bg-gold px-6 py-2 font-semibold text-on-accent transition-all hover:brightness-110"
             >
               <ArrowLeft size={18} />
               Volver a Fidelidad
@@ -172,8 +172,8 @@ export default function LoyaltyMinigame() {
             100% { transform: scale(1); opacity: 1; }
           }
           @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(245,166,35,0.4); }
-            50% { box-shadow: 0 0 40px rgba(245,166,35,0.7); }
+            0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
+            50% { box-shadow: 0 0 40px var(--accent-glow); }
           }
         `}</style>
 
@@ -206,7 +206,7 @@ export default function LoyaltyMinigame() {
                   ¡GANASTE!
                 </p>
                 <div className="my-4 inline-block rounded-xl bg-gold px-6 py-3">
-                  <p className="text-xl font-bold text-surface-dark">
+                  <p className="text-xl font-bold text-on-accent">
                     {result.reward?.name || 'Premio'}
                   </p>
                 </div>
@@ -229,7 +229,7 @@ export default function LoyaltyMinigame() {
 
           <button
             onClick={handleBack}
-            className="inline-flex items-center gap-2 rounded-xl bg-gold px-8 py-3 text-base font-bold text-surface-dark transition-all hover:brightness-110 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-xl bg-gold px-8 py-3 text-base font-bold text-on-accent transition-all hover:brightness-110 active:scale-95"
           >
             <ArrowLeft size={20} />
             Volver
@@ -304,12 +304,12 @@ export default function LoyaltyMinigame() {
                   <div
                     className={`card-back border-2 shadow-md ${
                       card.isWinner
-                        ? 'border-gold bg-gradient-to-br from-gold to-[#d4891a]'
+                        ? 'border-gold bg-gradient-to-br from-gold to-amber-600'
                         : 'border-[var(--border-color)] bg-[var(--bg-card)]'
                     }`}
                   >
                     {card.isWinner ? (
-                      <div className="text-center text-surface-dark">
+                      <div className="text-center text-on-accent">
                         <Sparkles size={24} className="mx-auto mb-1" />
                         <span className="text-xs font-bold">PREMIUM</span>
                       </div>
@@ -343,12 +343,12 @@ export default function LoyaltyMinigame() {
                   <div
                     className={`card-back border-2 shadow-md ${
                       card.isWinner
-                        ? 'border-gold bg-gradient-to-br from-gold to-[#d4891a]'
+                        ? 'border-gold bg-gradient-to-br from-gold to-amber-600'
                         : 'border-[var(--border-color)] bg-[var(--bg-card)]'
                     }`}
                   >
                     {card.isWinner ? (
-                      <div className="text-center text-surface-dark">
+                      <div className="text-center text-on-accent">
                         <Sparkles size={24} className="mx-auto mb-1" />
                         <span className="text-xs font-bold">PREMIUM</span>
                       </div>

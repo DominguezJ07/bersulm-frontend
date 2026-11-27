@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { useQueryClient } from '@tanstack/react-query'
+import { RefreshCw } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useAppointmentFlow } from './hooks/useAppointmentFlow'
 import {
@@ -11,36 +13,50 @@ import {
   BookingConfirmation,
   AppointmentHistory,
   AdminAppointmentsPanel,
+  BookingActionBar,
 } from './components'
 
 export default function Appointments() {
   const { user } = useAuth()
   const isAdmin = user?.role === 'admin'
   const flow = useAppointmentFlow()
+  const queryClient = useQueryClient()
   const [activeTab, setActiveTab] =
     useState<'nueva' | 'historial'>('nueva')
 
   // VISTA ADMIN — panel de gestión de citas
   if (isAdmin) {
+    const handleRefresh = () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-appointments'] })
+      queryClient.invalidateQueries({ queryKey: ['admin-stats'] })
+    }
+
     return (
-      <main className="min-h-screen bg-[var(--bg-primary)]
-        px-6 py-10 text-[var(--text-primary)] sm:px-8">
+      <main className="min-h-screen bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)] sm:px-8">
         <Helmet>
-          <title>Gestión de Citas | BERSULM</title>
+          <title>Agenda | BERSULM</title>
         </Helmet>
         <div className="mx-auto max-w-[var(--container-max)]">
-          <header className="mb-10">
-            <p className="text-sm uppercase tracking-[0.35em]
-              text-gold">
-              Administración
-            </p>
-            <h1 className="mt-4 text-4xl font-semibold sm:text-5xl">
-              Gestión de Citas
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg
-              text-[var(--text-secondary)]">
-              Confirma, completa o cancela las citas de tus clientes.
-            </p>
+          <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm uppercase tracking-[0.35em] text-gold">
+                Administración
+              </p>
+              <h1 className="mt-1 text-3xl font-semibold sm:text-4xl text-[var(--text-primary)]">
+                Agenda
+              </h1>
+              <p className="mt-1 text-sm sm:text-base text-[var(--text-secondary)]">
+                Confirma, completa o cancela las citas de tus clientes.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleRefresh}
+              className="inline-flex self-start sm:self-auto items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] transition hover:border-gold hover:text-gold cursor-pointer"
+            >
+              <RefreshCw size={15} />
+              Actualizar
+            </button>
           </header>
           <AdminAppointmentsPanel />
         </div>
@@ -77,53 +93,49 @@ export default function Appointments() {
           BERSULM en 3 pasos." />
       </Helmet>
       <div className="mx-auto max-w-[var(--container-max)]">
-        <header className="mb-10">
-          <p className="text-sm uppercase tracking-[0.35em]
-            text-gold">
-            Reservas
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold sm:text-5xl">
-            Reserva tu experiencia en BERSULM
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-gold">
-            Sigue el flujo de 3 pasos para elegir tu servicio,
-            seleccionar fecha y hora, y confirmar tu cita.
-          </p>
-        </header>
+        <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <header>
+            <p className="text-sm uppercase tracking-[0.35em] text-gold">
+              Reservas
+            </p>
+            <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">
+              Reserva tu experiencia
+            </h1>
+            <p className="mt-3 max-w-xl text-base text-[var(--text-secondary)]">
+              Elige servicio, fecha y hora. Te toma menos de un minuto.
+            </p>
+          </header>
 
-        {/* Tabs */}
-        <div className="mb-8 flex gap-1 rounded-full border
-          border-[var(--border-color)] bg-[var(--bg-card)]
-          p-1 w-fit">
-          <button
-            type="button"
-            onClick={() => setActiveTab('nueva')}
-            className={`rounded-full px-6 py-2.5 text-sm
-              font-semibold transition ${
+          {/* Tabs */}
+          <div className="flex gap-1 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] p-1 w-fit">
+            <button
+              type="button"
+              onClick={() => setActiveTab('nueva')}
+              className={`rounded-full px-6 py-2.5 text-sm font-semibold transition ${
                 activeTab === 'nueva'
-                  ? 'bg-gold text-surface-dark'
-                  : 'text-[var(--text-secondary)] hover:text-white'
+                  ? 'bg-gold text-on-accent'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
-          >
-            Nueva Reserva
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('historial')}
-            className={`rounded-full px-6 py-2.5 text-sm
-              font-semibold transition ${
+            >
+              Nueva Reserva
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('historial')}
+              className={`rounded-full px-6 py-2.5 text-sm font-semibold transition ${
                 activeTab === 'historial'
-                  ? 'bg-gold text-surface-dark'
-                  : 'text-[var(--text-secondary)] hover:text-white'
+                  ? 'bg-gold text-on-accent'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
-          >
-            Mis Citas
-          </button>
+            >
+              Mis Citas
+            </button>
+          </div>
         </div>
 
         {/* Tab Nueva Reserva */}
         {activeTab === 'nueva' && (
-          <>
+          <div className="pb-28">
             <StepIndicator currentStep={flow.step} />
 
             {flow.step === 0 && (
@@ -139,7 +151,7 @@ export default function Appointments() {
             )}
 
             {flow.step === 1 && (
-              <section className="space-y-8">
+              <section className="grid gap-6 lg:grid-cols-[minmax(0,400px)_1fr] lg:items-start">
                 <CalendarPicker
                   calendarMonth={flow.calendarMonth}
                   selectedDate={flow.selectedDate}
@@ -152,38 +164,8 @@ export default function Appointments() {
                   loading={flow.slotsLoading}
                   error={flow.requestError}
                   onSelect={flow.setSelectedTime}
+                  selectedDate={flow.selectedDate}
                 />
-                <div className="flex flex-col gap-3
-                  sm:flex-row sm:justify-between">
-                  <button
-                    type="button"
-                    onClick={flow.handleBack}
-                    className="rounded-full border
-                      border-[var(--border-color)]
-                      bg-[var(--bg-secondary)] px-8 py-4
-                      text-sm font-semibold
-                      text-[var(--text-primary)]
-                      transition hover:brightness-110
-                      sm:w-auto w-full"
-                  >
-                    Atrás
-                  </button>
-                  <button
-                    type="button"
-                    onClick={flow.handleNext}
-                    disabled={!flow.canContinueStep2}
-                    className={`w-full rounded-full bg-gold
-                      px-8 py-4 text-sm font-semibold
-                      text-surface-dark transition
-                      hover:brightness-110 sm:w-auto ${
-                        !flow.canContinueStep2
-                          ? 'cursor-not-allowed opacity-50'
-                          : ''
-                      }`}
-                  >
-                    Continuar
-                  </button>
-                </div>
               </section>
             )}
 
@@ -199,7 +181,19 @@ export default function Appointments() {
                 onConfirm={flow.handleConfirm}
               />
             )}
-          </>
+
+            {flow.step < 2 && (
+              <BookingActionBar
+                step={flow.step}
+                service={flow.selectedService}
+                date={flow.selectedDate}
+                time={flow.selectedTime}
+                canContinue={flow.step === 0 ? flow.canContinueStep1 : flow.canContinueStep2}
+                onBack={flow.handleBack}
+                onNext={flow.handleNext}
+              />
+            )}
+          </div>
         )}
 
         {/* Tab Mis Citas */}

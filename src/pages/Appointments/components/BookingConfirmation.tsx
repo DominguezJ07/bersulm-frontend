@@ -42,7 +42,7 @@ export function BookingConfirmation({
         <div className="mx-auto mb-8 flex h-24 w-24
           items-center justify-center rounded-full
           bg-gold/15 text-gold
-          shadow-[0_20px_50px_rgba(245,166,35,0.2)]
+          shadow-[0_20px_50px_var(--accent-glow-soft)]
           sm:h-28 sm:w-28">
           <Check size={36} />
         </div>

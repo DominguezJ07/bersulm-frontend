@@ -2,53 +2,74 @@ import { Check } from 'lucide-react'
 
 const steps = ['Servicio', 'Fecha y Hora', 'Confirmar']
 
-interface StepIndicatorProps {
+export interface StepIndicatorProps {
   currentStep: number
 }
 
 export function StepIndicator({ currentStep }: StepIndicatorProps) {
   return (
-    <section className="mb-10 rounded-[32px] border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 shadow-xl sm:p-8">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-xl font-semibold text-[var(--text-primary)]">
-          Paso {currentStep + 1} de 3
-        </h2>
-        <div className="flex-1">
-          <div className="flex items-center gap-3">
-            {steps.map((label, index) => {
-              const completed = index < currentStep
-              const active = index === currentStep
-              return (
-                <div key={label} className="flex items-center gap-3">
-                  <div
-                    className={`relative flex h-12 w-12 items-center justify-center rounded-full border ${
-                      completed || active
-                        ? 'border-gold bg-gold'
-                        : 'border-[var(--border-color)] bg-[var(--bg-primary)]'
-                    } ${active ? 'text-surface-dark' : 'text-[var(--text-primary)]'}`}
-                  >
-                    {completed ? (
-                      <Check size={18} className="text-surface-dark" />
-                    ) : (
-                      <span className="font-semibold">{index + 1}</span>
-                    )}
-                  </div>
-                  <div className="hidden text-sm uppercase tracking-[0.35em] text-[var(--text-secondary)] sm:block">
-                    {label}
-                  </div>
-                  {index < steps.length - 1 && (
-                    <div
-                      className={`h-[2px] flex-1 ${
-                        completed ? 'bg-gold' : 'bg-[var(--border-color)]'
-                      }`}
-                    />
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
+    <nav
+      aria-label="Progreso de la reserva"
+      className="mb-8 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-3 sm:px-6"
+    >
+      <span className="sr-only">Paso {currentStep + 1} de 3</span>
+      <ol className="flex items-center gap-2 sm:gap-3">
+        {steps.map((label, index) => {
+          const completed = index < currentStep
+          const active = index === currentStep
+
+          return (
+            <li
+              key={label}
+              className={
+                index < 2
+                  ? 'flex flex-1 items-center gap-2 sm:gap-3'
+                  : 'flex items-center gap-2 sm:gap-3'
+              }
+              aria-current={active ? 'step' : undefined}
+            >
+              <div
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-all ${
+                  completed
+                    ? 'bg-gold text-on-accent'
+                    : active
+                      ? 'bg-gold text-on-accent ring-4 ring-gold/20'
+                      : 'border border-[var(--border-color)] text-[var(--text-muted)]'
+                }`}
+              >
+                {completed ? (
+                  <Check size={14} strokeWidth={3} />
+                ) : (
+                  <span>{index + 1}</span>
+                )}
+              </div>
+
+              <span
+                className={`text-xs font-semibold uppercase tracking-[0.18em] ${
+                  active
+                    ? 'text-[var(--text-primary)]'
+                    : 'hidden sm:inline text-[var(--text-muted)]'
+                }`}
+              >
+                {label}
+              </span>
+
+              {index < 2 && (
+                <span
+                  aria-hidden
+                  className="h-px flex-1 rounded-full bg-[var(--border-color)] overflow-hidden"
+                >
+                  <span
+                    className="block h-full bg-gold transition-all duration-500"
+                    style={{ width: index < currentStep ? '100%' : '0%' }}
+                  />
+                </span>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
   )
 }
+export default StepIndicator

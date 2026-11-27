@@ -53,7 +53,7 @@ export function AdminLoyaltyPanel({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             onFocus={onSearchFocus}
-            placeholder="Buscar usuario por nombre, email o teléfono..."
+            placeholder="Buscar por nombre, teléfono o código BS..."
             className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] py-3 pl-12 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-all focus:border-gold"
           />
           {searchQuery && (
@@ -67,7 +67,7 @@ export function AdminLoyaltyPanel({
           )}
           {isSearching && (
             <div className="absolute right-4 top-1/2 -translate-y-1/2">
-              <div className="h-4 w-4 animate-spin rounded-full border-2 border-t-gold border-gray-500" />
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-t-gold border-[var(--border-color)]" />
             </div>
           )}
         </div>
@@ -94,7 +94,7 @@ export function AdminLoyaltyPanel({
 
           {isSearching && (
             <div className="flex justify-center py-8">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-t-gold border-gray-600" />
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-t-gold border-[var(--border-color)]" />
             </div>
           )}
 
@@ -110,7 +110,14 @@ export function AdminLoyaltyPanel({
                       <UserIcon size={18} />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-[var(--text-primary)]">{user.name}</p>
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">
+                        {user.name}
+                        {user.memberCode && (
+                          <span className="ml-1.5 font-mono text-xs font-bold text-[var(--gold-text)]">
+                            · {user.memberCode}
+                          </span>
+                        )}
+                      </p>
                       <p className="text-xs text-[var(--text-muted)]">
                         {user.email}{user.phone ? ` · ${user.phone}` : ''}
                       </p>
@@ -151,7 +158,7 @@ export function AdminLoyaltyPanel({
 
           {userCardLoading && (
             <Card className="flex items-center justify-center border border-gold/20 bg-[var(--bg-card)] p-8">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-t-gold border-gray-600" />
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-t-gold border-[var(--border-color)]" />
             </Card>
           )}
 
@@ -165,7 +172,7 @@ export function AdminLoyaltyPanel({
                       key={i}
                       className={`aspect-square rounded-2xl border p-2 text-center transition ${
                         isStamped
-                          ? 'border-gold bg-gold text-surface-dark shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]'
+                          ? 'border-gold bg-gold text-on-accent shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]'
                           : 'border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-muted)]'
                       }`}
                     >
@@ -219,11 +226,11 @@ export function AdminLoyaltyPanel({
               <button
                 onClick={onAddVisit}
                 disabled={isAddingVisit}
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-sm font-semibold text-surface-dark transition-all hover:brightness-110 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-sm font-semibold text-on-accent transition-all hover:brightness-110 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isAddingVisit ? (
                   <>
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-t-surface-dark border-gold/30" />
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-t-on-accent border-gold/30" />
                     Agregando...
                   </>
                 ) : (

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Plus, Edit2, EyeOff, Eye, Gift } from 'lucide-react'
 import api from '@/lib/api'
-import { useRewardsAdmin } from '../hooks/useRewardsAdmin'
+import { useRewardsAdmin } from './useRewardsAdmin'
 import { RewardFormModal } from './RewardFormModal'
 import type { Reward } from '@/types'
 
@@ -65,7 +65,7 @@ export function AdminRewardsPanel() {
             onClick={admin.openCreate}
             className="flex items-center gap-2 rounded-full
               bg-gold px-5 py-2.5 text-sm font-semibold
-              text-surface-dark transition
+              text-on-accent transition
               hover:brightness-110"
           >
             <Plus size={16} />

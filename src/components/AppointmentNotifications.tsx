@@ -13,14 +13,23 @@ interface PendingReview {
 }
 
 export function AppointmentNotifications() {
-  const { token, user } = useAuth()
+  const { isAuthenticated, user } = useAuth()
   const isAdmin = user?.role === 'admin'
   const queryClient = useQueryClient()
   const [pendingReview, setPendingReview] =
     useState<PendingReview | null>(null)
 
   useEffect(() => {
-    if (!token) return
+    if (!isAuthenticated) return
+
+    const unsubResync = onSocketEvent('socket:resync', () => {
+      queryClient.invalidateQueries({ queryKey: ['league'] })
+      if (isAdmin) {
+        queryClient.invalidateQueries({ queryKey: ['admin', 'league'] })
+      } else {
+        queryClient.invalidateQueries({ queryKey: ['appointments'] })
+      }
+    })
 
     // Nueva reserva — solo admin
     const unsubCreated = onSocketEvent(
@@ -220,13 +229,14 @@ export function AppointmentNotifications() {
     )
 
     return () => {
+      unsubResync()
       unsubCreated()
       unsubCancelled()
       unsubConfirmed()
       unsubCompleted()
       unsubCancelledByAdmin()
     }
-  }, [token, isAdmin, queryClient])
+  }, [isAuthenticated, isAdmin, queryClient])
 
   return (
     <>

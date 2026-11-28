@@ -20,7 +20,7 @@ export function LoyaltyProgressPanel({
   const remaining = 5 - visits
 
   return (
-    <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 sm:p-8 flex flex-col justify-between h-full">
+    <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] min-w-0 p-3 sm:p-8 flex flex-col justify-between h-full">
       <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
         {/* Anillo de progreso SVG 104x104 */}
         <div className="relative flex h-[104px] w-[104px] shrink-0 items-center justify-center">

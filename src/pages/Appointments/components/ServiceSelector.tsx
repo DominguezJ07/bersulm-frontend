@@ -93,7 +93,7 @@ export function ServiceSelector({
 
   return (
     <section>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {services.map((service) => {
           const selected =
             Boolean(selectedService) &&
@@ -108,7 +108,7 @@ export function ServiceSelector({
               type="button"
               aria-pressed={selected}
               onClick={() => onSelect(service)}
-              className={`group relative flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+              className={`group relative flex w-full min-w-0 items-start gap-3 rounded-2xl border p-3 sm:gap-4 sm:p-5 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 selected
                   ? 'border-gold bg-gold/5 shadow-[0_12px_30px_-10px_var(--accent-glow)]'
                   : 'border-[var(--border-color)] bg-[var(--bg-secondary)] hover:-translate-y-0.5 hover:border-gold/50'
@@ -116,7 +116,7 @@ export function ServiceSelector({
             >
               {/* 1. Icono de la categoría */}
               <div
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ring-1 ring-gold/30 transition-colors ${
+                className={`flex size-9 shrink-0 sm:size-12 items-center justify-center rounded-xl ring-1 ring-gold/30 transition-colors ${
                   selected
                     ? 'bg-gold text-on-accent'
                     : 'bg-gold/10 text-gold'
@@ -127,8 +127,8 @@ export function ServiceSelector({
 
               {/* 2. Columna central */}
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="truncate text-base font-semibold text-[var(--text-primary)]">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                  <span className="max-w-full truncate text-base font-semibold text-[var(--text-primary)]">
                     {service.name || service.title || 'Servicio'}
                   </span>
                   {birthdayAvailable &&
@@ -140,13 +140,13 @@ export function ServiceSelector({
                 </div>
 
                 {description && (
-                  <p className="mt-1 line-clamp-1 text-sm text-[var(--text-secondary)]">
+                  <p className="mt-1 line-clamp-1 wrap-anywhere text-sm text-[var(--text-secondary)]">
                     {description}
                   </p>
                 )}
 
-                <div className="mt-3 flex items-center gap-3 text-xs text-[var(--text-muted)]">
-                  <span className="inline-flex items-center gap-1">
+                <div className="mt-3 flex min-w-0 flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap">
                     <Clock size={13} aria-hidden="true" />
                     <span>{duration} min</span>
                   </span>
@@ -157,7 +157,7 @@ export function ServiceSelector({
 
               {/* 3. Columna derecha */}
               <div className="flex flex-col items-end gap-3">
-                <span className="text-lg font-bold tabular-nums text-[var(--gold-text)]">
+                <span className="whitespace-nowrap text-base font-bold tabular-nums sm:text-lg text-[var(--gold-text)]">
                   {formatPrice(service.price)}
                 </span>
                 <div

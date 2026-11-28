@@ -307,7 +307,7 @@ export default function Settings() {
   ]
 
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)] px-6 pb-16 pt-8 text-[var(--text-primary)] sm:px-8 lg:px-10">
+    <main className="min-h-dvh bg-[var(--bg-primary)] px-6 pb-16 pt-8 text-[var(--text-primary)] sm:px-8 lg:px-10">
 
       {/* Modal Editar Perfil */}
       <SettingsModal

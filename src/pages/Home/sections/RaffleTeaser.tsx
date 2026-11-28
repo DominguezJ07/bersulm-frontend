@@ -46,12 +46,12 @@ export function RaffleTeaser({
             />
           ) : (
             <div className="flex h-64 items-center justify-center bg-gold/10 md:h-full">
-              <Trophy size={64} className="text-gold" />
+              <Trophy size={64} className="text-gold max-sm:size-10" />
             </div>
           )}
 
           {/* Derecha */}
-          <div className="flex flex-col justify-center p-8 sm:p-10">
+          <div className="flex min-w-0 flex-col justify-center p-3 sm:p-10">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
               <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--gold-text)]">

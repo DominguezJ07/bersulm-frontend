@@ -87,7 +87,7 @@ export function CancelAppointmentDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:px-4">
+    <div className="modal-viewport modal-sheet fixed inset-0 z-[60] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:px-4">
       <div
         role="dialog"
         aria-modal="true"

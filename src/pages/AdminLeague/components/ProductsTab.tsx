@@ -72,15 +72,15 @@ export function ProductsTab() {
 
       {/* Grid de productos */}
       {isLoading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid min-w-0 grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 space-y-3 animate-pulse"
+              className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] min-w-0 p-2 sm:p-4 space-y-3 animate-pulse"
             >
               <div className="aspect-square w-full rounded-2xl bg-[var(--bg-tertiary)]" />
-              <div className="h-4 w-28 rounded bg-[var(--bg-tertiary)]" />
-              <div className="h-3 w-36 rounded bg-[var(--bg-tertiary)]" />
+              <div className="h-4 w-28 max-w-full rounded bg-[var(--bg-tertiary)]" />
+              <div className="h-3 w-36 max-w-full rounded bg-[var(--bg-tertiary)]" />
             </div>
           ))}
         </div>
@@ -107,13 +107,13 @@ export function ProductsTab() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid min-w-0 grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-4">
           {products.map((p) => {
             const isActive = p.isActive !== false
             return (
               <div
                 key={p._id}
-                className={`group flex flex-col justify-between rounded-3xl border transition overflow-hidden ${
+                className={`group flex min-w-0 flex-col justify-between rounded-3xl border transition overflow-hidden ${
                   isActive
                     ? 'border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-gold/50'
                     : 'border-[var(--border-color)] bg-[var(--bg-secondary)]/60 opacity-75'
@@ -125,18 +125,18 @@ export function ProductsTab() {
                     <img
                       src={p.imageUrl}
                       alt={p.name}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      className="h-full w-full max-w-full object-cover transition duration-300 group-hover:scale-105"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-[var(--text-muted)]">
-                      <ShoppingBag size={36} strokeWidth={1.5} />
+                      <ShoppingBag size={36} strokeWidth={1.5} className="max-sm:size-6" />
                     </div>
                   )}
 
                   {/* Badges superiores */}
-                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1 pointer-events-none">
+                  <div className="absolute inset-x-1 top-1 flex min-w-0 flex-wrap items-center justify-between gap-0.5 sm:inset-x-2.5 sm:top-2.5 sm:gap-1 pointer-events-none">
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md shadow-xs ${
+                      className={`rounded-full px-1 py-0.5 text-[9px] sm:px-2 sm:text-[10px] font-bold uppercase tracking-wider backdrop-blur-md shadow-xs ${
                         isActive
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                           : 'bg-zinc-800/80 text-zinc-400 border border-zinc-700'
@@ -145,41 +145,41 @@ export function ProductsTab() {
                       {isActive ? 'Activo' : 'Oculto'}
                     </span>
 
-                    <span className="rounded-full border border-gold/40 bg-gold px-2 py-0.5 text-[10px] font-extrabold text-on-accent shadow-xs">
+                    <span className="rounded-full border border-gold/40 bg-gold px-1 py-0.5 text-[10px] whitespace-nowrap sm:px-2 font-extrabold text-on-accent shadow-xs">
                       +{p.points} pts
                     </span>
                   </div>
                 </div>
 
                 {/* Contenido */}
-                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
+                <div className="min-w-0 p-2 sm:p-4 flex-1 flex flex-col justify-between space-y-2 sm:space-y-3">
                   <div>
-                    <h4 className="font-bold text-sm text-[var(--text-primary)] line-clamp-1">
+                    <h4 className="line-clamp-2 wrap-anywhere text-[13px] font-bold leading-tight text-[var(--text-primary)] sm:line-clamp-1 sm:text-sm" title={p.name}>
                       {p.name}
                     </h4>
                     {p.description && (
-                      <p className="text-xs text-[var(--text-muted)] line-clamp-2 mt-1">
+                      <p className="text-xs text-[var(--text-muted)] line-clamp-2 wrap-anywhere mt-1">
                         {p.description}
                       </p>
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-[var(--border-color)] flex items-center justify-between">
+                  <div className="pt-2 border-t border-[var(--border-color)] flex min-w-0 flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                     <div>
                       <span className="text-[10px] text-[var(--text-muted)] block uppercase">
                         Precio
                       </span>
-                      <span className="text-sm font-extrabold text-[var(--text-primary)]">
+                      <span className="whitespace-nowrap text-xs sm:text-sm font-extrabold text-[var(--text-primary)]">
                         ${p.price.toLocaleString('es-CO')}
                       </span>
                     </div>
 
                     {/* Acciones */}
-                    <div className="flex items-center gap-1">
+                    <div className="flex w-full min-w-0 items-center gap-0.5 sm:w-auto sm:gap-1">
                       <button
                         type="button"
                         onClick={() => handleOpenEdit(p)}
-                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-gold hover:text-gold transition"
+                        className="flex h-8 min-w-0 flex-1 items-center justify-center sm:w-8 sm:flex-none rounded-xl border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-gold hover:text-gold transition"
                         title="Editar"
                       >
                         <Edit2 size={14} />
@@ -189,7 +189,7 @@ export function ProductsTab() {
                         type="button"
                         onClick={() => toggleActive({ id: p._id, isActive: !isActive })}
                         disabled={isToggling}
-                        className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-gold hover:text-gold transition"
+                        className="flex h-8 min-w-0 flex-1 items-center justify-center sm:w-8 sm:flex-none rounded-xl border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-gold hover:text-gold transition"
                         title={isActive ? 'Ocultar producto' : 'Mostrar producto'}
                       >
                         {isActive ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -199,7 +199,7 @@ export function ProductsTab() {
                         type="button"
                         onClick={() => handleDelete(p)}
                         disabled={isDeleting}
-                        className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 transition"
+                        className="flex h-8 min-w-0 flex-1 items-center justify-center sm:w-8 sm:flex-none rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 transition"
                         title="Eliminar"
                       >
                         <Trash2 size={14} />

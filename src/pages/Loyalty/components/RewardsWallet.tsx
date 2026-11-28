@@ -87,7 +87,7 @@ export function RewardsWallet({ rewards, isUsing, onUse }: RewardsWalletProps) {
               />
 
               {/* Derecha */}
-              <div className="flex flex-1 items-center justify-between gap-3 p-4 pl-6">
+              <div className="flex flex-1 items-center justify-between min-w-0 gap-2 p-3 sm:gap-3 sm:p-4 sm:pl-6">
                 <div className="min-w-0">
                   <p className="truncate font-semibold text-[var(--text-primary)]">
                     {reward.rewardName}

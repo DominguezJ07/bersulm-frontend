@@ -32,7 +32,7 @@ export function ServicesGrid({
     return (
       <div
         data-testid="services-grid-loading"
-        className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 2xl:grid-cols-4"
+        className="grid min-w-0 grid-cols-2 gap-2 sm:gap-6 lg:grid-cols-3 2xl:grid-cols-4"
       >
         {Array.from({ length: skeletonCount }).map((_, index) => (
           <ServiceCardSkeleton key={`skeleton-${index}`} />
@@ -82,7 +82,7 @@ export function ServicesGrid({
   return (
     <div
       data-testid="services-grid"
-      className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 2xl:grid-cols-4"
+      className="grid min-w-0 grid-cols-2 gap-2 sm:gap-6 lg:grid-cols-3 2xl:grid-cols-4"
     >
       {services.map((service, i) => {
         const serviceKey = service._id || service.id || service.name

@@ -12,7 +12,7 @@ export function LoyaltyBanner({ visits, isLoggedIn, onCta }: LoyaltyBannerProps)
   return (
     <section className="py-24">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)]">
-        <div className="relative overflow-hidden rounded-[2rem] border border-gold/30 bg-gradient-to-br from-[var(--bg-secondary)] via-[var(--bg-tertiary)] to-[var(--bg-secondary)] p-8 sm:p-12">
+        <div className="relative overflow-hidden rounded-[2rem] border border-gold/30 bg-gradient-to-br from-[var(--bg-secondary)] via-[var(--bg-tertiary)] to-[var(--bg-secondary)] p-3 sm:p-12">
           <span
             aria-hidden
             className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/20 blur-3xl"
@@ -40,7 +40,7 @@ export function LoyaltyBanner({ visits, isLoggedIn, onCta }: LoyaltyBannerProps)
             </div>
 
             {/* Derecha */}
-            <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-primary)]/60 p-6 backdrop-blur">
+            <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-primary)]/60 p-3 backdrop-blur sm:p-6">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-semibold text-[var(--text-primary)]">
                   Tarjeta BERSULM
@@ -50,7 +50,7 @@ export function LoyaltyBanner({ visits, isLoggedIn, onCta }: LoyaltyBannerProps)
                 </span>
               </div>
 
-              <div className="mt-6 grid grid-cols-5 gap-3">
+              <div className="mt-6 grid min-w-0 grid-cols-5 gap-1.5 sm:gap-3">
                 {Array.from({ length: 5 }).map((_, i) => {
                   const filled = i < currentVisits
                   const isFifth = i === 4

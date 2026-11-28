@@ -87,7 +87,7 @@ export default function AdminLeague() {
         />
       </Helmet>
 
-      <main className="min-h-screen bg-[var(--bg-primary)] px-4 sm:px-8 py-8 sm:py-12 text-[var(--text-primary)]">
+      <main className="min-h-dvh bg-[var(--bg-primary)] px-4 sm:px-8 py-8 sm:py-12 text-[var(--text-primary)]">
         <div className="mx-auto max-w-[var(--container-max)] space-y-8">
           {/* Encabezado */}
           <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[var(--border-color)] pb-6">

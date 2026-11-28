@@ -95,13 +95,13 @@ export function ServiceFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center
+      className="modal-viewport fixed inset-0 z-50 flex items-center justify-center
         bg-black/60 backdrop-blur-sm px-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="w-full max-w-lg rounded-[24px] border
         border-gold/20 bg-[var(--bg-secondary)] p-8 shadow-2xl
-        max-h-[90vh] overflow-y-auto">
+        max-h-[90dvh] overflow-y-auto">
 
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">

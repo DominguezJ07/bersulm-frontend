@@ -71,7 +71,7 @@ export function ServiceCard({
   return (
     <article
       data-testid="service-card"
-      className={`group relative isolate flex h-full flex-col overflow-hidden rounded-3xl
+      className={`group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-3xl
         border border-[var(--border-color)] bg-gradient-to-br from-[var(--bg-secondary)]
         to-[var(--bg-tertiary)] transition-all duration-500 ease-out
         hover:-translate-y-1.5 hover:border-gold/60
@@ -96,13 +96,13 @@ export function ServiceCard({
       />
 
       {hasImage ? (
-        <div className="relative h-44 w-full overflow-hidden">
+        <div className="relative h-24 w-full overflow-hidden sm:h-36 lg:h-44">
           <img
             src={service.image}
             alt={service.name}
             loading="lazy"
             onError={() => setImageError(true)}
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="h-full w-full max-w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
           <div
             aria-hidden="true"
@@ -121,21 +121,21 @@ export function ServiceCard({
         />
       )}
 
-      <div className={`relative flex flex-1 flex-col p-6 ${hasImage ? '-mt-8' : ''}`}>
+      <div className={`relative flex min-w-0 flex-1 flex-col p-3 lg:p-6 ${hasImage ? '-mt-4 lg:-mt-8' : ''}`}>
         {/* Encabezado: icono + categoría + número */}
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-1.5 lg:gap-3">
           <div
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl
+            className="flex size-7 shrink-0 lg:size-12 items-center justify-center rounded-2xl
             bg-gold/10 text-gold ring-1 ring-gold/30 transition-all duration-500
             group-hover:bg-gold group-hover:text-on-accent"
           >
-            <Icon size={22} aria-hidden="true" />
+            <Icon size={22} aria-hidden="true" className="max-lg:size-4" />
           </div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--gold-text)]">
+          <span className="min-w-0 wrap-anywhere text-[10px] font-semibold uppercase lg:text-[11px] lg:tracking-[0.28em] text-[var(--gold-text)]">
             {label}
           </span>
           {ordinal && (
-            <span aria-hidden="true" className="ml-auto font-mono text-sm text-[var(--text-muted)]">
+            <span aria-hidden="true" className="ml-auto shrink-0 font-mono text-[10px] lg:text-sm text-[var(--text-muted)]">
               {ordinal}
             </span>
           )}
@@ -143,97 +143,99 @@ export function ServiceCard({
 
         <h2
           title={service.name}
-          className="mt-5 line-clamp-2 text-xl font-semibold leading-snug
-          tracking-tight text-[var(--text-primary)] sm:text-[1.35rem]"
+          className="mt-2 line-clamp-2 wrap-anywhere text-sm font-semibold leading-snug lg:mt-5 lg:text-[1.35rem]
+          tracking-tight text-[var(--text-primary)]"
         >
           {service.name}
         </h2>
-        <p className="mt-2 line-clamp-2 min-h-[2.75rem] text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-1 line-clamp-2 wrap-anywhere text-xs lg:mt-2 lg:min-h-[2.75rem] lg:text-sm leading-relaxed text-[var(--text-secondary)]">
           {description}
         </p>
 
-        {/* Chips */}
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-color)]
-            bg-[var(--bg-primary)]/60 px-3 py-1 text-xs font-medium text-[var(--text-secondary)]"
-          >
-            <Clock size={13} className="text-gold" aria-hidden="true" />
-            <span>{formatDuration(service)}</span>
-          </span>
-          {(service.leaguePoints ?? 0) > 0 && (
+        <div className="mt-auto grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-end gap-x-1 gap-y-2 pt-2 lg:contents">
+          {/* Chips */}
+          <div className="min-w-0 max-lg:contents lg:mt-5 lg:flex lg:flex-wrap lg:items-center lg:gap-2">
             <span
-              className="inline-flex items-center gap-1 rounded-full border border-gold/40
-              bg-gold/15 px-2.5 py-1 text-xs font-bold text-[var(--gold-text)] shadow-xs"
+              className="col-start-2 row-start-1 inline-flex items-center gap-0.5 whitespace-nowrap text-[11px] font-medium text-[var(--text-secondary)]
+              lg:gap-1.5 lg:rounded-full lg:border lg:border-[var(--border-color)] lg:bg-[var(--bg-primary)]/60 lg:px-3 lg:py-1 lg:text-xs"
             >
-              +{service.leaguePoints} pts
+              <Clock size={13} className="hidden shrink-0 text-gold sm:block" aria-hidden="true" />
+              <span>{formatDuration(service)}</span>
             </span>
-          )}
-          {!isAvailable && (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full border border-red-500/25
-              bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-400"
-            >
-              <EyeOff size={13} aria-hidden="true" />
-              Inactivo
-            </span>
-          )}
-        </div>
+            {(service.leaguePoints ?? 0) > 0 && (
+              <span
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-gold/40 max-lg:col-span-2 max-lg:justify-self-start
+                bg-gold/15 px-2.5 py-1 text-xs font-bold text-[var(--gold-text)] shadow-xs"
+              >
+                +{service.leaguePoints} pts
+              </span>
+            )}
+            {!isAvailable && (
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full border border-red-500/25 max-lg:col-span-2 max-lg:justify-self-start
+                bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-400"
+              >
+                <EyeOff size={13} aria-hidden="true" />
+                Inactivo
+              </span>
+            )}
+          </div>
 
-        {/* Pie: precio + acción */}
-        <div className="mt-auto pt-6">
-          <div
-            aria-hidden="true"
-            className="h-px w-full bg-gradient-to-r from-gold/50
-            via-[var(--border-color)] to-transparent"
-          />
-          <div className="mt-5 flex items-end justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                Precio
-              </p>
-              <p className="mt-1 text-3xl font-bold leading-none tabular-nums text-[var(--gold-text)]">
-                {formatPrice(service.price)}
-              </p>
+          {/* Pie: precio + acción */}
+          <div className="min-w-0 max-lg:contents lg:mt-auto lg:pt-6">
+            <div
+              aria-hidden="true"
+              className="hidden h-px w-full bg-gradient-to-r from-gold/50 lg:block
+              via-[var(--border-color)] to-transparent"
+            />
+            <div className="min-w-0 max-lg:contents lg:mt-5 lg:flex lg:flex-wrap lg:items-end lg:justify-between lg:gap-4">
+              <div className="min-w-0 max-lg:col-start-1 max-lg:row-start-1">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                  Precio
+                </p>
+                <p className="mt-1 whitespace-nowrap text-sm font-bold leading-none tabular-nums text-[var(--gold-text)] lg:text-3xl">
+                  {formatPrice(service.price)}
+                </p>
+              </div>
+
+              {!isAdmin &&
+                (isAvailable ? (
+                  <button
+                    type="button"
+                    onClick={handleBook}
+                    aria-label={`Reservar ${service.name}`}
+                    className="group/btn inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gold max-lg:col-span-2 lg:h-auto lg:w-auto
+                    px-2 text-sm font-semibold text-on-accent lg:px-5 lg:py-2.5
+                    shadow-[0_8px_24px_-6px_var(--accent-glow)] transition-all duration-300
+                    hover:brightness-110 hover:shadow-[0_12px_30px_-6px_var(--accent-glow)]
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
+                    focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-secondary)]
+                    active:scale-95"
+                  >
+                    <span>Reservar</span>
+                    <ArrowRight
+                      size={16}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover/btn:translate-x-1"
+                    />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="cursor-not-allowed rounded-full border max-lg:col-span-2 border-[var(--border-color)]
+                    bg-[var(--bg-card)] px-4 py-2 text-xs font-medium text-[var(--text-muted)]"
+                  >
+                    No disponible
+                  </button>
+                ))}
             </div>
-
-            {!isAdmin &&
-              (isAvailable ? (
-                <button
-                  type="button"
-                  onClick={handleBook}
-                  aria-label={`Reservar ${service.name}`}
-                  className="group/btn inline-flex cursor-pointer items-center gap-2 rounded-full bg-gold
-                  px-5 py-2.5 text-sm font-semibold text-on-accent
-                  shadow-[0_8px_24px_-6px_var(--accent-glow)] transition-all duration-300
-                  hover:brightness-110 hover:shadow-[0_12px_30px_-6px_var(--accent-glow)]
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
-                  focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-secondary)]
-                  active:scale-95"
-                >
-                  <span>Reservar</span>
-                  <ArrowRight
-                    size={16}
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover/btn:translate-x-1"
-                  />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  className="cursor-not-allowed rounded-full border border-[var(--border-color)]
-                  bg-[var(--bg-card)] px-4 py-2 text-xs font-medium text-[var(--text-muted)]"
-                >
-                  No disponible
-                </button>
-              ))}
           </div>
         </div>
 
         {/* Acciones de Administrador */}
         {isAdmin && (
-          <div className="mt-5 flex gap-2 border-t border-[var(--border-color)] pt-4 pointer-events-auto">
+          <div className="mt-3 flex min-w-0 flex-col gap-2 sm:flex-row lg:mt-5 border-t border-[var(--border-color)] pt-4 pointer-events-auto">
             <button
               type="button"
               onClick={() => onEdit?.(service)}

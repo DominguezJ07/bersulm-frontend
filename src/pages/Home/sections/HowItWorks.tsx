@@ -41,10 +41,10 @@ export function HowItWorks() {
             return (
               <li
                 key={step.title}
-                className="relative rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-7 text-center"
+                className="relative min-w-0 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-3 text-center sm:p-7"
               >
                 <div className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--bg-primary)] text-gold ring-1 ring-gold/40">
-                  <Icon size={24} />
+                  <Icon size={24} className="max-sm:size-5" />
                   <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-gold text-xs font-bold text-on-accent">
                     {idx + 1}
                   </span>

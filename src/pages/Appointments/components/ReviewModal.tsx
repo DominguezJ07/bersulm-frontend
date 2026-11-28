@@ -53,7 +53,7 @@ export function ReviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
+      className="modal-viewport fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
       onClick={(e) =>
         e.target === e.currentTarget && !isSubmitting && onClose()}
     >

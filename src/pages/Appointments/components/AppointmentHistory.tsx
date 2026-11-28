@@ -89,7 +89,7 @@ function CancelModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center
+      className="modal-viewport fixed inset-0 z-50 flex items-center
         justify-center bg-black/60 backdrop-blur-sm px-4"
       onClick={(e) =>
         e.target === e.currentTarget && !isSubmitting && onClose()}
@@ -340,7 +340,7 @@ export function AppointmentHistory() {
                   <div className="space-y-2">
                     <div className="h-4 w-32 rounded
                       bg-[var(--bg-tertiary)]" />
-                    <div className="h-6 w-48 rounded
+                    <div className="h-6 w-48 max-w-full rounded
                       bg-[var(--bg-tertiary)]" />
                   </div>
                   <div className="h-8 w-24 rounded-full
@@ -443,14 +443,14 @@ export function AppointmentHistory() {
               return (
                 <article
                   key={appointment._id}
-                  className={`flex gap-4 rounded-2xl border p-4 sm:p-5 transition hover:border-gold/40 bg-[var(--bg-secondary)] ${
+                  className={`flex min-w-0 gap-2 rounded-2xl border p-3 sm:gap-4 sm:p-5 transition hover:border-gold/40 bg-[var(--bg-secondary)] ${
                     status === 'cancelled'
                       ? 'border-red-500/20 opacity-70'
                       : 'border-[var(--border-color)]'
                   }`}
                 >
                   {/* 1. Bloque fecha */}
-                  <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-gold/10 ring-1 ring-gold/30">
+                  <div className="flex size-12 shrink-0 sm:size-16 flex-col items-center justify-center rounded-xl bg-gold/10 ring-1 ring-gold/30">
                     <span className="text-2xl font-bold leading-none text-gold">
                       {dayStr}
                     </span>
@@ -461,8 +461,8 @@ export function AppointmentHistory() {
 
                   {/* 2. Centro */}
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="truncate font-semibold text-[var(--text-primary)]">
+                    <div className="flex min-w-0 flex-wrap items-start justify-between gap-1.5 sm:gap-3">
+                      <h3 className="min-w-0 flex-1 wrap-anywhere font-semibold text-[var(--text-primary)]">
                         {serviceName}
                       </h3>
                       <span
@@ -476,14 +476,14 @@ export function AppointmentHistory() {
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--text-secondary)]">
                       <span className="inline-flex items-center gap-1">
                         <Clock size={13} aria-hidden="true" />
-                        <span>{appointment.time || 'Por confirmar'}</span>
+                        <span className="whitespace-nowrap">{appointment.time || 'Por confirmar'}</span>
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{formatDate(appointment.date)}</span>
                       {hasPrice && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="flex items-center gap-1.5 font-semibold text-gold">
+                          <span className="flex min-w-0 flex-wrap items-center gap-1.5 font-semibold text-gold [&>span]:whitespace-nowrap">
                             {isBirthday &&
                               appointment.originalPrice !== undefined &&
                               appointment.originalPrice !== null && (

@@ -1,9 +1,12 @@
 import { io, Socket } from 'socket.io-client'
 import toast from 'react-hot-toast'
-import { getAuthToken } from './api'
+import { getAuthToken, refreshAccessToken } from './api'
 
 let socket: Socket | null = null
-let isConnecting = false
+let cancelRecovery: (() => void) | null = null
+
+const RECONNECTION_DELAY = 1000
+const MAX_RECONNECTION_DELAY = 10000
 
 const listeners: Record<string, Function[]> = {
   'raffle:voting-ended': [],
@@ -24,35 +27,87 @@ function notify(event: string, data: unknown) {
 }
 
 export function connectSocket(_token?: string, _userId?: string) {
-  if (socket?.connected || isConnecting) return
-  isConnecting = true
-
+  if (!getAuthToken()) return
   if (socket) {
-    socket.disconnect()
-    socket = null
+    if (!socket.connected && !socket.active) socket.connect()
+    return
   }
 
   const socketUrl = import.meta.env.VITE_SOCKET_URL || window.location.origin
 
-  socket = io(socketUrl, {
+  const connection = io(socketUrl, {
+    autoConnect: false,
     auth: (cb: (data: { token: string | null }) => void) => {
       cb({ token: getAuthToken() })
     },
     transports: ['websocket', 'polling'],
     reconnection: true,
-    reconnectionAttempts: 5,
-    reconnectionDelay: 1000,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: RECONNECTION_DELAY,
+    reconnectionDelayMax: MAX_RECONNECTION_DELAY,
+  })
+  socket = connection
+
+  let wasConnected = false
+  let retryDelay = RECONNECTION_DELAY
+  let retryTimer: ReturnType<typeof setTimeout> | undefined
+
+  const canReconnect = () =>
+    socket === connection && Boolean(getAuthToken()) && !connection.connected && !connection.active
+
+  const reconnect = () => {
+    if (canReconnect()) connection.connect()
+  }
+
+  const reconnectWhenVisible = () => {
+    if (document.visibilityState === 'visible') reconnect()
+  }
+
+  const scheduleAuthRecovery = () => {
+    if (retryTimer !== undefined || !canReconnect()) return
+
+    retryTimer = setTimeout(async () => {
+      retryTimer = undefined
+      if (!canReconnect()) return
+
+      try {
+        await refreshAccessToken()
+        reconnect()
+      } catch {
+        scheduleAuthRecovery()
+      }
+    }, retryDelay)
+    retryDelay = Math.min(retryDelay * 2, MAX_RECONNECTION_DELAY)
+  }
+
+  window.addEventListener('bersulm:token-refreshed', reconnect)
+  window.addEventListener('online', reconnect)
+  document.addEventListener('visibilitychange', reconnectWhenVisible)
+  cancelRecovery = () => {
+    clearTimeout(retryTimer)
+    window.removeEventListener('bersulm:token-refreshed', reconnect)
+    window.removeEventListener('online', reconnect)
+    document.removeEventListener('visibilitychange', reconnectWhenVisible)
+  }
+
+  connection.on('connect', () => {
+    if (import.meta.env.DEV) console.info('[Socket] connect')
+    clearTimeout(retryTimer)
+    retryTimer = undefined
+    retryDelay = RECONNECTION_DELAY
+    if (wasConnected) notify('socket:resync', undefined)
+    wasConnected = true
   })
 
-  socket.on('connect', () => {
-    isConnecting = false
+  connection.on('connect_error', (error) => {
+    const unauthorized = error.message === 'unauthorized'
+    if (import.meta.env.DEV) {
+      console.info('[Socket] connect_error', unauthorized ? 'unauthorized' : 'connection failed')
+    }
+    if (unauthorized) scheduleAuthRecovery()
   })
 
-  socket.on('connect_error', () => {
-    isConnecting = false
-  })
-
-  socket.on('raffle:voting-ended', (data) => {
+  connection.on('raffle:voting-ended', (data) => {
     const prizeName = data.prize?.name || data.prizeName || data.winnerRewardName || data.winnerReward || '—'
     toast(
       `El premio del sorteo mensual es: ${prizeName}`,
@@ -61,61 +116,58 @@ export function connectSocket(_token?: string, _userId?: string) {
     notify('raffle:voting-ended', data)
   })
 
-  socket.on('raffle:winner', (data) => {
+  connection.on('raffle:winner', (data) => {
     notify('raffle:winner', data)
   })
 
-  socket.on('raffle:you-won', (data) => {
+  connection.on('raffle:you-won', (data) => {
     toast.success(`¡Felicidades! Has ganado el sorteo mensual`)
     notify('raffle:you-won', data)
   })
 
-  socket.on('raffle:updated', (data) => {
+  connection.on('raffle:updated', (data) => {
     notify('raffle:updated', data)
   })
 
-  socket.on('appearance:updated', (data) => {
+  connection.on('appearance:updated', (data) => {
     notify('appearance:updated', data)
   })
 
-  socket.on('appointment:created', (data) => {
+  connection.on('appointment:created', (data) => {
     notify('appointment:created', data)
   })
 
-  socket.on('appointment:confirmed', (data) => {
+  connection.on('appointment:confirmed', (data) => {
     notify('appointment:confirmed', data)
   })
 
-  socket.on('appointment:completed', (data) => {
+  connection.on('appointment:completed', (data) => {
     notify('appointment:completed', data)
   })
 
-  socket.on('appointment:cancelled', (data) => {
+  connection.on('appointment:cancelled', (data) => {
     notify('appointment:cancelled', data)
   })
 
-  socket.on('appointment:cancelled-by-admin', (data) => {
+  connection.on('appointment:cancelled-by-admin', (data) => {
     notify('appointment:cancelled-by-admin', data)
   })
 
-  socket.on('league:updated', (data) => {
+  connection.on('league:updated', (data) => {
     notify('league:updated', data)
   })
 
-  socket.on('disconnect', () => {
-    isConnecting = false
+  connection.on('disconnect', (reason) => {
+    if (import.meta.env.DEV) console.info('[Socket] disconnect', reason)
   })
+  connection.connect()
 }
 
 export function disconnectSocket() {
-  isConnecting = false
-  if (socket) {
-    socket.disconnect()
-    socket = null
-  }
-  Object.keys(listeners).forEach((key) => {
-    listeners[key] = []
-  })
+  cancelRecovery?.()
+  cancelRecovery = null
+  socket?.disconnect()
+  socket = null
 }
 
 export function onSocketEvent<T = any>(

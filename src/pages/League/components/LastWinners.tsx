@@ -56,7 +56,7 @@ export function LastWinners({ lastSeason, isLoading }: LastWinnersProps) {
           return (
             <div
               key={winner.position}
-              className={`rounded-2xl border p-4 shadow-sm transition ${
+              className={`min-w-0 rounded-2xl border p-3 sm:p-4 shadow-sm transition ${
                 winner.position === 1
                   ? 'border-gold/40 bg-gold/10'
                   : 'border-[var(--border-color)] bg-[var(--bg-secondary)]'

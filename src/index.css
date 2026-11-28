@@ -86,3 +86,69 @@ body {
 
 
 
+
+@media (width < 48rem) {
+  :root {
+    --mobile-nav-h: calc(3.625rem + max(0.5rem, env(safe-area-inset-bottom)));
+  }
+
+  .mobile-bottom-nav {
+    min-height: var(--mobile-nav-h);
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+  }
+
+  .mobile-menu-sheet {
+    max-height: calc(100dvh - env(safe-area-inset-top));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    overflow-y: auto;
+  }
+}
+
+@media (width < 40rem), (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .modal-viewport {
+    height: 100dvh;
+    padding: max(1rem, env(safe-area-inset-top))
+      max(1rem, env(safe-area-inset-right))
+      max(1rem, env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+  }
+
+  .modal-sheet {
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .modal-viewport > :only-child {
+    min-width: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .modal-drawer {
+    max-height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer base {
+  @media (width < 40rem) {
+    :where(main, section, article, div, li, figure, form, aside, header, footer) {
+      min-width: 0;
+    }
+  }
+}
+

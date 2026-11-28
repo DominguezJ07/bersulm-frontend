@@ -31,7 +31,7 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[var(--bg-primary)] p-8">
+        <div className="flex min-h-dvh items-center justify-center bg-[var(--bg-primary)] p-8">
           <div className="max-w-md rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-8 text-center shadow-xl">
             <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-500/10 text-red-400">
               <svg

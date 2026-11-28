@@ -38,15 +38,15 @@ export function ProductGrid({
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid min-w-0 grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 space-y-3 animate-pulse"
+              className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] min-w-0 p-2 sm:p-4 space-y-3 animate-pulse"
             >
               <div className="aspect-square w-full rounded-2xl bg-[var(--bg-tertiary)]" />
-              <div className="h-4 w-28 rounded bg-[var(--bg-tertiary)]" />
-              <div className="h-3 w-36 rounded bg-[var(--bg-tertiary)]" />
+              <div className="h-4 w-28 max-w-full rounded bg-[var(--bg-tertiary)]" />
+              <div className="h-3 w-36 max-w-full rounded bg-[var(--bg-tertiary)]" />
             </div>
           ))}
         </div>
@@ -71,7 +71,7 @@ export function ProductGrid({
           Próximamente encontrarás aquí el catálogo de productos disponibles para sumar puntos.
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid min-w-0 grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-4">
           {products.map((p) => (
             <ProductCard key={p._id} product={p} />
           ))}

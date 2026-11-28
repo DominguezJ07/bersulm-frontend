@@ -160,12 +160,12 @@ export function CreateRaffleDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-raffle-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="modal-viewport fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 shadow-2xl sm:p-8">
+      <div className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 shadow-2xl sm:p-8">
         <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
           <div>
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">

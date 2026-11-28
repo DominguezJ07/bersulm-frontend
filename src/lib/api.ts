@@ -37,22 +37,7 @@ api.interceptors.request.use(
 
 const AUTH_EXCLUDED_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/refresh-token']
 
-let isRefreshing = false
-let failedQueue: Array<{
-  resolve: (token: string) => void
-  reject: (error: unknown) => void
-}> = []
-
-const processQueue = (error: unknown, token: string | null = null) => {
-  failedQueue.forEach((promise) => {
-    if (error) {
-      promise.reject(error)
-    } else if (token) {
-      promise.resolve(token)
-    }
-  })
-  failedQueue = []
-}
+let refreshInFlight: Promise<string> | null = null
 
 function handleAuthFailure(error: unknown) {
   authToken = null
@@ -62,6 +47,67 @@ function handleAuthFailure(error: unknown) {
     window.location.replace('/login')
   }
   return Promise.reject(error)
+}
+
+export function refreshAccessToken(): Promise<string> {
+  if (!refreshInFlight) {
+    refreshInFlight = requestNewAccessToken().finally(() => {
+      refreshInFlight = null
+    })
+  }
+  return refreshInFlight
+}
+
+async function requestNewAccessToken(): Promise<string> {
+  const sessionToken = authToken
+  try {
+    const storedRefreshToken = localStorage.getItem(STORAGE_KEYS.REFRESH_TOKEN)
+    if (!storedRefreshToken) {
+      return handleAuthFailure(new Error('No refresh token available'))
+    }
+
+    const response = await axios.post(
+      '/api/v1/auth/refresh-token',
+      { refreshToken: storedRefreshToken },
+      {
+        timeout: 30000,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    )
+
+    if (authToken !== sessionToken) {
+      throw new Error('La sesión cambió durante la renovación')
+    }
+
+    const resData = response.data?.data || response.data
+    const newToken: string | undefined = resData?.token || resData?.accessToken
+    const newRefreshToken: string | undefined = resData?.refreshToken
+
+    if (!newToken) {
+      throw new Error('Formato de token inválido en refresh')
+    }
+
+    localStorage.setItem(STORAGE_KEYS.TOKEN, newToken)
+    if (newRefreshToken) {
+      localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, newRefreshToken)
+    }
+    setAuthToken(newToken)
+    window.dispatchEvent(
+      new CustomEvent('bersulm:token-refreshed', { detail: newToken })
+    )
+    return newToken
+  } catch (error: unknown) {
+    if (authToken !== sessionToken) throw error
+    const status = (error as { response?: { status?: number } })?.response?.status
+    if (status === 401 || status === 403) {
+      return handleAuthFailure(error)
+    }
+
+    toast.error('Problema de conexión. Intenta de nuevo.', {
+      id: 'refresh-connection-error',
+    })
+    throw error
+  }
 }
 
 api.interceptors.response.use(
@@ -98,91 +144,16 @@ api.interceptors.response.use(
         return handleAuthFailure(error)
       }
 
-      // Si ya hay un refresh en curso, encolar la petición y reintentarla al terminar
-      if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          failedQueue.push({
-            resolve: (newToken: string) => {
-              if (originalRequest) {
-                if (originalRequest.headers) {
-                  originalRequest.headers.Authorization = `Bearer ${newToken}`
-                }
-                resolve(api(originalRequest))
-              }
-            },
-            reject: (err: unknown) => {
-              reject(err)
-            },
-          })
-        })
-      }
-
       if (originalRequest) {
         originalRequest._retry = true
       }
-      isRefreshing = true
 
-      try {
-        const storedRefreshToken = localStorage.getItem(STORAGE_KEYS.REFRESH_TOKEN)
-        if (!storedRefreshToken) {
-          processQueue(new Error('No refresh token available'), null)
-          return handleAuthFailure(new Error('No refresh token available'))
+      const newToken = await refreshAccessToken()
+      if (originalRequest) {
+        if (originalRequest.headers) {
+          originalRequest.headers.Authorization = `Bearer ${newToken}`
         }
-
-        // Llamar POST /auth/refresh-token usando axios pelado
-        const response = await axios.post(
-          '/api/v1/auth/refresh-token',
-          { refreshToken: storedRefreshToken },
-          {
-            timeout: 30000,
-            headers: { 'Content-Type': 'application/json' },
-          }
-        )
-
-        const resData = response.data?.data || response.data
-        const newToken: string | undefined = resData?.token || resData?.accessToken
-        const newRefreshToken: string | undefined = resData?.refreshToken
-
-        if (!newToken) {
-          throw new Error('Formato de token inválido en refresh')
-        }
-
-        // Éxito: guardar token y refreshToken nuevos en localStorage, setAuthToken(nuevo)
-        localStorage.setItem(STORAGE_KEYS.TOKEN, newToken)
-        if (newRefreshToken) {
-          localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, newRefreshToken)
-        }
-        setAuthToken(newToken)
-
-        // Disparar bersulm:token-refreshed
-        window.dispatchEvent(
-          new CustomEvent('bersulm:token-refreshed', { detail: newToken })
-        )
-
-        processQueue(null, newToken)
-
-        if (originalRequest) {
-          if (originalRequest.headers) {
-            originalRequest.headers.Authorization = `Bearer ${newToken}`
-          }
-          return api(originalRequest)
-        }
-      } catch (refreshError: unknown) {
-        processQueue(refreshError, null)
-        const status = (refreshError as { response?: { status?: number } })?.response?.status
-
-        // Cerrar sesión SOLO si el refresh respondió 401 o 403
-        if (status === 401 || status === 403) {
-          return handleAuthFailure(refreshError)
-        }
-
-        // Si falló por red, timeout o 5xx: NO cerrar sesión
-        toast.error('Problema de conexión. Intenta de nuevo.', {
-          id: 'refresh-connection-error',
-        })
-        return Promise.reject(refreshError)
-      } finally {
-        isRefreshing = false
+        return api(originalRequest)
       }
     }
 

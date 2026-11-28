@@ -58,7 +58,7 @@ export function BirthdayGreetingModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="birthday-greeting-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
+      className="modal-viewport fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
       onClick={(e) => e.target === e.currentTarget && setOpen(false)}
     >
       <div className="w-full max-w-md rounded-[24px] border border-gold/20 bg-[var(--bg-secondary)] p-8 shadow-2xl text-center">

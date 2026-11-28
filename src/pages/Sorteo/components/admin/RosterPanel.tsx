@@ -562,7 +562,7 @@ export function RosterPanel({ className = '' }: RosterPanelProps) {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="modal-viewport fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget && !isBusy) setShowBulkModal(false)
           }}
@@ -622,7 +622,7 @@ export function RosterPanel({ className = '' }: RosterPanelProps) {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="modal-viewport fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget && !isBusy) setDeletingParticipant(null)
           }}

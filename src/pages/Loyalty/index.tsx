@@ -20,7 +20,7 @@ function AdminView() {
 
   if (!token) {
     return (
-      <main className="flex min-h-screen items-center justify-center px-6 pb-24 pt-8 sm:px-8 lg:px-10">
+      <main className="flex min-h-dvh items-center justify-center px-6 pb-24 pt-8 sm:px-8 lg:px-10">
         <Card className="p-8 text-center">
           <p className="text-lg text-[var(--text-secondary)]">
             Inicia sesión para ver tu tarjeta de fidelidad
@@ -76,7 +76,7 @@ export default function Loyalty() {
 
   if (!token) {
     return (
-      <main className="flex min-h-screen items-center justify-center px-6 pb-24 pt-8 sm:px-8 lg:px-10">
+      <main className="flex min-h-dvh items-center justify-center px-6 pb-24 pt-8 sm:px-8 lg:px-10">
         <Card className="p-8 text-center">
           <p className="text-lg text-[var(--text-secondary)]">
             Inicia sesión para ver tu tarjeta de fidelidad
@@ -88,7 +88,7 @@ export default function Loyalty() {
 
   if (isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center px-6 pb-24 pt-8 sm:px-8 lg:px-10">
+      <main className="flex min-h-dvh items-center justify-center px-6 pb-24 pt-8 sm:px-8 lg:px-10">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-gold border-[var(--border-color)]" />
       </main>
     )

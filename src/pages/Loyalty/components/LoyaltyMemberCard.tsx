@@ -71,7 +71,7 @@ export function LoyaltyMemberCard({
       >
         <div className={`loyalty-card-inner ${isFlipped ? 'flipped' : ''}`}>
           {/* FRENTE */}
-          <div className="loyalty-card-face absolute inset-0 overflow-hidden rounded-[28px] border border-gold/30 p-6 bg-[linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary)_55%,var(--bg-primary))] shadow-[0_18px_40px_-18px_var(--accent-glow-soft)] flex flex-col justify-between">
+          <div className="loyalty-card-face absolute inset-0 overflow-hidden rounded-[28px] border border-gold/30 p-3 sm:p-6 bg-[linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary)_55%,var(--bg-primary))] shadow-[0_18px_40px_-18px_var(--accent-glow-soft)] flex flex-col justify-between">
             <span
               aria-hidden
               className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-gold/10 blur-2xl"
@@ -145,7 +145,7 @@ export function LoyaltyMemberCard({
           </div>
 
           {/* REVERSO */}
-          <div className="loyalty-card-face loyalty-card-back absolute inset-0 overflow-hidden rounded-[28px] border border-gold/30 p-6 bg-[linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary)_55%,var(--bg-primary))] shadow-[0_18px_40px_-18px_var(--accent-glow-soft)] flex flex-col justify-between">
+          <div className="loyalty-card-face loyalty-card-back absolute inset-0 overflow-hidden rounded-[28px] border border-gold/30 p-3 sm:p-6 bg-[linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary)_55%,var(--bg-primary))] shadow-[0_18px_40px_-18px_var(--accent-glow-soft)] flex flex-col justify-between">
             <span
               aria-hidden
               className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-gold/10 blur-2xl"

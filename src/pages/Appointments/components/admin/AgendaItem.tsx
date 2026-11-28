@@ -113,7 +113,7 @@ export function AgendaItem({
   const durationMin = getServiceDuration(appt.serviceId)
 
   return (
-    <article className="group grid grid-cols-[64px_1fr] gap-4 sm:grid-cols-[88px_1fr]">
+    <article className="group grid min-w-0 grid-cols-[44px_minmax(0,1fr)] gap-2 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-4">
       {/* Columna hora */}
       <div className="pt-4 text-right">
         {showDate && (
@@ -121,14 +121,14 @@ export function AgendaItem({
             {formatShortDate(appt.date)}
           </p>
         )}
-        <p className="text-lg font-bold tabular-nums text-[var(--text-primary)]">
+        <p className="whitespace-nowrap text-sm font-bold tabular-nums sm:text-lg text-[var(--text-primary)]">
           {appt.time}
         </p>
         <p className="text-xs text-[var(--text-muted)]">{durationMin} min</p>
       </div>
 
       {/* Contenedor de la tarjeta con línea de tiempo */}
-      <div className="relative border-l border-[var(--border-color)] pl-4 sm:pl-6 pb-2">
+      <div className="relative min-w-0 border-l border-[var(--border-color)] pl-2 sm:pl-6 pb-2">
         {/* Punto sobre la línea */}
         <span
           aria-hidden
@@ -137,14 +137,14 @@ export function AgendaItem({
 
         {/* Tarjeta */}
         <div
-          className={`rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 transition hover:border-gold/40 sm:p-5 ${
+          className={`rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-3 transition hover:border-gold/40 sm:p-5 ${
             status === 'cancelled' ? 'opacity-60' : ''
           }`}
         >
           {/* Fila 1 */}
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/15 text-[var(--gold-text)] font-bold">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 sm:gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+              <div className="flex size-7 shrink-0 sm:size-10 items-center justify-center rounded-full bg-gold/15 text-[var(--gold-text)] font-bold">
                 {clientName[0]?.toUpperCase() || 'C'}
               </div>
               <div className="min-w-0">
@@ -169,13 +169,13 @@ export function AgendaItem({
 
           {/* Fila 2 */}
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--text-secondary)]">
-            <span className="flex items-center gap-1.5">
+            <span className="flex min-w-0 items-center gap-1.5 wrap-anywhere">
               <Scissors size={13} className="text-gold" />
               <span>{serviceName}</span>
             </span>
 
             {appt.totalPrice !== undefined && appt.totalPrice !== null && (
-              <span className="flex items-center gap-1.5 font-semibold text-gold">
+              <span className="flex min-w-0 flex-wrap items-center gap-1.5 font-semibold text-gold [&>span]:whitespace-nowrap">
                 {appt.discountReason === 'birthday' && appt.originalPrice !== undefined && (
                   <span className="font-normal text-[var(--text-muted)] line-through">
                     {formatPrice(appt.originalPrice)}
@@ -197,7 +197,7 @@ export function AgendaItem({
             )}
 
             {status === 'cancelled' && appt.cancelReason && (
-              <span className="text-xs text-[var(--text-muted)]">
+              <span className="wrap-anywhere text-xs text-[var(--text-muted)]">
                 Motivo: {appt.cancelReason}
               </span>
             )}
@@ -230,7 +230,7 @@ export function AgendaItem({
             </div>
 
             {/* Derecha según estado */}
-            <div className="flex items-center gap-2 ml-auto">
+            <div className="flex min-w-0 flex-wrap items-center gap-2 ml-auto">
               {status === 'pending' && (
                 <>
                   <button

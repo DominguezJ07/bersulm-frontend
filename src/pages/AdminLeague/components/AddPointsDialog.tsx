@@ -162,7 +162,7 @@ export function AddPointsDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-points-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto"
+      className="modal-viewport fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="w-full max-w-lg rounded-3xl border border-gold/30 bg-[var(--bg-secondary)] p-6 sm:p-7 shadow-2xl space-y-6 my-auto">

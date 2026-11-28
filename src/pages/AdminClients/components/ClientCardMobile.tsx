@@ -34,10 +34,10 @@ export function ClientCardMobile({ client, onSelect }: ClientCardMobileProps) {
           onSelect(id)
         }
       }}
-      className="group relative cursor-pointer rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 shadow-sm transition hover:border-gold/40 focus:border-gold focus:outline-none"
+      className="group relative min-w-0 cursor-pointer rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 shadow-sm transition hover:border-gold/40 focus:border-gold focus:outline-none"
     >
       {/* Cabecera: Avatar + Nombre/Email + Estado */}
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex min-w-0 items-start justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-xs font-bold text-gold ring-1 ring-gold/25 overflow-hidden">
             {getInitials(client.name)}
@@ -126,11 +126,11 @@ export function ClientCardMobile({ client, onSelect }: ClientCardMobileProps) {
               return (
                 <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold bg-[var(--accent-glow-soft)] text-[var(--gold-text)]">
                   <CalendarClock size={11} className="shrink-0" />
-                  <span>{nextAppt.text}</span>
+                  <span className="whitespace-nowrap">{nextAppt.text}</span>
                 </span>
               )
             }
-            return <span>{nextAppt.text}</span>
+            return <span className="whitespace-nowrap">{nextAppt.text}</span>
           })()}
         </div>
       </div>

@@ -48,11 +48,11 @@ export function LatestWinnerCard({
         Último ganador
       </span>
 
-      <h3 className="mt-2 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+      <h3 className="mt-2 wrap-anywhere text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
         {winnerDisplayName}
       </h3>
 
-      <p className="mt-2 text-lg font-semibold text-[var(--gold-text)] sm:text-xl">
+      <p className="mt-2 wrap-anywhere text-lg font-semibold text-[var(--gold-text)] sm:text-xl">
         ganó {prizeName}
       </p>
 

@@ -23,7 +23,7 @@ export function HeroSection({
   imageUrl,
 }: HeroSectionProps) {
   return (
-    <section className="relative isolate min-h-[88vh] overflow-hidden">
+    <section className="relative isolate min-h-[88dvh] overflow-hidden">
       <style>{`@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}`}</style>
 
       {/* Imagen de fondo */}
@@ -47,7 +47,7 @@ export function HeroSection({
       <HeroEffects />
 
       {/* Contenido */}
-      <div className="mx-auto flex min-h-[88vh] max-w-[var(--container-max)] flex-col justify-center px-[var(--page-px)] py-28 motion-safe:animate-[fadeUp_0.8s_ease-out_both]">
+      <div className="mx-auto flex min-h-[88dvh] max-w-[var(--container-max)] flex-col justify-center px-[var(--page-px)] py-28 motion-safe:animate-[fadeUp_0.8s_ease-out_both]">
         {/* Etiqueta */}
         <div className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-black/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-gold backdrop-blur">
           <Sparkles size={14} />

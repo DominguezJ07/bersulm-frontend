@@ -91,10 +91,10 @@ export function TestimonialsSection({
               return (
                 <figure
                   key={review._id}
-                  className="flex flex-col rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6"
+                  className="flex min-w-0 flex-col rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-3 sm:p-6"
                 >
                   <div className="flex items-center justify-between">
-                    <Quote size={22} className="text-gold/60" />
+                    <Quote size={22} className="text-gold/60 max-sm:size-4" />
                     <div
                       className="flex gap-1"
                       aria-label={`${review.rating} de 5 estrellas`}
@@ -113,7 +113,7 @@ export function TestimonialsSection({
                     </div>
                   </div>
 
-                  <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-[var(--text-primary)] line-clamp-5">
+                  <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-[var(--text-primary)] line-clamp-5 wrap-anywhere">
                     "{review.comment}"
                   </blockquote>
 

@@ -32,7 +32,7 @@ export default function Appointments() {
     }
 
     return (
-      <main className="min-h-screen bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)] sm:px-8">
+      <main className="min-h-dvh bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)] sm:px-8">
         <Helmet>
           <title>Agenda | BERSULM</title>
         </Helmet>
@@ -85,7 +85,7 @@ export default function Appointments() {
   }
 
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)]
+    <main className="min-h-dvh bg-[var(--bg-primary)]
       px-6 py-10 text-[var(--text-primary)] sm:px-8">
       <Helmet>
         <title>Reservas | BERSULM</title>

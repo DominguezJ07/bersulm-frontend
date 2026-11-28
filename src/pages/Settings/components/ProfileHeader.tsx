@@ -53,7 +53,7 @@ export function ProfileHeader({
               <img
                 src={avatarUrl}
                 alt={name}
-                className="h-full w-full object-cover"
+                className="h-full w-full max-w-full object-cover"
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center text-2xl font-semibold text-gold">
@@ -78,11 +78,11 @@ export function ProfileHeader({
         </div>
 
         {/* Info */}
-        <h2 className="mt-4 text-xl font-semibold text-[var(--text-primary)]">
+        <h2 className="mt-4 wrap-anywhere text-xl font-semibold text-[var(--text-primary)]">
           {name}
         </h2>
-        {email && <p className="mt-1 text-sm text-[var(--text-secondary)]">{email}</p>}
-        {phone && <p className="text-sm text-[var(--text-secondary)]">{phone}</p>}
+        {email && <p className="mt-1 wrap-anywhere text-sm text-[var(--text-secondary)]">{email}</p>}
+        {phone && <p className="wrap-anywhere text-sm text-[var(--text-secondary)]">{phone}</p>}
 
         {/* Código de cliente o esqueleto de carga (debajo del teléfono y ANTES del chip rol "Cliente VIP") */}
         {isClient && (

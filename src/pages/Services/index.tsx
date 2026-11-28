@@ -36,7 +36,7 @@ export default function Services() {
         <title>Servicios | BERSULM</title>
         <meta name="description" content="Descubre nuestros servicios premium de barbería: cortes clásicos, modernos, barba, coloración y tratamientos capilares." />
       </Helmet>
-      <main className="min-h-screen bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)] sm:px-8">
+      <main className="min-h-dvh bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)] sm:px-8">
       <div className="mx-auto max-w-[var(--container-max)]">
         <header className="mb-10">
           <p className="text-sm uppercase tracking-[0.35em] text-gold">Servicios</p>

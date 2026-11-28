@@ -22,10 +22,10 @@ export function HowToEarn({ services = [], isLoading }: HowToEarnProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* 1. Servicios de la barbería */}
-        <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5 shadow-sm space-y-3 flex flex-col justify-between">
+        <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] min-w-0 p-3 sm:p-5 shadow-sm space-y-3 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold/15 text-gold border border-gold/30">
+              <div className="flex size-7 sm:size-9 items-center justify-center rounded-xl bg-gold/15 text-gold border border-gold/30">
                 <Scissors size={18} />
               </div>
               <div>
@@ -74,10 +74,10 @@ export function HowToEarn({ services = [], isLoading }: HowToEarnProps) {
         </div>
 
         {/* 2. Productos de la tienda */}
-        <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5 shadow-sm space-y-3 flex flex-col justify-between">
+        <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] min-w-0 p-3 sm:p-5 shadow-sm space-y-3 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30">
+              <div className="flex size-7 sm:size-9 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30">
                 <ShoppingBag size={18} />
               </div>
               <div>
@@ -105,10 +105,10 @@ export function HowToEarn({ services = [], isLoading }: HowToEarnProps) {
         </div>
 
         {/* 3. Bonos especiales */}
-        <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5 shadow-sm space-y-3 flex flex-col justify-between">
+        <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] min-w-0 p-3 sm:p-5 shadow-sm space-y-3 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-500/15 text-pink-400 border border-pink-500/30">
+              <div className="flex size-7 sm:size-9 items-center justify-center rounded-xl bg-pink-500/15 text-pink-400 border border-pink-500/30">
                 <Gift size={18} />
               </div>
               <div>

@@ -36,7 +36,7 @@ export default function LeaguePage() {
 
   if (isErrorCurrent && !current) {
     return (
-      <main className="min-h-[70vh] flex flex-col items-center justify-center px-4 py-16 text-center">
+      <main className="min-h-[70dvh] flex flex-col items-center justify-center px-4 py-16 text-center">
         <div className="max-w-md space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-8 shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500">
             <AlertTriangle size={24} />
@@ -70,7 +70,7 @@ export default function LeaguePage() {
         />
       </Helmet>
 
-      <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <main className="min-h-dvh bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)] py-6 sm:py-10 space-y-10 sm:space-y-14">
           {/* 1. Hero con cuenta regresiva y tarjeta de puntos */}
           <LeagueHero

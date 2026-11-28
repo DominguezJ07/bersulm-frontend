@@ -33,7 +33,7 @@ export function BookingConfirmation({
   onViewHistory,
 }: BookingConfirmationProps) {
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)]
+    <main className="min-h-dvh bg-[var(--bg-primary)]
       px-6 py-10 text-[var(--text-primary)] sm:px-8">
       <div className="mx-auto max-w-3xl rounded-[32px]
         border border-[var(--border-color)]

@@ -22,7 +22,7 @@ export function WinnerModal({ isOpen, winnerName, prizeName, onClose }: WinnerMo
         }
       `}</style>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4"
+        className="modal-viewport fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4"
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         <div className="animate-winner-fade w-full max-w-md rounded-[32px] border-2 border-gold bg-gradient-to-br from-gold/15 via-[var(--bg-secondary)] to-[var(--bg-secondary)] p-8 text-center shadow-2xl shadow-gold/30">

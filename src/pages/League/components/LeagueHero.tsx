@@ -63,7 +63,7 @@ export function LeagueHero({ current, isAuthenticated, isLoading }: LeagueHeroPr
   const pointsToTop3 = me ? Math.max(1, top3Points - me.points + 1) : 0
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-gradient-to-b from-[var(--bg-secondary)] via-[var(--bg-secondary)] to-[var(--bg-primary)] p-5 sm:p-8 shadow-sm">
+    <section className="relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-gradient-to-b from-[var(--bg-secondary)] via-[var(--bg-secondary)] to-[var(--bg-primary)] p-3 sm:p-8 shadow-sm">
       {/* Resplandor decorativo */}
       <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
       <div className="pointer-events-none absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-gold/5 blur-3xl" />
@@ -109,10 +109,10 @@ export function LeagueHero({ current, isAuthenticated, isLoading }: LeagueHeroPr
         {isLoading ? (
           <div className="h-32 w-full animate-pulse rounded-2xl bg-[var(--bg-tertiary)]" />
         ) : isAuthenticated ? (
-          <div className="rounded-2xl border border-gold/30 bg-gradient-to-r from-gold/15 via-gold/10 to-transparent p-5 sm:p-6 shadow-sm">
+          <div className="rounded-2xl border border-gold/30 bg-gradient-to-r from-gold/15 via-gold/10 to-transparent p-3 sm:p-6 shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               {/* Puntos y Posición */}
-              <div className="flex items-center gap-6">
+              <div className="flex min-w-0 flex-wrap items-center gap-3 sm:gap-6">
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] block">
                     Tus puntos

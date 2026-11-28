@@ -264,7 +264,7 @@ export function AppearanceManager() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setActivatingTheme(null)
           }}
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:px-4"
+          className="modal-viewport modal-sheet fixed inset-0 z-[80] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:px-4"
         >
           <div className="w-full max-w-md rounded-t-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 shadow-2xl sm:rounded-3xl">
             <div className="flex items-center justify-between pb-4 border-b border-[var(--border-color)]">
@@ -445,7 +445,7 @@ export function AppearanceManager() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setSchedulingTheme(null)
           }}
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:px-4"
+          className="modal-viewport modal-sheet fixed inset-0 z-[80] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:px-4"
         >
           <div className="w-full max-w-md rounded-t-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 shadow-2xl sm:rounded-3xl">
             <div className="flex items-center justify-between pb-4 border-b border-[var(--border-color)]">

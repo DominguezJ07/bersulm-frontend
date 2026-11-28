@@ -134,7 +134,7 @@ function GalleryManagerInline({
 
   if (isLoading) {
     return (
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-3">
         {[1,2,3,4].map(i => (
           <div key={i} className="animate-pulse h-24
             rounded-xl bg-[var(--bg-tertiary)]" />
@@ -181,23 +181,23 @@ function GalleryManagerInline({
         </button>
       </div>
 
-      <div className="space-y-3">
+      <div className="grid min-w-0 grid-cols-3 gap-2 sm:block sm:space-y-3">
         {items.map((item: any) => (
-          <div key={item._id}>
+          <div key={item._id} className={editingItem?._id === item._id ? 'min-w-0 max-sm:col-span-3' : 'min-w-0'}>
             {editingItem?._id === item._id ? (
               /* Modo edición */
               <div className="rounded-2xl border
                 border-gold/30 bg-[var(--bg-card)] p-4">
                 <div className="mb-3 h-24 overflow-hidden rounded-xl">
                   {imageErrors[item._id] || !item.imageUrl ? (
-                    <div className="flex h-24 w-full items-center justify-center rounded-xl bg-[var(--bg-tertiary)] text-[var(--text-muted)]">
+                    <div className="flex h-full w-full items-center justify-center rounded-xl bg-[var(--bg-tertiary)] text-[var(--text-muted)]">
                       <ImageOff size={24} />
                     </div>
                   ) : (
                     <img
                       src={item.imageUrl}
                       alt={item.title}
-                      className="h-24 w-full rounded-xl object-cover bg-[var(--bg-tertiary)]"
+                      className="h-full w-full max-w-full rounded-xl object-cover bg-[var(--bg-tertiary)]"
                       onError={() =>
                         setImageErrors((prev) => ({ ...prev, [item._id]: true }))}
                     />
@@ -258,27 +258,27 @@ function GalleryManagerInline({
               </div>
             ) : (
               /* Modo vista */
-              <div className="flex items-center gap-3
+              <div className="flex min-w-0 flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3
                 rounded-2xl border border-[var(--border-color)]
-                bg-[var(--bg-card)] p-3 transition
+                bg-[var(--bg-card)] p-2 sm:p-3 transition
                 hover:border-gold/30">
-                <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[var(--bg-tertiary)]">
+                <div className="aspect-square w-full shrink-0 overflow-hidden sm:h-24 sm:w-24 rounded-xl bg-[var(--bg-tertiary)]">
                   {imageErrors[item._id] || !item.imageUrl ? (
-                    <div className="flex h-24 w-full items-center justify-center rounded-xl bg-[var(--bg-tertiary)] text-[var(--text-muted)]">
+                    <div className="flex h-full w-full items-center justify-center rounded-xl bg-[var(--bg-tertiary)] text-[var(--text-muted)]">
                       <ImageOff size={24} />
                     </div>
                   ) : (
                     <img
                       src={item.imageUrl}
                       alt={item.title}
-                      className="h-24 w-full rounded-xl object-cover bg-[var(--bg-tertiary)]"
+                      className="h-full w-full max-w-full rounded-xl object-cover bg-[var(--bg-tertiary)]"
                       onError={() =>
                         setImageErrors((prev) => ({ ...prev, [item._id]: true }))}
                     />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="truncate text-sm
+                  <p className="line-clamp-2 wrap-anywhere text-[13px] sm:line-clamp-1 sm:text-sm
                     font-semibold text-[var(--text-primary)]">
                     {item.title}
                   </p>
@@ -288,7 +288,7 @@ function GalleryManagerInline({
                       ? 'General' : item.category}
                   </p>
                 </div>
-                <div className="flex shrink-0 gap-2">
+                <div className="flex min-w-0 flex-wrap gap-1 sm:shrink-0 sm:gap-2">
                   <button
                     onClick={() => handleEdit(item)}
                     className="flex h-8 w-8 items-center
@@ -521,7 +521,7 @@ export default function Home() {
       {/* Modal añadir foto galería — solo admin */}
       {showGalleryModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center
+          className="modal-viewport fixed inset-0 z-50 flex items-center
             justify-center bg-black/70 backdrop-blur-sm px-4"
           onClick={(e) =>
             e.target === e.currentTarget &&
@@ -529,7 +529,7 @@ export default function Home() {
         >
           <div className="w-full max-w-md rounded-[24px]
             border border-gold/20 bg-[var(--bg-secondary)]
-            p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            p-8 shadow-2xl max-h-[90dvh] overflow-y-auto">
 
             <div className="mb-6 flex items-center
               justify-between">
@@ -790,7 +790,7 @@ export default function Home() {
       {/* Modal gestionar galería — solo admin */}
       {showManageGallery && (
         <div
-          className="fixed inset-0 z-50 flex items-center
+          className="modal-viewport fixed inset-0 z-50 flex items-center
             justify-center bg-black/70 backdrop-blur-sm px-4"
           onClick={(e) =>
             e.target === e.currentTarget &&
@@ -798,7 +798,7 @@ export default function Home() {
         >
           <div className="w-full max-w-2xl rounded-[24px]
             border border-gold/20 bg-[var(--bg-secondary)]
-            p-8 shadow-2xl max-h-[85vh] overflow-y-auto">
+            p-3 shadow-2xl max-h-[85dvh] sm:p-8 overflow-y-auto">
 
             <div className="mb-6 flex items-center
               justify-between">

@@ -90,12 +90,12 @@ export function GallerySection({
         </div>
 
         {/* Rejilla uniforme */}
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid min-w-0 grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {isLoading ? (
             Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
-                className="aspect-[4/3] animate-pulse rounded-2xl bg-[var(--bg-tertiary)]"
+                className="aspect-square min-w-0 sm:aspect-[4/3] animate-pulse rounded-2xl bg-[var(--bg-tertiary)]"
               />
             ))
           ) : filteredItems.length === 0 ? (
@@ -106,16 +106,16 @@ export function GallerySection({
             filteredItems.map((image, index) => (
               <figure
                 key={image.id ?? `${image.url}-${index}`}
-                className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--bg-tertiary)]"
+                className="group relative aspect-square min-w-0 sm:aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--bg-tertiary)]"
               >
                 <img
                   src={image.url}
                   alt={image.label}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="h-full w-full max-w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/80 to-transparent p-4 text-sm font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 max-sm:opacity-100 max-sm:translate-y-0">
-                  {image.label}
+                <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/80 to-transparent p-1.5 text-[13px] font-semibold leading-tight text-white sm:p-4 sm:text-sm opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 max-sm:opacity-100 max-sm:translate-y-0">
+                  <span className="line-clamp-2 wrap-anywhere">{image.label}</span>
                 </figcaption>
               </figure>
             ))

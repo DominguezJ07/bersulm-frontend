@@ -88,7 +88,7 @@ export function RecentAppointments({
         return (
           <div
             key={key}
-            className="flex items-center gap-4 px-4 py-3.5 sm:px-5"
+            className="flex min-w-0 items-center gap-2 px-3 sm:gap-4 py-3.5 sm:px-5"
           >
             {/* Bloque fecha */}
             <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-gold/10">
@@ -106,7 +106,7 @@ export function RecentAppointments({
                 {svcName}
               </p>
               {a.time && (
-                <p className="text-xs text-[var(--text-muted)]">{a.time}</p>
+                <p className="whitespace-nowrap text-xs text-[var(--text-muted)]">{a.time}</p>
               )}
             </div>
 

@@ -89,14 +89,14 @@ function StatSkeleton() {
   return (
     <div className="animate-pulse rounded-[24px] border
       border-[var(--border-color)]
-      bg-[var(--bg-secondary)] p-6">
-      <div className="flex items-center gap-4">
-        <div className="h-14 w-14 rounded-2xl
+      bg-[var(--bg-secondary)] p-3 sm:p-6">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+        <div className="size-8 shrink-0 rounded-2xl sm:size-14
           bg-[var(--bg-tertiary)]" />
         <div className="space-y-2">
-          <div className="h-8 w-16 rounded
+          <div className="h-8 w-16 max-w-full rounded
             bg-[var(--bg-tertiary)]" />
-          <div className="h-3 w-24 rounded
+          <div className="h-3 w-24 max-w-full rounded
             bg-[var(--bg-tertiary)]" />
         </div>
       </div>
@@ -117,18 +117,18 @@ function StatCard({
   return (
     <div className="rounded-[24px] border
       border-[var(--border-color)]
-      bg-[var(--bg-secondary)] p-6
+      bg-[var(--bg-secondary)] p-3 sm:p-6
       transition hover:-translate-y-0.5">
-      <div className="flex items-center gap-4">
-        <div className={`flex h-14 w-14 items-center
+      <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+        <div className={`flex size-8 shrink-0 items-center sm:size-14
           justify-center rounded-2xl
           bg-[var(--bg-tertiary)] ${iconColor}`}>
-          <Icon size={24} />
+          <Icon size={24} className="max-sm:size-4" />
         </div>
         <div>
-          <p className="text-3xl font-bold
+          <p className="whitespace-nowrap text-2xl font-bold sm:text-3xl
             text-[var(--text-primary)]">{value}</p>
-          <p className="text-sm
+          <p className="wrap-anywhere text-xs sm:text-sm
             text-[var(--text-secondary)]">{label}</p>
         </div>
       </div>
@@ -233,7 +233,7 @@ export default function AdminDashboard() {
   )
 
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)]
+    <main className="min-h-dvh bg-[var(--bg-primary)]
       px-6 pb-24 pt-8 text-[var(--text-primary)]
       sm:px-8 lg:px-10">
 
@@ -317,7 +317,7 @@ export default function AdminDashboard() {
         {/* Sorteo actual */}
         <section className="rounded-[24px] border
           border-[var(--border-color)]
-          bg-[var(--bg-secondary)] p-6">
+          bg-[var(--bg-secondary)] p-3 sm:p-6">
           <div className="mb-5 flex items-center
             justify-between">
             <h2 className="text-lg font-semibold">
@@ -386,7 +386,7 @@ export default function AdminDashboard() {
         {/* Accesos rápidos */}
         <section className="rounded-[24px] border
           border-[var(--border-color)]
-          bg-[var(--bg-secondary)] p-6">
+          bg-[var(--bg-secondary)] p-3 sm:p-6">
           <h2 className="mb-5 text-lg font-semibold">
             Accesos rápidos
           </h2>
@@ -467,7 +467,7 @@ export default function AdminDashboard() {
       {/* RESERVAS RECIENTES */}
       <section className="mb-10 rounded-[24px] border
         border-[var(--border-color)]
-        bg-[var(--bg-secondary)] p-6">
+        bg-[var(--bg-secondary)] p-3 sm:p-6">
         <div className="mb-5 flex items-center
           justify-between">
           <div>
@@ -600,7 +600,7 @@ export default function AdminDashboard() {
       {/* RESEÑAS PENDIENTES — siempre visible */}
       <section className="rounded-[24px] border
         border-[var(--border-color)]
-        bg-[var(--bg-secondary)] p-6">
+        bg-[var(--bg-secondary)] p-3 sm:p-6">
         <div className="mb-5 flex items-center
           justify-between">
           <div>

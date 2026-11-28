@@ -254,13 +254,13 @@ export function GalleryManager() {
                   </button>
                 ) : (
                   <div className="relative">
-                    <div className="h-48 overflow-hidden
+                    <div className="aspect-square overflow-hidden sm:aspect-auto sm:h-48
                       rounded-xl border
                       border-[var(--border-color)]">
                       <img
                         src={filePreview}
                         alt="Preview"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full max-w-full object-cover"
                       />
                     </div>
                     <button
@@ -319,7 +319,7 @@ export function GalleryManager() {
                     <img
                       src={urlInput}
                       alt="Preview"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full max-w-full object-cover"
                       onError={(e) => {
                         (e.target as HTMLImageElement)
                           .style.display = 'none'
@@ -418,11 +418,11 @@ export function GalleryManager() {
       )}
 
       {isLoading && (
-        <div className="grid gap-4 sm:grid-cols-2
+        <div className="grid min-w-0 grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-4
           lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
             <div key={i} className="animate-pulse
-              rounded-2xl bg-[var(--bg-tertiary)] h-48" />
+              aspect-square rounded-2xl bg-[var(--bg-tertiary)] sm:aspect-auto sm:h-48" />
           ))}
         </div>
       )}
@@ -439,21 +439,21 @@ export function GalleryManager() {
       )}
 
       {!isLoading && items.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2
+        <div className="grid min-w-0 grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-4
           lg:grid-cols-3">
           {items.map((item) => (
             <div
               key={item._id}
-              className="group overflow-hidden rounded-2xl
+              className="group min-w-0 overflow-hidden rounded-2xl
                 border border-[var(--border-color)]
                 transition hover:border-gold/30"
             >
-              <div className="h-48 overflow-hidden
+              <div className="aspect-square overflow-hidden sm:aspect-auto sm:h-48
                 bg-[var(--bg-tertiary)]">
                 <img
                   src={item.imageUrl}
                   alt={item.title}
-                  className="h-full w-full object-cover
+                  className="h-full w-full max-w-full object-cover
                     transition group-hover:scale-105
                     duration-300"
                   onError={(e) => {
@@ -462,16 +462,15 @@ export function GalleryManager() {
                   }}
                 />
               </div>
-              <div className="flex items-center
-                justify-between gap-2
-                bg-[var(--bg-card)] p-3">
+              <div className="flex min-w-0 flex-col items-start justify-between gap-1
+                bg-[var(--bg-card)] p-2 sm:flex-row sm:items-center sm:gap-2 sm:p-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold
-                    text-[var(--text-primary)]">
+                  <p className="line-clamp-2 wrap-anywhere text-[13px] font-semibold
+                    text-[var(--text-primary)] sm:line-clamp-1 sm:text-sm">
                     {item.title}
                   </p>
                   <p className="text-xs text-[var(--text-muted)]
-                    capitalize">
+                    capitalize wrap-anywhere">
                     {item.category === 'todos'
                       ? 'General' : item.category}
                   </p>

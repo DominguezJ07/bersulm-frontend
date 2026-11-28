@@ -33,11 +33,11 @@ export function PrizePodium({ prizes }: PrizePodiumProps) {
           return (
             <div
               key={pos}
-              className={`relative flex flex-col justify-between rounded-3xl border ${border} ${
+              className={`relative flex min-w-0 flex-col justify-between rounded-3xl border ${border} ${
                 isFirst
                   ? 'bg-gradient-to-b from-gold/20 via-[var(--bg-secondary)] to-[var(--bg-secondary)] shadow-lg shadow-gold/10 ring-1 ring-gold/30'
                   : 'bg-[var(--bg-secondary)] shadow-sm'
-              } p-5 transition hover:border-gold/50 ${orderClass}`}
+              } p-3 transition sm:p-5 hover:border-gold/50 ${orderClass}`}
             >
               {isFirst && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full border border-gold/40 bg-gold px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-on-accent shadow-xs">
@@ -47,7 +47,7 @@ export function PrizePodium({ prizes }: PrizePodiumProps) {
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl" role="img" aria-label={label}>
+                  <span className="text-xl sm:text-2xl" role="img" aria-label={label}>
                     {medal}
                   </span>
                   <span
@@ -60,10 +60,10 @@ export function PrizePodium({ prizes }: PrizePodiumProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                  <h3 className="wrap-anywhere text-base sm:text-lg font-bold text-[var(--text-primary)]">
                     {prize.title}
                   </h3>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  <p className="wrap-anywhere text-xs text-[var(--text-secondary)] leading-relaxed">
                     {prize.description}
                   </p>
                 </div>

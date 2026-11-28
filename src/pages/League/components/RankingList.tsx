@@ -88,7 +88,7 @@ export function RankingList({
               return (
                 <div
                   key={`${item.position}-${item.userId || item.displayName}`}
-                  className={`flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 transition ${
+                  className={`flex items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6 sm:py-3.5 transition ${
                     isMe
                       ? 'border-l-4 border-l-[var(--gold-text)] bg-gold/10'
                       : 'hover:bg-[var(--bg-primary)]/40'
@@ -118,14 +118,14 @@ export function RankingList({
                     </div>
 
                     {/* Avatar */}
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/15 text-xs font-bold text-gold ring-1 ring-gold/25">
+                    <div className="flex size-7 shrink-0 sm:size-9 items-center justify-center rounded-full bg-gold/15 text-xs font-bold text-gold ring-1 ring-gold/25">
                       {getInitials(item.displayName)}
                     </div>
 
                     {/* Nombre y Código */}
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <p className="font-semibold text-xs sm:text-sm text-[var(--text-primary)] truncate">
+                      <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                        <p className="max-w-full font-semibold text-xs sm:text-sm text-[var(--text-primary)] truncate">
                           {item.displayName}
                         </p>
                         {isMe && (
@@ -143,7 +143,7 @@ export function RankingList({
                   </div>
 
                   {/* Puntos alineados a la derecha */}
-                  <div className="text-right shrink-0">
+                  <div className="text-right shrink-0 whitespace-nowrap">
                     <span className="text-sm sm:text-base font-extrabold tabular-nums text-gold">
                       {item.points.toLocaleString('es-CO')}
                     </span>
@@ -162,19 +162,19 @@ export function RankingList({
                   …
                 </div>
 
-                <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 border-l-4 border-l-[var(--gold-text)] bg-gold/15">
+                <div className="flex items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6 sm:py-3.5 border-l-4 border-l-[var(--gold-text)] bg-gold/15">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="flex h-7 w-7 shrink-0 items-center justify-center text-xs font-bold text-gold">
                       #{me.position}
                     </div>
 
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-on-accent text-xs font-bold shadow-xs">
+                    <div className="flex size-7 shrink-0 sm:size-9 items-center justify-center rounded-full bg-gold text-on-accent text-xs font-bold shadow-xs">
                       <UserIcon size={16} />
                     </div>
 
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <p className="font-bold text-xs sm:text-sm text-[var(--text-primary)] truncate">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <p className="min-w-0 font-bold text-xs sm:text-sm text-[var(--text-primary)] truncate">
                           {myDisplayName}
                         </p>
                         <span className="rounded-full bg-gold/20 px-1.5 py-0.2 text-[9px] font-bold text-gold">
@@ -189,7 +189,7 @@ export function RankingList({
                     </div>
                   </div>
 
-                  <div className="text-right shrink-0">
+                  <div className="text-right shrink-0 whitespace-nowrap">
                     <span className="text-sm sm:text-base font-extrabold tabular-nums text-gold">
                       {me.points.toLocaleString('es-CO')}
                     </span>

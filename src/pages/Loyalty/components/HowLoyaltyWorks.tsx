@@ -37,12 +37,12 @@ export function HowLoyaltyWorks() {
         {steps.map(({ step, icon: Icon, title, desc }) => (
           <li
             key={step}
-            className="relative rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6"
+            className="relative rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-3 sm:p-6"
           >
             <span className="absolute right-5 top-5 font-mono text-sm text-[var(--text-muted)]">
               {step}
             </span>
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/10 text-gold">
+            <div className="flex size-9 items-center sm:size-12 justify-center rounded-2xl bg-gold/10 text-gold">
               <Icon size={22} />
             </div>
             <h3 className="mt-4 font-semibold text-[var(--text-primary)]">{title}</h3>

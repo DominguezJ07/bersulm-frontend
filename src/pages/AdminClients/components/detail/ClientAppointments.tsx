@@ -52,15 +52,15 @@ export function ClientAppointments({ appointments }: ClientAppointmentsProps) {
         return (
           <div
             key={appt._id}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 shadow-sm transition hover:border-gold/30"
+            className="flex min-w-0 flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 shadow-sm transition hover:border-gold/30"
           >
             {/* Izquierda: Fecha, hora, servicio */}
             <div className="space-y-1.5 min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex min-w-0 items-center gap-2 flex-wrap wrap-anywhere">
                 <span className="font-semibold text-xs text-[var(--text-primary)]">
                   {formatLongDate(appt.date, '', { weekday: 'long' })}
                 </span>
-                <span className="flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
+                <span className="flex items-center gap-1 whitespace-nowrap text-[11px] text-[var(--text-muted)]">
                   <Clock size={11} className="text-gold/80 shrink-0" />
                   {appt.time}
                 </span>
@@ -78,7 +78,7 @@ export function ClientAppointments({ appointments }: ClientAppointmentsProps) {
             </div>
 
             {/* Derecha: Precio y Chip de estado */}
-            <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border-color)] shrink-0">
+            <div className="flex min-w-0 flex-wrap items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border-color)] shrink-0">
               <span className="font-bold text-xs tabular-nums text-[var(--text-primary)]">
                 ${Math.round(appt.totalPrice || 0).toLocaleString('es-CO')}
               </span>

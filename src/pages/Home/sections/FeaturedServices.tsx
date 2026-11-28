@@ -38,7 +38,7 @@ export function FeaturedServices({
           }
         />
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid min-w-0 grid-cols-2 gap-2 sm:gap-6 lg:grid-cols-3">
           {isLoading
             ? Array.from({ length: 3 }).map((_, i) => (
                 <ServiceCardSkeleton key={i} />

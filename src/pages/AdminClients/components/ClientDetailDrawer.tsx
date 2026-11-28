@@ -206,7 +206,7 @@ export function ClientDetailDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="client-drawer-title"
-        className="fixed inset-y-0 right-0 z-[61] flex w-full max-w-xl flex-col border-l border-[var(--border-color)] bg-[var(--bg-primary)] shadow-2xl transition-transform duration-300 ease-out motion-safe:animate-in motion-safe:slide-in-from-right"
+        className="modal-drawer fixed inset-y-0 right-0 z-[61] flex w-full min-w-0 max-w-xl flex-col border-l border-[var(--border-color)] bg-[var(--bg-primary)] shadow-2xl transition-transform duration-300 ease-out motion-safe:animate-in motion-safe:slide-in-from-right"
       >
         {/* Cabecera superior: Botón cerrar */}
         <div className="flex items-center justify-between border-b border-[var(--border-color)] px-5 py-3.5">
@@ -280,7 +280,7 @@ export function ClientDetailDrawer({
                   <img
                     src={user.avatar}
                     alt={user.name}
-                    className="h-16 w-16 shrink-0 rounded-2xl object-cover border border-gold/40 shadow-sm"
+                    className="h-16 w-16 max-w-full shrink-0 rounded-2xl object-cover border border-gold/40 shadow-sm"
                   />
                 ) : (
                   <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-gold/40 bg-gradient-to-br from-gold/25 via-gold/10 to-transparent font-bold text-xl text-gold shadow-sm">
@@ -345,13 +345,13 @@ export function ClientDetailDrawer({
               </div>
 
               {/* ACCIONES DE CONTACTO: WhatsApp, Llamar, Correo */}
-              <div className="grid grid-cols-3 gap-2 pt-1">
+              <div className="grid min-w-0 grid-cols-3 gap-2 pt-1">
                 {waUrl ? (
                   <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-green-500/30 bg-green-500/10 py-2 px-3 text-xs font-semibold text-green-400 hover:bg-green-500/20 transition"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-green-500/30 bg-green-500/10 py-2 px-1.5 text-xs font-semibold sm:px-3 text-green-400 hover:bg-green-500/20 transition"
                   >
                     <MessageCircle size={14} />
                     <span>WhatsApp</span>
@@ -360,7 +360,7 @@ export function ClientDetailDrawer({
                   <button
                     type="button"
                     disabled
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] py-2 px-3 text-xs font-semibold text-[var(--text-muted)] opacity-50 cursor-not-allowed"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] py-2 px-1.5 text-xs font-semibold sm:px-3 text-[var(--text-muted)] opacity-50 cursor-not-allowed"
                     title="Sin teléfono registrado"
                   >
                     <MessageCircle size={14} />
@@ -371,7 +371,7 @@ export function ClientDetailDrawer({
                 {telUrl ? (
                   <a
                     href={telUrl}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-blue-500/30 bg-blue-500/10 py-2 px-3 text-xs font-semibold text-blue-400 hover:bg-blue-500/20 transition"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-blue-500/30 bg-blue-500/10 py-2 px-1.5 text-xs font-semibold sm:px-3 text-blue-400 hover:bg-blue-500/20 transition"
                   >
                     <Phone size={14} />
                     <span>Llamar</span>
@@ -380,7 +380,7 @@ export function ClientDetailDrawer({
                   <button
                     type="button"
                     disabled
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] py-2 px-3 text-xs font-semibold text-[var(--text-muted)] opacity-50 cursor-not-allowed"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] py-2 px-1.5 text-xs font-semibold sm:px-3 text-[var(--text-muted)] opacity-50 cursor-not-allowed"
                     title="Sin teléfono registrado"
                   >
                     <Phone size={14} />
@@ -391,7 +391,7 @@ export function ClientDetailDrawer({
                 {mailUrl ? (
                   <a
                     href={mailUrl}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-purple-500/30 bg-purple-500/10 py-2 px-3 text-xs font-semibold text-purple-400 hover:bg-purple-500/20 transition"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-purple-500/30 bg-purple-500/10 py-2 px-1.5 text-xs font-semibold sm:px-3 text-purple-400 hover:bg-purple-500/20 transition"
                   >
                     <Mail size={14} />
                     <span>Correo</span>
@@ -400,7 +400,7 @@ export function ClientDetailDrawer({
                   <button
                     type="button"
                     disabled
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] py-2 px-3 text-xs font-semibold text-[var(--text-muted)] opacity-50 cursor-not-allowed"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] py-2 px-1.5 text-xs font-semibold sm:px-3 text-[var(--text-muted)] opacity-50 cursor-not-allowed"
                   >
                     <Mail size={14} />
                     <span>Correo</span>

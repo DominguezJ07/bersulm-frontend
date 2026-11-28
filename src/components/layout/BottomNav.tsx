@@ -38,7 +38,7 @@ export function BottomNav() {
   const { user } = useAuth()
   const isAdmin = user?.role === 'admin'
   const [showNotifications, setShowNotifications] =
-    useState(false)
+    useState<'desktop' | 'mobile' | null>(null)
   const { unreadCount } = useAdminNotifications()
 
   useEffect(() => {
@@ -143,8 +143,11 @@ export function BottomNav() {
           {isAdmin && (
             <div className="relative">
               <button
+                type="button"
+                aria-label="Notificaciones"
+                aria-expanded={showNotifications === 'desktop'}
                 onClick={() =>
-                  setShowNotifications((prev) => !prev)}
+                  setShowNotifications((prev) => prev === 'desktop' ? null : 'desktop')}
                 className="relative flex h-10 w-10 items-center
                   justify-center rounded-full border
                   border-[var(--border-color)]
@@ -163,8 +166,8 @@ export function BottomNav() {
               </button>
 
               <AdminNotificationsPanel
-                isOpen={showNotifications}
-                onClose={() => setShowNotifications(false)}
+                isOpen={showNotifications === 'desktop'}
+                onClose={() => setShowNotifications(null)}
               />
             </div>
           )}
@@ -176,9 +179,9 @@ export function BottomNav() {
 
       {/* Mobile bottom nav */}
       <nav className="border-t border-[var(--border-color)] bg-surface-dark md:hidden">
-        <ul className="mx-auto flex max-w-lg items-center justify-around px-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))] pt-2">
+        <ul className="mobile-bottom-nav mx-auto flex min-w-0 max-w-lg items-center justify-around pt-2">
           {mainTabs.map(({ label, path, Icon }) => (
-            <li key={path} className="flex-1">
+            <li key={path} className="min-w-0 flex-1">
               <NavLink
                 to={path}
                 className={({ isActive }: { isActive: boolean }) =>
@@ -190,16 +193,16 @@ export function BottomNav() {
                 }
               >
                 <Icon size={20} className="mb-0.5" />
-                <span className="truncate">{label}</span>
+                <span className="max-w-full truncate">{label}</span>
               </NavLink>
             </li>
           ))}
 
-          <li className="flex-1">
+          <li className="min-w-0 flex-1">
             <button
               type="button"
               onClick={() => setMoreOpen(true)}
-              className={`flex w-full flex-col items-center justify-center rounded-2xl px-1 py-1.5 text-[10px] font-semibold transition sm:text-[11px] ${
+              className={`relative flex w-full flex-col items-center justify-center rounded-2xl px-1 py-1.5 text-[10px] font-semibold transition sm:text-[11px] ${
                 moreOpen
                   ? 'bg-surface-light text-gold'
                   : 'text-[var(--text-secondary)] hover:bg-surface-light/50 hover:text-[var(--text-primary)]'
@@ -207,6 +210,14 @@ export function BottomNav() {
             >
               <ChevronUp size={20} className="mb-0.5" />
               <span>Más</span>
+              {isAdmin && unreadCount > 0 && (
+                <span
+                  aria-label={`${unreadCount} notificaciones sin leer`}
+                  className="absolute right-1 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-0.5 text-on-accent"
+                >
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
             </button>
           </li>
         </ul>
@@ -219,7 +230,7 @@ export function BottomNav() {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setMoreOpen(false)}
           />
-          <div className="absolute bottom-0 left-0 right-0 animate-slide-up rounded-t-3xl border-t border-gold/20 bg-surface-dark px-6 pb-[max(2rem,env(safe-area-inset-bottom,2rem))] pt-8 shadow-2xl">
+          <div className="mobile-menu-sheet absolute bottom-0 left-0 right-0 animate-slide-up rounded-t-3xl border-t border-gold/20 bg-surface-dark pt-8 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
                 Más opciones
@@ -253,6 +264,19 @@ export function BottomNav() {
               ))}
               {isAdmin && (
                 <>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMoreOpen(false)
+                        setShowNotifications('mobile')
+                      }}
+                      className="flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-base font-medium text-[var(--text-secondary)] transition hover:bg-[var(--text-primary)]/5 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-gold"
+                    >
+                      <Bell size={22} />
+                      Notificaciones
+                    </button>
+                  </li>
                   <li>
                     <NavLink
                       to={ROUTES.ADMIN_CLIENTS}
@@ -305,6 +329,11 @@ export function BottomNav() {
               )}
             </ul>
           </div>
+        </div>
+      )}
+      {isAdmin && showNotifications === 'mobile' && (
+        <div className="md:hidden">
+          <AdminNotificationsPanel isOpen onClose={() => setShowNotifications(null)} />
         </div>
       )}
     </header>

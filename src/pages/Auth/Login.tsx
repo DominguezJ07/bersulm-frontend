@@ -48,7 +48,7 @@ export default function Login() {
       <Helmet>
         <title>Iniciar Sesión | BERSULM</title>
       </Helmet>
-      <main className="flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)]">
+      <main className="flex min-h-dvh items-center justify-center bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)]">
         <div className="w-full max-w-md rounded-[32px] border border-[var(--border-color)] bg-[var(--bg-secondary)] p-8 shadow-xl">
           <div className="flex flex-col items-center gap-4 text-center">
             <img

@@ -28,6 +28,7 @@ export interface AdminNotification {
 export interface AdminNotificationsContextType {
   notifications: AdminNotification[]
   unreadCount: number
+  markRead: (id: string) => void
   markAllRead: () => void
   clearAll: () => void
   addNotification: (
@@ -44,7 +45,11 @@ function loadFromStorage(): AdminNotification[] {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (!saved) return []
     const parsed = JSON.parse(saved)
-    return Array.isArray(parsed) ? parsed : []
+    if (!Array.isArray(parsed)) return []
+    return (parsed as AdminNotification[]).slice(0, MAX_NOTIFICATIONS).map((notification) => ({
+      ...notification,
+      read: notification.read === true,
+    }))
   } catch {
     return []
   }
@@ -63,7 +68,7 @@ export function AdminNotificationsProvider({
 }: {
   children: ReactNode
 }) {
-  const { token, user } = useAuth()
+  const { isAuthenticated, user } = useAuth()
   const isAdmin = user?.role === 'admin'
   const queryClient = useQueryClient()
 
@@ -118,6 +123,16 @@ export function AdminNotificationsProvider({
     )
   }, [])
 
+  const markRead = useCallback((id: string) => {
+    setNotifications((prev) =>
+      prev.map((notification) =>
+        notification.id === id && !notification.read
+          ? { ...notification, read: true }
+          : notification
+      )
+    )
+  }, [])
+
   const markAllRead = useCallback(() => {
     setNotifications((prev: AdminNotification[]) =>
       prev.map((n: AdminNotification) => ({ ...n, read: true }))
@@ -135,7 +150,13 @@ export function AdminNotificationsProvider({
 
   // Listeners de sockets (activos solo si user.role === 'admin')
   useEffect(() => {
-    if (!token || !isAdmin) return
+    if (!isAuthenticated || !isAdmin) return
+
+    const invalidateAgenda = () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-appointments'] })
+      queryClient.invalidateQueries({ queryKey: ['admin-stats'] })
+    }
+    const unsubResync = onSocketEvent('socket:resync', invalidateAgenda)
 
     const unsubCreated = onSocketEvent(
       'appointment:created',
@@ -169,8 +190,7 @@ export function AdminNotificationsProvider({
           data: d as Record<string, unknown>,
         })
 
-        queryClient.invalidateQueries({ queryKey: ['admin-appointments'] })
-        queryClient.invalidateQueries({ queryKey: ['admin-stats'] })
+        invalidateAgenda()
       }
     )
 
@@ -206,8 +226,7 @@ export function AdminNotificationsProvider({
           data: d as Record<string, unknown>,
         })
 
-        queryClient.invalidateQueries({ queryKey: ['admin-appointments'] })
-        queryClient.invalidateQueries({ queryKey: ['admin-stats'] })
+        invalidateAgenda()
       }
     )
 
@@ -228,17 +247,17 @@ export function AdminNotificationsProvider({
           removeByAppointmentId(appointmentId)
         }
 
-        queryClient.invalidateQueries({ queryKey: ['admin-appointments'] })
-        queryClient.invalidateQueries({ queryKey: ['admin-stats'] })
+        invalidateAgenda()
       }
     )
 
     return () => {
+      unsubResync()
       unsubCreated()
       unsubCancelled()
       unsubCompleted()
     }
-  }, [token, isAdmin, addNotification, removeByAppointmentId, queryClient])
+  }, [isAuthenticated, isAdmin, addNotification, removeByAppointmentId, queryClient])
 
   const unreadCount = isAdmin
     ? notifications.filter((n: AdminNotification) => !n.read).length
@@ -248,6 +267,7 @@ export function AdminNotificationsProvider({
     () => ({
       notifications: isAdmin ? notifications : [],
       unreadCount,
+      markRead,
       markAllRead,
       clearAll,
       addNotification,
@@ -257,6 +277,7 @@ export function AdminNotificationsProvider({
       isAdmin,
       notifications,
       unreadCount,
+      markRead,
       markAllRead,
       clearAll,
       addNotification,

@@ -63,9 +63,9 @@ export function BookingSummary({
 
   return (
     <section className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)]">
-      <div className="grid md:grid-cols-[1fr_320px]">
+      <div className="grid min-w-0 md:grid-cols-[minmax(0,1fr)_320px]">
         {/* IZQUIERDA */}
-        <div className="p-6 sm:p-8">
+        <div className="min-w-0 p-4 sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
             Resumen
           </p>
@@ -137,11 +137,11 @@ export function BookingSummary({
         </div>
 
         {/* DERECHA */}
-        <div className="flex flex-col border-t border-dashed border-[var(--border-color)] bg-[var(--bg-tertiary)] p-6 sm:p-8 md:border-t-0 md:border-l">
+        <div className="flex min-w-0 flex-col border-t border-dashed border-[var(--border-color)] bg-[var(--bg-tertiary)] p-6 sm:p-8 md:border-t-0 md:border-l">
           <div className="space-y-3">
             <div className="flex justify-between text-sm">
               <span className="text-[var(--text-secondary)]">Subtotal</span>
-              <span className="font-semibold text-[var(--text-primary)]">
+              <span className="whitespace-nowrap font-semibold text-[var(--text-primary)]">
                 {hasDiscount && quote && originalPrice !== undefined
                   ? formatQuotePrice(originalPrice)
                   : formatServicePrice(selectedService)}
@@ -166,7 +166,7 @@ export function BookingSummary({
             <span className="text-base font-semibold text-[var(--text-primary)]">
               Total
             </span>
-            <span className="text-3xl font-bold tabular-nums text-[var(--gold-text)]">
+            <span className="whitespace-nowrap text-2xl font-bold tabular-nums sm:text-3xl text-[var(--gold-text)]">
               {hasDiscount && quote
                 ? formatQuotePrice(finalPrice)
                 : formatServicePrice(selectedService)}

@@ -1,4 +1,5 @@
 import api from '@/lib/api'
+import type { ApiResponse } from '@/types'
 
 export interface ReviewItem {
   _id: string
@@ -16,12 +17,12 @@ export const reviewsService = {
     limit?: number
     skip?: number
   }) => {
-    const response = await api.get('/reviews', { params })
+    const response = await api.get<ApiResponse<{ reviews: ReviewItem[]; avgRating: number }>>('/reviews', { params })
     return response.data
   },
 
   getPending: async () => {
-    const response = await api.get('/reviews/pending')
+    const response = await api.get<ApiResponse<{ reviews: ReviewItem[]; total: number }>>('/reviews/pending')
     return response.data
   },
 

@@ -54,11 +54,11 @@ export function AgendaStats({ stats, isLoading, onPick }: AgendaStatsProps) {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 max-sm:gap-2 lg:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="animate-pulse rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4"
+            className="mobile-card animate-pulse rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4"
           >
             <div className="h-9 w-9 rounded-xl bg-[var(--bg-tertiary)]" />
             <div className="mt-3 h-7 w-16 rounded bg-[var(--bg-tertiary)]" />
@@ -70,7 +70,7 @@ export function AgendaStats({ stats, isLoading, onPick }: AgendaStatsProps) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 max-sm:gap-2 lg:grid-cols-4">
       {cards.map((card) => {
         const Icon = card.icon
         return (
@@ -78,14 +78,14 @@ export function AgendaStats({ stats, isLoading, onPick }: AgendaStatsProps) {
             key={card.key}
             type="button"
             onClick={() => onPick(card.filter)}
-            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-left transition hover:border-gold/50 cursor-pointer"
+            className="mobile-card rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 text-left transition hover:border-gold/50 cursor-pointer"
           >
             <div
-              className={`flex h-9 w-9 items-center justify-center rounded-xl ${card.iconClasses}`}
+              className={`flex h-9 w-9 max-sm:size-8 items-center justify-center rounded-xl ${card.iconClasses}`}
             >
               <Icon size={18} />
             </div>
-            <p className="mt-3 text-2xl font-bold tabular-nums text-[var(--text-primary)]">
+            <p className="mt-3 text-2xl max-sm:mt-2 max-sm:text-[22px] font-bold tabular-nums text-[var(--text-primary)]">
               {card.value}
             </p>
             <p className="text-xs text-[var(--text-muted)]">{card.label}</p>

@@ -33,19 +33,19 @@ export function RaffleTeaser({
   const minutes = Math.floor((timeLeft % 3600) / 60)
 
   return (
-    <section className="pb-24">
+    <section className="pb-24 max-sm:py-2.5">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)]">
-        <div className="grid overflow-hidden rounded-[2rem] border border-[var(--border-color)] bg-[var(--bg-secondary)] md:grid-cols-2">
+        <div className="mobile-hero grid overflow-hidden rounded-[2rem] max-sm:rounded-[14px] border border-[var(--border-color)] bg-[var(--bg-secondary)] md:grid-cols-2">
           {/* Izquierda */}
           {prizeImage ? (
             <img
               src={prizeImage}
               alt={prizeName}
               loading="lazy"
-              className="h-64 w-full object-cover md:h-full"
+              className="h-64 w-full object-cover max-sm:h-20 md:h-full"
             />
           ) : (
-            <div className="flex h-64 items-center justify-center bg-gold/10 md:h-full">
+            <div className="flex h-64 items-center justify-center max-sm:h-16 bg-gold/10 md:h-full">
               <Trophy size={64} className="text-gold max-sm:size-10" />
             </div>
           )}
@@ -67,12 +67,12 @@ export function RaffleTeaser({
             </p>
 
             {timeLeft <= 0 ? (
-              <p className="mt-6 text-base font-semibold text-[var(--gold-text)]">
+              <p className="mt-6 text-base font-semibold max-sm:mt-2 text-[var(--gold-text)]">
                 ¡El sorteo está por realizarse!
               </p>
             ) : (
-              <div className="mt-6 grid grid-cols-3 gap-3 max-w-sm">
-                <div className="rounded-2xl bg-[var(--bg-primary)]/60 px-4 py-3 text-center">
+              <div className="mt-6 grid grid-cols-3 gap-3 max-sm:mt-2 max-sm:gap-2 max-w-sm">
+                <div className="rounded-2xl bg-[var(--bg-primary)]/60 px-4 py-3 max-sm:rounded-[14px] max-sm:px-2 max-sm:py-1 text-center">
                   <span className="block text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                     {String(days).padStart(2, '0')}
                   </span>
@@ -80,7 +80,7 @@ export function RaffleTeaser({
                     Días
                   </span>
                 </div>
-                <div className="rounded-2xl bg-[var(--bg-primary)]/60 px-4 py-3 text-center">
+                <div className="rounded-2xl bg-[var(--bg-primary)]/60 px-4 py-3 max-sm:rounded-[14px] max-sm:px-2 max-sm:py-1 text-center">
                   <span className="block text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                     {String(hours).padStart(2, '0')}
                   </span>
@@ -88,7 +88,7 @@ export function RaffleTeaser({
                     Horas
                   </span>
                 </div>
-                <div className="rounded-2xl bg-[var(--bg-primary)]/60 px-4 py-3 text-center">
+                <div className="rounded-2xl bg-[var(--bg-primary)]/60 px-4 py-3 max-sm:rounded-[14px] max-sm:px-2 max-sm:py-1 text-center">
                   <span className="block text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                     {String(minutes).padStart(2, '0')}
                   </span>
@@ -102,7 +102,7 @@ export function RaffleTeaser({
             <button
               type="button"
               onClick={onCta}
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-sm font-semibold text-on-accent transition hover:brightness-110 self-start"
+              className="mobile-primary-action mt-8 inline-flex max-sm:mt-2 items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-sm font-semibold text-on-accent transition hover:brightness-110 self-start"
             >
               Ver sorteo
               <ArrowRight size={18} />

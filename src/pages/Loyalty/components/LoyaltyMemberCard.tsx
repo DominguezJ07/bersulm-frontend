@@ -67,11 +67,11 @@ export function LoyaltyMemberCard({
             setIsFlipped((prev) => !prev)
           }
         }}
-        className="group relative w-full aspect-[1.6/1] cursor-pointer loyalty-card-3d select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-[28px]"
+        className="group relative w-full aspect-[1.6/1] cursor-pointer loyalty-card-3d select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-[28px] max-sm:rounded-[14px]"
       >
         <div className={`loyalty-card-inner ${isFlipped ? 'flipped' : ''}`}>
           {/* FRENTE */}
-          <div className="loyalty-card-face absolute inset-0 overflow-hidden rounded-[28px] border border-gold/30 p-3 sm:p-6 bg-[linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary)_55%,var(--bg-primary))] shadow-[0_18px_40px_-18px_var(--accent-glow-soft)] flex flex-col justify-between">
+          <div className="loyalty-card-face absolute inset-0 overflow-hidden rounded-[28px] max-sm:rounded-[14px] border border-gold/30 p-3 sm:p-6 bg-[linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary)_55%,var(--bg-primary))] shadow-[0_18px_40px_-18px_var(--accent-glow-soft)] flex flex-col justify-between">
             <span
               aria-hidden
               className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-gold/10 blur-2xl"
@@ -84,7 +84,7 @@ export function LoyaltyMemberCard({
             {/* Fila superior */}
             <div className="relative z-10 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <img src={logo} alt="" className="h-12 w-12 rounded-full object-contain" />
+                <img src={logo} alt="" className="h-12 w-12 max-sm:size-9 rounded-full object-contain" />
                 <div>
                   <p className="text-sm font-bold tracking-[0.3em] text-[var(--gold-text)]">
                     BERSULM
@@ -145,7 +145,7 @@ export function LoyaltyMemberCard({
           </div>
 
           {/* REVERSO */}
-          <div className="loyalty-card-face loyalty-card-back absolute inset-0 overflow-hidden rounded-[28px] border border-gold/30 p-3 sm:p-6 bg-[linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary)_55%,var(--bg-primary))] shadow-[0_18px_40px_-18px_var(--accent-glow-soft)] flex flex-col justify-between">
+          <div className="loyalty-card-face loyalty-card-back absolute inset-0 overflow-hidden rounded-[28px] max-sm:rounded-[14px] border border-gold/30 p-3 sm:p-6 bg-[linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary)_55%,var(--bg-primary))] shadow-[0_18px_40px_-18px_var(--accent-glow-soft)] flex flex-col justify-between">
             <span
               aria-hidden
               className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-gold/10 blur-2xl"

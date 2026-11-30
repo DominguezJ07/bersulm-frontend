@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useEffect } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
@@ -120,9 +121,7 @@ export function AddPointsDialog({
       onClose()
     },
     onError: (err: unknown) => {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message || 'Error al asignar puntos'
+      const msg = getApiErrorMessage(err, 'Error al asignar puntos')
       toast.error(msg)
     },
   })

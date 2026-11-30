@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import {
   Users,
@@ -136,7 +137,7 @@ export function RosterPanel({ className = '' }: RosterPanelProps) {
         toast(`${skippedCount} omitido (ya estaba en la lista)`, { icon: '⚠️' })
       }
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'No se pudo guardar el participante')
+      toast.error(getApiErrorMessage(err, 'No se pudo guardar el participante'))
     }
   }
 
@@ -163,7 +164,7 @@ export function RosterPanel({ className = '' }: RosterPanelProps) {
         toast(`${skippedCount} omitidos (ya estaban en la lista)`, { icon: '⚠️' })
       }
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'No se pudo guardar la lista')
+      toast.error(getApiErrorMessage(err, 'No se pudo guardar la lista'))
     }
   }
 
@@ -184,7 +185,7 @@ export function RosterPanel({ className = '' }: RosterPanelProps) {
         toast('El cliente ya estaba en la lista', { icon: '⚠️' })
       }
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'No se pudo guardar el participante')
+      toast.error(getApiErrorMessage(err, 'No se pudo guardar el participante'))
     }
   }
 
@@ -202,7 +203,7 @@ export function RosterPanel({ className = '' }: RosterPanelProps) {
       setEditingId(null)
       toast.success('Nombre actualizado')
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'No se pudo actualizar el nombre')
+      toast.error(getApiErrorMessage(err, 'No se pudo actualizar el nombre'))
     }
   }
 
@@ -214,7 +215,7 @@ export function RosterPanel({ className = '' }: RosterPanelProps) {
       await updateParticipant({ id: p._id, payload: { isActive: nextActive } })
       toast.success(nextActive ? 'Participante activado' : 'Participante pausado')
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'No se pudo cambiar el estado')
+      toast.error(getApiErrorMessage(err, 'No se pudo cambiar el estado'))
     }
   }
 
@@ -228,7 +229,7 @@ export function RosterPanel({ className = '' }: RosterPanelProps) {
       setDeletingParticipant(null)
       toast.success(`Se eliminó a ${name}`)
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'No se pudo eliminar el participante')
+      toast.error(getApiErrorMessage(err, 'No se pudo eliminar el participante'))
     }
   }
 

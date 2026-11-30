@@ -20,11 +20,11 @@ export function LoyaltyProgressPanel({
   const remaining = 5 - visits
 
   return (
-    <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] min-w-0 p-3 sm:p-8 flex flex-col justify-between h-full">
-      <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
+    <div className="mobile-card mobile-hero rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] min-w-0 p-3 sm:p-8 flex flex-col justify-between h-full">
+      <div className="flex flex-col items-center gap-6 max-sm:flex-row max-sm:gap-3 text-center max-sm:text-left sm:flex-row sm:text-left">
         {/* Anillo de progreso SVG 104x104 */}
-        <div className="relative flex h-[104px] w-[104px] shrink-0 items-center justify-center">
-          <svg className="h-[104px] w-[104px] -rotate-90" viewBox="0 0 104 104">
+        <div className="relative flex h-[104px] w-[104px] max-sm:size-[76px] shrink-0 items-center justify-center">
+          <svg className="h-[104px] w-[104px] max-sm:size-[76px] -rotate-90" viewBox="0 0 104 104">
             <circle
               cx="52"
               cy="52"
@@ -88,7 +88,7 @@ export function LoyaltyProgressPanel({
       </div>
 
       {/* Barra con los 5 pasos */}
-      <div className="mt-6 flex gap-2">
+      <div className="mt-6 flex gap-2 max-sm:mt-3">
         {Array.from({ length: 5 }).map((_, i) => (
           <div
             key={i}
@@ -103,7 +103,7 @@ export function LoyaltyProgressPanel({
       <button
         type="button"
         onClick={isRewardPending ? onPlay : onBook}
-        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gold py-3 text-sm font-semibold text-on-accent transition hover:brightness-110 active:scale-[0.98]"
+        className="mobile-primary-action mt-6 flex w-full max-sm:mt-3 items-center justify-center gap-2 rounded-full bg-gold py-3 text-sm font-semibold text-on-accent transition hover:brightness-110 active:scale-[0.98]"
       >
         {isRewardPending ? (
           <>

@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
@@ -188,7 +189,7 @@ export default function Settings() {
 
   const handleLogout = () => {
     logout()
-    navigate('/login')
+    navigate('/login', { replace: true })
   }
 
   const handleAvatarChange = async (
@@ -206,8 +207,8 @@ export default function Settings() {
     try {
       await authProfile.updateAvatar(file)
       toast.success('Foto de perfil actualizada')
-    } catch {
-      toast.error('Error al subir la imagen')
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Error al subir la imagen'))
       setAvatarPreview(user?.avatar || null)
     } finally {
       if (avatarInputRef.current) {
@@ -222,10 +223,7 @@ export default function Settings() {
       toast.success('Perfil actualizado correctamente')
       setShowEditProfile(false)
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })
-          ?.response?.data?.message
-        || 'Error al actualizar el perfil'
+      const msg = getApiErrorMessage(err, 'Error al actualizar el perfil')
       toast.error(msg)
     }
   }
@@ -240,10 +238,7 @@ export default function Settings() {
       setShowChangePassword(false)
       passwordForm.reset()
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })
-          ?.response?.data?.message
-        || 'Error al cambiar la contraseña'
+      const msg = getApiErrorMessage(err, 'Error al cambiar la contraseña')
       passwordForm.setError('currentPassword', { message: msg })
     }
   }
@@ -307,7 +302,7 @@ export default function Settings() {
   ]
 
   return (
-    <main className="min-h-dvh bg-[var(--bg-primary)] px-6 pb-16 pt-8 text-[var(--text-primary)] sm:px-8 lg:px-10">
+    <main className="min-h-dvh bg-[var(--bg-primary)] px-6 pb-16 pt-8 max-sm:pt-5 text-[var(--text-primary)] sm:px-8 lg:px-10">
 
       {/* Modal Editar Perfil */}
       <SettingsModal
@@ -535,7 +530,7 @@ export default function Settings() {
       </SettingsModal>
 
       <div className="mx-auto w-full max-w-6xl">
-        <header className="mb-8">
+        <header className="mb-8 max-sm:mb-5">
           <h1 className="text-3xl font-semibold sm:text-4xl">Ajustes</h1>
           <p className="mt-2 text-[var(--text-secondary)]">
             Tu perfil, preferencias y reservas en un solo lugar.
@@ -545,7 +540,7 @@ export default function Settings() {
         {!token ? (
           // VISITANTE
           <div className="grid gap-8 lg:grid-cols-[360px_1fr] lg:items-start">
-            <section className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 text-center">
+            <section className="mobile-card rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gold/10 text-gold">
                 <UserRound size={28} />
               </div>
@@ -621,7 +616,7 @@ export default function Settings() {
               />
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-8 max-sm:space-y-5">
               <SettingsSection title="Cuenta">
                 <SettingsRow
                   icon={UserRound}

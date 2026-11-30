@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { Input } from '@/components/ui'
 import logoBersulm from '@/assets/logo-bersulm-512.png'
 import { ROUTES } from '@/constants/routes'
+import { getApiErrorCode, getApiErrorMessage } from '@/lib/apiError'
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -34,12 +35,28 @@ export default function Login() {
     setServerError('')
     try {
       await login(data)
+      const params = new URLSearchParams(location.search)
+      if (params.get('redirect') === ROUTES.RESERVAS) {
+        const serviceId = params.get('servicio')
+        const destination = serviceId
+          ? `${ROUTES.RESERVAS}?servicio=${encodeURIComponent(serviceId)}`
+          : ROUTES.RESERVAS
+        navigate(destination, { replace: true })
+        return
+      }
+
       const from = (location.state as { from?: { pathname: string } })?.from?.pathname
-      const validRedirects = [ROUTES.RESERVAS, ROUTES.LOYALTY, ROUTES.SETTINGS]
-      const redirectTo = from && validRedirects.includes(from as typeof validRedirects[number]) ? from : '/'
-      navigate(redirectTo as string, { replace: true })
-    } catch {
-      setServerError('Credenciales incorrectas')
+      const validRedirects: readonly string[] = [ROUTES.RESERVAS, ROUTES.LOYALTY, ROUTES.SETTINGS]
+      navigate(from && validRedirects.includes(from) ? from : ROUTES.HOME, { replace: true })
+    } catch (error) {
+      const status = (error as { response?: { status?: number } })?.response?.status
+      if (getApiErrorCode(error) === 'ACCOUNT_BLOCKED') {
+        setServerError(getApiErrorMessage(error, 'Tu cuenta está bloqueada. Contacta a la barbería.'))
+      } else if (status === 401) {
+        setServerError('Correo o contraseña incorrectos')
+      } else {
+        setServerError(getApiErrorMessage(error, 'No se pudo iniciar sesión'))
+      }
     }
   }
 
@@ -66,7 +83,7 @@ export default function Login() {
 
           <form className="mt-8 space-y-5" onSubmit={handleSubmit(onSubmit)}>
             {serverError && (
-              <div className="rounded-3xl bg-red-500/15 px-4 py-3 text-sm text-red-400">
+              <div role="alert" className="rounded-3xl bg-red-500/15 px-4 py-3 text-sm text-red-400">
                 {serverError}
               </div>
             )}

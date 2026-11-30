@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import { leagueAdminService } from '@/services/leagueAdmin.service'
@@ -33,9 +34,7 @@ export function useLeagueSeason(season: string) {
       invalidate()
     },
     onError: (err: unknown) => {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message || 'Error al guardar premios'
+      const msg = getApiErrorMessage(err, 'Error al guardar premios')
       toast.error(msg)
     },
   })
@@ -47,10 +46,22 @@ export function useLeagueSeason(season: string) {
       invalidate()
     },
     onError: (err: unknown) => {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message || 'Error al cerrar temporada'
+      const msg = getApiErrorMessage(err, 'Error al cerrar temporada')
       toast.error(msg)
+    },
+  })
+
+  const reopenSeasonMutation = useMutation({
+    mutationFn: () => leagueAdminService.reopenSeason(season),
+    onSuccess: async (response) => {
+      toast.success(response.message || 'Liga reabierta')
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['league'] }),
+        queryClient.invalidateQueries({ queryKey: ['admin', 'league'] }),
+      ])
+    },
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, 'Error al reabrir la liga'))
     },
   })
 
@@ -61,9 +72,7 @@ export function useLeagueSeason(season: string) {
       invalidate()
     },
     onError: (err: unknown) => {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message || 'Error al recalcular ranking'
+      const msg = getApiErrorMessage(err, 'Error al recalcular ranking')
       toast.error(msg)
     },
   })
@@ -78,6 +87,8 @@ export function useLeagueSeason(season: string) {
     isUpdatingPrizes: updatePrizesMutation.isPending,
     closeSeason: closeSeasonMutation.mutateAsync,
     isClosing: closeSeasonMutation.isPending,
+    reopenSeason: reopenSeasonMutation.mutate,
+    isReopening: reopenSeasonMutation.isPending,
     recalculateSeason: recalculateMutation.mutateAsync,
     isRecalculating: recalculateMutation.isPending,
   }

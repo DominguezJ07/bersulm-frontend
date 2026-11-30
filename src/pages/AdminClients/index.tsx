@@ -33,7 +33,7 @@ export default function AdminClients() {
   } = useAdminClients()
 
   return (
-    <main className="bg-[var(--bg-primary)] px-4 pb-24 pt-8 text-[var(--text-primary)] sm:px-6 lg:px-10">
+    <main className="bg-[var(--bg-primary)] px-4 pb-24 pt-8 max-sm:pt-5 text-[var(--text-primary)] sm:px-6 lg:px-10">
       <Helmet>
         <title>Clientes | Administración BERSULM</title>
         <meta
@@ -42,7 +42,7 @@ export default function AdminClients() {
         />
       </Helmet>
 
-      <div className="mx-auto max-w-7xl space-y-6">
+      <div className="mx-auto max-w-7xl space-y-6 max-sm:space-y-5">
         {/* Encabezado */}
         <header className="space-y-1.5">
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">
@@ -91,7 +91,7 @@ export default function AdminClients() {
             Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="animate-pulse rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 space-y-3"
+                className="mobile-card animate-pulse rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 space-y-3"
               >
                 <div className="flex items-center gap-3">
                   <div className="h-10 w-10 rounded-2xl bg-[var(--bg-tertiary)]" />

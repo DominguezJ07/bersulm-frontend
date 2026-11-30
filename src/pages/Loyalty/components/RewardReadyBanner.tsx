@@ -6,7 +6,7 @@ interface RewardReadyBannerProps {
 
 export function RewardReadyBanner({ onPlay }: RewardReadyBannerProps) {
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gold p-3 sm:p-8 text-on-accent">
+    <div className="mobile-card mobile-hero relative overflow-hidden rounded-3xl bg-gold p-3 sm:p-8 text-on-accent">
       <Gift
         aria-hidden
         size={160}

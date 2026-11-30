@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useAuth } from './useAuth'
 import { appointmentsService } from '@/services/appointments.service'
@@ -82,7 +83,7 @@ export function useUserAppointments({
         setTotal((res as unknown as { total?: number }).total ?? list.length)
       } catch (err) {
         if (!abortRef.current?.signal.aborted) {
-          setError('Error al cargar las reservas')
+          setError(getApiErrorMessage(err, 'Error al cargar las reservas'))
           setAppointments([])
         }
       } finally {

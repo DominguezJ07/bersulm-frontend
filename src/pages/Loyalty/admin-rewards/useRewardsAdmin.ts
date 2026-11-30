@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import api from '@/lib/api'
@@ -59,10 +60,7 @@ export function useRewardsAdmin() {
         invalidate()
         closeModal()
       } catch (err: unknown) {
-        const msg =
-          (err as { response?: { data?: { message?: string } } })
-            ?.response?.data?.message
-          || 'Error al guardar el premio'
+        const msg = getApiErrorMessage(err, 'Error al guardar el premio')
         toast.error(msg)
       } finally {
         setIsSubmitting(false)
@@ -82,8 +80,8 @@ export function useRewardsAdmin() {
         const action = reward.isActive ? 'desactivado' : 'activado'
         toast.success(`Premio ${action} correctamente`)
         invalidate()
-      } catch {
-        toast.error('Error al cambiar el estado del premio')
+      } catch (error) {
+        toast.error(getApiErrorMessage(error, 'Error al cambiar el estado del premio'))
       } finally {
         setTogglingId(null)
       }

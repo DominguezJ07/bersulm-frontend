@@ -1,3 +1,5 @@
+import { getApiErrorMessage } from '@/lib/apiError'
+import { ProductImage } from '@/components/ProductImage'
 import { useState, useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -184,11 +186,7 @@ export function ProductFormModal({
       await onSubmit(formData)
       onClose()
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message ||
-        (err as Error)?.message ||
-        'Error al guardar producto'
+      const msg = getApiErrorMessage(err, 'Error al guardar producto')
       toast.error(msg)
     }
   }
@@ -358,11 +356,9 @@ export function ProductFormModal({
 
             {imagePreview ? (
               <div className="relative flex items-center gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)] p-3">
-                <img
-                  src={imagePreview}
-                  alt="Vista previa"
-                  className="h-16 w-16 rounded-xl object-cover border border-[var(--border-color)]"
-                />
+                <div className="size-16 shrink-0 overflow-hidden rounded-xl border border-[var(--border-color)]">
+                  <ProductImage src={imagePreview} alt="Vista previa" iconClassName="size-6" />
+                </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
                     {imageFile ? imageFile.name : 'Imagen actual'}

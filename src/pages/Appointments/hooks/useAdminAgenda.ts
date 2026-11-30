@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
+import { getApiErrorMessage } from '@/lib/apiError'
 import { adminService } from '@/services/admin.service'
 import type { AdminAppointment, AppointmentStats } from '@/types'
 
@@ -16,11 +17,10 @@ function notifyAgendaError(err: unknown, defaultMsg: string) {
   const axiosErr = err as {
     response?: {
       status?: number
-      data?: { message?: string }
     }
   }
   const status = axiosErr?.response?.status
-  const msg = axiosErr?.response?.data?.message || ''
+  const msg = getApiErrorMessage(err, defaultMsg)
 
   const isAlreadyUpdated =
     (status === 400 || status === 409) &&
@@ -28,12 +28,12 @@ function notifyAgendaError(err: unknown, defaultMsg: string) {
 
   if (isAlreadyUpdated) {
     if (typeof (toast as any).info === 'function') {
-      (toast as any).info('Esta cita ya estaba actualizada')
+      (toast as any).info(msg)
     } else {
-      toast('Esta cita ya estaba actualizada', { icon: 'ℹ️' })
+      toast(msg, { icon: 'ℹ️' })
     }
   } else {
-    toast.error(msg || defaultMsg)
+    toast.error(msg)
   }
 }
 

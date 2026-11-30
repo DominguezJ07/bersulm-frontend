@@ -55,8 +55,8 @@ export function BookingActionBar({
   }
 
   return (
-    <div className="sticky z-40 mt-8 bottom-[calc(var(--mobile-nav-h,0px)+12px)] lg:bottom-6">
-      <div className="mx-auto flex max-w-3xl items-center gap-4 rounded-2xl border border-gold/30 bg-[var(--bg-secondary)]/90 p-3 pl-5 shadow-2xl backdrop-blur-md">
+    <div className="sticky z-40 mt-8 max-sm:mt-5 bottom-[calc(var(--mobile-nav-h,0px)+12px)] lg:bottom-6">
+      <div className="mobile-card mx-auto flex max-w-3xl items-center gap-4 max-sm:gap-2 rounded-2xl border border-gold/30 bg-[var(--bg-secondary)]/90 p-3 pl-5 shadow-2xl backdrop-blur-md">
         <div className="min-w-0 flex-1" aria-live="polite">
           {!service ? (
             <p className="text-sm text-[var(--text-secondary)]">
@@ -79,7 +79,7 @@ export function BookingActionBar({
             <button
               type="button"
               onClick={onBack}
-              className="cursor-pointer rounded-full px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+              className="mobile-secondary-action cursor-pointer rounded-full px-4 max-sm:px-2 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
             >
               Atrás
             </button>
@@ -89,7 +89,7 @@ export function BookingActionBar({
             type="button"
             onClick={onNext}
             disabled={!canContinue}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-on-accent transition hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+            className="mobile-primary-action inline-flex cursor-pointer items-center gap-2 rounded-full bg-gold px-6 max-sm:px-3 py-3 text-sm font-semibold text-on-accent transition hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span>Continuar</span>
             <ArrowRight size={16} aria-hidden="true" />

@@ -32,12 +32,12 @@ export default function Appointments() {
     }
 
     return (
-      <main className="min-h-dvh bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)] sm:px-8">
+      <main className="min-h-dvh bg-[var(--bg-primary)] px-6 py-10 max-sm:py-5 text-[var(--text-primary)] sm:px-8">
         <Helmet>
           <title>Agenda | BERSULM</title>
         </Helmet>
         <div className="mx-auto max-w-[var(--container-max)]">
-          <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <header className="mb-8 flex flex-col gap-4 max-sm:mb-5 max-sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm uppercase tracking-[0.35em] text-gold">
                 Administración
@@ -52,7 +52,7 @@ export default function Appointments() {
             <button
               type="button"
               onClick={handleRefresh}
-              className="inline-flex self-start sm:self-auto items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] transition hover:border-gold hover:text-gold cursor-pointer"
+              className="mobile-secondary-action inline-flex self-start sm:self-auto items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] transition hover:border-gold hover:text-gold cursor-pointer"
             >
               <RefreshCw size={15} />
               Actualizar
@@ -86,22 +86,22 @@ export default function Appointments() {
 
   return (
     <main className="min-h-dvh bg-[var(--bg-primary)]
-      px-6 py-10 text-[var(--text-primary)] sm:px-8">
+      px-6 py-10 max-sm:py-5 text-[var(--text-primary)] sm:px-8">
       <Helmet>
         <title>Reservas | BERSULM</title>
         <meta name="description" content="Reserva tu cita en
           BERSULM en 3 pasos." />
       </Helmet>
       <div className="mx-auto max-w-[var(--container-max)]">
-        <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-8 flex flex-col gap-6 max-sm:mb-5 max-sm:gap-3 lg:flex-row lg:items-end lg:justify-between">
           <header>
             <p className="text-sm uppercase tracking-[0.35em] text-gold">
               Reservas
             </p>
-            <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">
+            <h1 className="mt-4 max-sm:mt-2 text-3xl font-semibold sm:text-4xl">
               Reserva tu experiencia
             </h1>
-            <p className="mt-3 max-w-xl text-base text-[var(--text-secondary)]">
+            <p className="mt-3 max-sm:mt-2 max-w-xl text-base text-[var(--text-secondary)]">
               Elige servicio, fecha y hora. Te toma menos de un minuto.
             </p>
           </header>
@@ -111,7 +111,7 @@ export default function Appointments() {
             <button
               type="button"
               onClick={() => setActiveTab('nueva')}
-              className={`rounded-full px-6 py-2.5 text-sm font-semibold transition ${
+              className={`mobile-secondary-action rounded-full px-6 py-2.5 max-sm:px-3 text-sm font-semibold transition ${
                 activeTab === 'nueva'
                   ? 'bg-gold text-on-accent'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -122,7 +122,7 @@ export default function Appointments() {
             <button
               type="button"
               onClick={() => setActiveTab('historial')}
-              className={`rounded-full px-6 py-2.5 text-sm font-semibold transition ${
+              className={`mobile-secondary-action rounded-full px-6 py-2.5 max-sm:px-3 text-sm font-semibold transition ${
                 activeTab === 'historial'
                   ? 'bg-gold text-on-accent'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -151,7 +151,7 @@ export default function Appointments() {
             )}
 
             {flow.step === 1 && (
-              <section className="grid gap-6 lg:grid-cols-[minmax(0,400px)_1fr] lg:items-start">
+              <section className="grid gap-6 max-sm:gap-3 lg:grid-cols-[minmax(0,400px)_1fr] lg:items-start">
                 <CalendarPicker
                   calendarMonth={flow.calendarMonth}
                   selectedDate={flow.selectedDate}
@@ -162,7 +162,8 @@ export default function Appointments() {
                   slots={flow.slots}
                   selectedTime={flow.selectedTime}
                   loading={flow.slotsLoading}
-                  error={flow.requestError}
+                  error={flow.slotsError}
+                  notice={flow.requestError}
                   onSelect={flow.setSelectedTime}
                   selectedDate={flow.selectedDate}
                 />
@@ -179,6 +180,10 @@ export default function Appointments() {
                 requestError={flow.requestError}
                 onBack={flow.handleBack}
                 onConfirm={flow.handleConfirm}
+                onViewAppointments={flow.bookingLimitReached ? () => {
+                  flow.resetFlow()
+                  setActiveTab('historial')
+                } : undefined}
               />
             )}
 

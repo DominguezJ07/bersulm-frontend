@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState } from 'react'
 import { Star, X, CheckCircle } from 'lucide-react'
 import { useCreateReview } from '@/hooks/useReviews'
@@ -43,10 +44,7 @@ export function PostCompletionReviewModal({
       })
       setSubmitted(true)
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })
-          ?.response?.data?.message
-        || 'Error al enviar la reseña'
+      const msg = getApiErrorMessage(err, 'Error al enviar la reseña')
       toast.error(msg)
     }
   }

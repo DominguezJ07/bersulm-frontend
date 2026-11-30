@@ -1,9 +1,10 @@
-import { Trophy } from 'lucide-react'
+import { useId, useState } from 'react'
+import { ChevronDown, Trophy } from 'lucide-react'
 
 interface LatestWinnerCardProps {
   prizeName: string
   winnerDisplayName: string
-  spunAt: string
+  spunAt?: string
   prizeImage?: string | null
 }
 
@@ -36,41 +37,55 @@ export function LatestWinnerCard({
   spunAt,
   prizeImage,
 }: LatestWinnerCardProps) {
-  const relativeTime = formatRelativeTime(spunAt)
+  const [expanded, setExpanded] = useState(false)
+  const detailsId = useId()
+  const relativeTime = spunAt ? formatRelativeTime(spunAt) : ''
+  const code = winnerDisplayName.match(/ · (BS\d+)$/)?.[1]
+  const name = code ? winnerDisplayName.slice(0, -(code.length + 3)) : winnerDisplayName
 
   return (
-    <article className="rounded-3xl border-2 border-gold/40 bg-[var(--bg-secondary)] p-6 sm:p-8 text-center shadow-xl shadow-gold/10 motion-safe:animate-fade-in transition-all">
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gold/15 sm:h-20 sm:w-20">
-        <Trophy className="h-8 w-8 text-gold sm:h-10 sm:w-10" />
-      </div>
-
-      <span className="mt-4 block text-xs font-semibold uppercase tracking-[0.3em] text-gold/80">
-        Último ganador
-      </span>
-
-      <h3 className="mt-2 wrap-anywhere text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
-        {winnerDisplayName}
-      </h3>
-
-      <p className="mt-2 wrap-anywhere text-lg font-semibold text-[var(--gold-text)] sm:text-xl">
-        ganó {prizeName}
-      </p>
-
-      {relativeTime && (
-        <p className="mt-1 text-xs text-[var(--text-muted)] sm:text-sm">
-          {relativeTime}
-        </p>
-      )}
-
-      {prizeImage && (
-        <div className="mx-auto mt-6 max-w-xs overflow-hidden rounded-2xl border border-gold/20 shadow-lg sm:max-w-sm">
-          <img
-            src={prizeImage}
-            alt={prizeName}
-            className="aspect-square w-full object-cover"
-          />
+    <article className="rounded-2xl border border-gold/40 bg-[var(--bg-secondary)] p-3 sm:p-4">
+      <div className="flex min-w-0 items-start gap-2.5">
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-gold/15">
+          <Trophy className="size-4 text-gold" aria-hidden="true" />
         </div>
-      )}
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-sm font-semibold" title={winnerDisplayName}>
+            Ganador: {name}{code && <> · <span className="font-mono text-[var(--gold-text)]">{code}</span></>}
+          </h2>
+          <p className="truncate text-xs text-[var(--text-secondary)]" title={prizeName}>
+            {prizeName}
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={detailsId}
+        onClick={() => setExpanded((open) => !open)}
+        className="mt-1 ml-[2.625rem] inline-flex items-center gap-1 rounded py-1 text-xs font-semibold text-[var(--gold-text)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+      >
+        {expanded ? 'Ocultar detalles' : 'Ver detalles'}
+        <ChevronDown className={expanded ? 'size-3.5 rotate-180' : 'size-3.5'} aria-hidden="true" />
+      </button>
+      <div id={detailsId} hidden={!expanded} className="mt-2 space-y-2 border-t border-[var(--border-color)] pt-3">
+        {expanded && (
+          <>
+            <p className="wrap-anywhere text-sm font-semibold">
+              {name}{code && <> · <span className="font-mono text-[var(--gold-text)]">{code}</span></>}
+            </p>
+            <p className="wrap-anywhere text-sm text-[var(--text-secondary)]">Ganó {prizeName}</p>
+            {relativeTime && <p className="text-xs text-[var(--text-muted)]">{relativeTime}</p>}
+            {prizeImage && (
+              <img
+                src={prizeImage}
+                alt={prizeName}
+                className="max-h-48 max-w-full rounded-xl border border-[var(--border-color)] object-contain"
+              />
+            )}
+          </>
+        )}
+      </div>
     </article>
   )
 }

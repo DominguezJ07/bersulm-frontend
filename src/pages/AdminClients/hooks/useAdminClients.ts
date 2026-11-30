@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
@@ -97,7 +98,7 @@ export function useAdminClients() {
     },
     onError: (err: any) => {
       toast.error(
-        err?.response?.data?.message || 'Error al asignar códigos pendientes'
+        getApiErrorMessage(err, 'Error al asignar códigos pendientes')
       )
     },
   })

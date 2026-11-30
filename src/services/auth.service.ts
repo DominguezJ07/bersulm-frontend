@@ -1,3 +1,4 @@
+import { AxiosError } from 'axios'
 import api from '@/lib/api'
 import type { LoginPayload, RegisterPayload, AuthResponse, ApiResponse, User, Birthday } from '@/types'
 
@@ -9,7 +10,7 @@ export const authService = {
   register: async (payload: RegisterPayload): Promise<ApiResponse<AuthResponse>> => {
     const response = await api.post('/auth/register', payload)
     if (!response.data?.success) {
-      throw new Error(response.data?.message || 'Error del servidor al crear la cuenta')
+      throw new AxiosError('Error del servidor al crear la cuenta', undefined, response.config, undefined, response)
     }
     return response.data
   },

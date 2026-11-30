@@ -21,7 +21,7 @@ export default function Services() {
 
   const { user } = useAuth()
   const isAdmin = user?.role === 'admin'
-  const admin = useServicesAdmin()
+  const admin = useServicesAdmin(isAdmin)
 
   const displayServices = isAdmin ? admin.allServices : services
 
@@ -36,18 +36,18 @@ export default function Services() {
         <title>Servicios | BERSULM</title>
         <meta name="description" content="Descubre nuestros servicios premium de barbería: cortes clásicos, modernos, barba, coloración y tratamientos capilares." />
       </Helmet>
-      <main className="min-h-dvh bg-[var(--bg-primary)] px-6 py-10 text-[var(--text-primary)] sm:px-8">
+      <main className="min-h-dvh bg-[var(--bg-primary)] px-6 py-10 max-sm:py-5 text-[var(--text-primary)] sm:px-8">
       <div className="mx-auto max-w-[var(--container-max)]">
-        <header className="mb-10">
+        <header className="mb-10 max-sm:mb-5">
           <p className="text-sm uppercase tracking-[0.35em] text-gold">Servicios</p>
           <h1 className="mt-4 text-4xl font-semibold sm:text-5xl">Nuestros Servicios</h1>
-          <p className="mt-4 max-w-2xl text-lg text-gold">
+          <p className="mt-4 max-w-2xl text-lg max-sm:mt-2 max-sm:text-base text-gold">
             Elige el servicio perfecto para tu estilo y disfruta de una experiencia premium en BERSULM.
           </p>
           {isAdmin && (
             <button
               onClick={admin.openCreate}
-              className="mt-6 flex items-center gap-2 rounded-full
+              className="mobile-primary-action mt-6 flex items-center gap-2 rounded-full max-sm:mt-3
                 bg-gold px-6 py-3 text-sm font-semibold
                 text-on-accent transition hover:brightness-110"
             >
@@ -57,13 +57,13 @@ export default function Services() {
           )}
         </header>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 max-sm:gap-2">
           {categories.map((category) => (
             <button
               key={category.value}
               type="button"
               onClick={() => setActiveFilter(category.value)}
-              className={`rounded-full px-5 py-3 text-sm font-semibold transition duration-300 ${
+              className={`mobile-secondary-action rounded-full px-5 py-3 max-sm:px-3 text-sm font-semibold transition duration-300 ${
                 activeFilter === category.value
                   ? 'bg-gold text-on-accent'
                   : 'border border-[var(--border-color)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-gold hover:text-[var(--text-primary)]'
@@ -74,7 +74,7 @@ export default function Services() {
           ))}
         </div>
 
-        <div className="mt-10">
+        <div className="mt-10 max-sm:mt-5">
           <ServicesGrid
             services={filteredServices}
             isLoading={isLoading}

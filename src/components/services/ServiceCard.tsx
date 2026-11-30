@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Clock, Edit2, Eye, EyeOff } from 'lucide-react'
 import type { Service } from '@/types'
+import { useAuth } from '@/hooks/useAuth'
+import { ROUTES } from '@/constants/routes'
 import { getCategoryMeta } from './serviceCategoryMeta'
 
 export interface ServiceCardProps {
@@ -41,6 +43,7 @@ export function ServiceCard({
   index,
 }: ServiceCardProps) {
   const navigate = useNavigate()
+  const { isAuthenticated } = useAuth()
   const [imageError, setImageError] = useState(false)
   const isAvailable = service.isActive !== false
   const serviceId = service._id || service.id || ''
@@ -60,7 +63,12 @@ export function ServiceCard({
       return
     }
 
-    navigate('/reservas', {
+    if (!isAuthenticated) {
+      navigate(`${ROUTES.LOGIN}?redirect=${ROUTES.RESERVAS}&servicio=${encodeURIComponent(serviceId)}`)
+      return
+    }
+
+    navigate(ROUTES.RESERVAS, {
       state: {
         selectedService: service,
         serviceId,
@@ -71,7 +79,7 @@ export function ServiceCard({
   return (
     <article
       data-testid="service-card"
-      className={`group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-3xl
+      className={`group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-3xl max-sm:rounded-[14px]
         border border-[var(--border-color)] bg-gradient-to-br from-[var(--bg-secondary)]
         to-[var(--bg-tertiary)] transition-all duration-500 ease-out
         hover:-translate-y-1.5 hover:border-gold/60
@@ -204,7 +212,7 @@ export function ServiceCard({
                     type="button"
                     onClick={handleBook}
                     aria-label={`Reservar ${service.name}`}
-                    className="group/btn inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gold max-lg:col-span-2 lg:h-auto lg:w-auto
+                    className="mobile-primary-action group/btn inline-flex h-10 max-sm:h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gold max-lg:col-span-2 lg:h-auto lg:w-auto
                     px-2 text-sm font-semibold text-on-accent lg:px-5 lg:py-2.5
                     shadow-[0_8px_24px_-6px_var(--accent-glow)] transition-all duration-300
                     hover:brightness-110 hover:shadow-[0_12px_30px_-6px_var(--accent-glow)]
@@ -239,7 +247,7 @@ export function ServiceCard({
             <button
               type="button"
               onClick={() => onEdit?.(service)}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] py-2 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-gold hover:text-gold"
+              className="mobile-secondary-action flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] py-2 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-gold hover:text-gold"
             >
               <Edit2 size={12} />
               Editar
@@ -248,7 +256,7 @@ export function ServiceCard({
               type="button"
               onClick={() => onToggleActive?.(service)}
               disabled={isToggling}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-2xl border py-2 text-xs font-semibold transition disabled:opacity-50 ${
+              className={`mobile-secondary-action flex flex-1 items-center justify-center gap-1.5 rounded-2xl border py-2 text-xs font-semibold transition disabled:opacity-50 ${
                 service.isActive
                   ? 'border-red-500/20 bg-red-500/10 text-red-400 hover:bg-red-500/20'
                   : 'border-green-500/20 bg-green-500/10 text-green-400 hover:bg-green-500/20'

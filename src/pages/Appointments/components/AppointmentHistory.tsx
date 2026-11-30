@@ -1,6 +1,7 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useCallback } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
-import { useAppointments } from '@/hooks/useAppointments'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { ADMIN_CANCELLED_APPOINTMENTS_KEY, useAppointments } from '@/hooks/useAppointments'
 import { useCancelAppointment } from '@/hooks/useAppointmentActions'
 import toast from 'react-hot-toast'
 import {
@@ -212,6 +213,11 @@ export function AppointmentHistory() {
   const { cancelAppointment, isCancelling } = useCancelAppointment()
   const { appointments, isLoading, error, refetch } =
     useAppointments()
+  const { data: adminCancellationIds } = useQuery<string[]>({
+    queryKey: ADMIN_CANCELLED_APPOINTMENTS_KEY,
+    enabled: false,
+    initialData: [],
+  })
 
   const filters = [
     { key: 'all', label: 'Todas' },
@@ -242,11 +248,7 @@ export function AppointmentHistory() {
         toast.success('Cita cancelada correctamente')
         setCancellingAppointment(null)
       } catch (err: unknown) {
-        const msg =
-          (err as {
-            response?: { data?: { message?: string } }
-          })?.response?.data?.message
-          || 'No se pudo cancelar la cita'
+        const msg = getApiErrorMessage(err, 'No se pudo cancelar la cita')
         toast.error(msg)
       }
     },
@@ -276,7 +278,7 @@ export function AppointmentHistory() {
         />
       )}
 
-      <div className="space-y-6">
+      <div className="space-y-6 max-sm:space-y-5">
 
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -329,7 +331,7 @@ export function AppointmentHistory() {
 
         {/* Loading */}
         {isLoading && (
-          <div className="space-y-4">
+          <div className="space-y-4 max-sm:space-y-3">
             {[1, 2, 3].map((i) => (
               <div key={i} className="animate-pulse
                 rounded-[24px] border
@@ -362,7 +364,7 @@ export function AppointmentHistory() {
           <div className="rounded-2xl border border-red-500/20
             bg-red-500/10 p-6 text-center">
             <p className="text-sm text-red-400">
-              Error al cargar tus citas. Intenta de nuevo.
+              {getApiErrorMessage(error, 'Error al cargar tus citas. Intenta de nuevo.')}
             </p>
             <button
               onClick={() => refetch()}
@@ -405,7 +407,7 @@ export function AppointmentHistory() {
 
         {/* Lista de citas */}
         {!isLoading && !error && filtered.length > 0 && (
-          <div className="space-y-4">
+          <div className="space-y-4 max-sm:space-y-3">
             {filtered.map((appointment) => {
               const status = appointment.status ?? 'pending'
               const config =
@@ -443,7 +445,7 @@ export function AppointmentHistory() {
               return (
                 <article
                   key={appointment._id}
-                  className={`flex min-w-0 gap-2 rounded-2xl border p-3 sm:gap-4 sm:p-5 transition hover:border-gold/40 bg-[var(--bg-secondary)] ${
+                  className={`mobile-card flex min-w-0 gap-2 rounded-2xl border p-3 sm:gap-4 sm:p-5 transition hover:border-gold/40 bg-[var(--bg-secondary)] ${
                     status === 'cancelled'
                       ? 'border-red-500/20 opacity-70'
                       : 'border-[var(--border-color)]'
@@ -499,6 +501,15 @@ export function AppointmentHistory() {
                         </>
                       )}
                     </div>
+
+                    {status === 'cancelled' && appointment.cancelReason && (
+                      <p className="mt-2 wrap-anywhere text-sm text-[var(--text-secondary)]">
+                        {adminCancellationIds.includes(appointment._id) ||
+                        appointment.cancelReason === 'Cancelada por administrador'
+                          ? 'Cancelada por la barbería'
+                          : 'Motivo'}: {appointment.cancelReason}
+                      </p>
+                    )}
 
                     {/* 3. Acciones (si cancellable o completed) */}
                     {(cancellable || status === 'completed') && (

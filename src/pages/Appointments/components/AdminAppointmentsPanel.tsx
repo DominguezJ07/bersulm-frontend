@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useAdminAgenda } from '../hooks/useAdminAgenda'
 import { AgendaStats } from './admin/AgendaStats'
 import { AgendaToolbar } from './admin/AgendaToolbar'
@@ -63,7 +64,7 @@ export function AdminAppointmentsPanel() {
   )
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 max-sm:space-y-5">
       {/* Indicadores / Métricas */}
       <AgendaStats
         stats={stats}
@@ -100,7 +101,7 @@ export function AdminAppointmentsPanel() {
           {[1, 2, 3, 4, 5].map((i) => (
             <div
               key={i}
-              className="animate-pulse rounded-[20px] border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5"
+              className="mobile-card animate-pulse rounded-[20px] border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5"
             >
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
@@ -117,7 +118,7 @@ export function AdminAppointmentsPanel() {
       {/* Error */}
       {error && !isLoading && (
         <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-6 text-center">
-          <p className="text-sm text-red-400">Error al cargar las citas</p>
+          <p className="text-sm text-red-400">{getApiErrorMessage(error, 'Error al cargar las citas')}</p>
           <button
             type="button"
             onClick={() => refetch()}
@@ -152,7 +153,7 @@ export function AdminAppointmentsPanel() {
 
       {/* Lista de citas en línea de tiempo */}
       {!isLoading && !error && appointments.length > 0 && (
-        <div className="relative ml-0 mt-6 space-y-4 sm:ml-2">
+        <div className="relative ml-0 mt-6 space-y-4 max-sm:mt-5 max-sm:space-y-3 sm:ml-2">
           {showDate ? (
             Object.entries(groupedAppointments).map(([groupDate, items]) => (
               <div key={groupDate} className="space-y-4">

@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -7,9 +8,11 @@ import {
   CalendarDays, TrendingUp, Clock, CheckCircle,
   Award, Scissors, ChevronRight, Users, Medal,
   RefreshCw, Star, CheckCircle2,
-  XCircle, User
+  XCircle, User, Trash2
 } from 'lucide-react'
 import { ROUTES } from '@/constants/routes'
+import { useApprovedReviews, useDeleteReview, usePendingReviews } from '@/hooks/useReviews'
+import { reviewsService } from '@/services/reviews.service'
 import { GalleryManager, AppearanceManager } from './components'
 import api from '@/lib/api'
 
@@ -34,14 +37,6 @@ interface AdminAppointment {
   totalPrice?: number
   originalPrice?: number
   discountReason?: 'birthday' | null
-}
-
-interface PendingReview {
-  _id: string
-  authorName: string
-  rating: number
-  comment: string
-  createdAt: string
 }
 
 const STATUS_STYLES: Record<string, string> = {
@@ -87,7 +82,7 @@ function formatPrice(price?: number | string): string {
 
 function StatSkeleton() {
   return (
-    <div className="animate-pulse rounded-[24px] border
+    <div className="mobile-card animate-pulse rounded-[24px] border
       border-[var(--border-color)]
       bg-[var(--bg-secondary)] p-3 sm:p-6">
       <div className="flex min-w-0 items-center gap-2 sm:gap-4">
@@ -115,7 +110,7 @@ function StatCard({
 }) {
   if (isLoading) return <StatSkeleton />
   return (
-    <div className="rounded-[24px] border
+    <div className="mobile-card rounded-[24px] border
       border-[var(--border-color)]
       bg-[var(--bg-secondary)] p-3 sm:p-6
       transition hover:-translate-y-0.5">
@@ -123,10 +118,10 @@ function StatCard({
         <div className={`flex size-8 shrink-0 items-center sm:size-14
           justify-center rounded-2xl
           bg-[var(--bg-tertiary)] ${iconColor}`}>
-          <Icon size={24} className="max-sm:size-4" />
+          <Icon size={24} className="max-sm:size-[18px]" />
         </div>
         <div>
-          <p className="whitespace-nowrap text-2xl font-bold sm:text-3xl
+          <p className="whitespace-nowrap text-[22px] font-bold sm:text-3xl
             text-[var(--text-primary)]">{value}</p>
           <p className="wrap-anywhere text-xs sm:text-sm
             text-[var(--text-secondary)]">{label}</p>
@@ -179,23 +174,16 @@ export default function AdminDashboard() {
     },
   })
 
-  const {
-    data: pendingReviews = [],
-    refetch: refetchReviews,
-  } = useQuery({
-    queryKey: ['reviews-pending'],
-    queryFn: async () => {
-      const res = await api.get('/reviews/pending')
-      // Cubrir todos los formatos posibles de ApiResponse
-      const raw = res.data?.data
-      if (Array.isArray(raw)) return raw as PendingReview[]
-      if (raw?.reviews && Array.isArray(raw.reviews))
-        return raw.reviews as PendingReview[]
-      if (Array.isArray(res.data?.reviews))
-        return res.data.reviews as PendingReview[]
-      return [] as PendingReview[]
-    },
-  })
+  const { data: pendingResponse, refetch: refetchReviews } = usePendingReviews()
+  const { data: approvedResponse, refetch: refetchApprovedReviews } = useApprovedReviews(20)
+  const pendingReviews = pendingResponse?.data.reviews ?? []
+  const approvedReviews = approvedResponse?.data.reviews ?? []
+  const approvedIds = new Set(approvedReviews.map((review) => review._id))
+  const reviews = [
+    ...pendingReviews.filter((review) => !approvedIds.has(review._id)),
+    ...approvedReviews,
+  ]
+  const { deleteReview, isDeleting } = useDeleteReview()
 
   const stats = statsData
   const appointments = appointmentsData?.appointments ?? []
@@ -207,13 +195,14 @@ export default function AdminDashboard() {
     refetchStats()
     refetchAppts()
     refetchReviews()
+    refetchApprovedReviews()
   }
 
   const handleReviewAction = useCallback(
     async (id: string, action: 'approve' | 'reject') => {
       setActioningReviewId(id)
       try {
-        await api.patch(`/reviews/${id}/status`, { action })
+        await reviewsService.updateStatus(id, action)
         toast.success(
           action === 'approve'
             ? 'Reseña aprobada y publicada'
@@ -221,10 +210,10 @@ export default function AdminDashboard() {
         )
         refetchReviews()
         queryClient.invalidateQueries({
-          queryKey: ['reviews-home']
+          queryKey: ['reviews']
         })
-      } catch {
-        toast.error('Error al procesar la reseña')
+      } catch (error) {
+        toast.error(getApiErrorMessage(error, 'Error al procesar la reseña'))
       } finally {
         setActioningReviewId(null)
       }
@@ -242,7 +231,7 @@ export default function AdminDashboard() {
       </Helmet>
 
       {/* HEADER */}
-      <header className="mb-10 flex items-start
+      <header className="mb-10 flex items-start max-sm:mb-5 max-sm:flex-col max-sm:gap-3
         justify-between">
         <div>
           <p className="text-sm uppercase tracking-[0.35em]
@@ -274,11 +263,11 @@ export default function AdminDashboard() {
       </header>
 
       {/* ESTADÍSTICAS */}
-      <section className="mb-10">
-        <h2 className="mb-5 text-lg font-semibold">
+      <section className="mb-10 max-sm:mb-5">
+        <h2 className="mb-5 text-lg font-semibold max-sm:mb-3">
           Resumen general
         </h2>
-        <div className="grid grid-cols-2 gap-4
+        <div className="grid grid-cols-2 gap-4 max-sm:gap-2
           lg:grid-cols-4">
           <StatCard
             icon={CalendarDays}
@@ -312,10 +301,10 @@ export default function AdminDashboard() {
       </section>
 
       {/* SORTEO + ACCESOS RÁPIDOS */}
-      <div className="mb-10 grid gap-6 lg:grid-cols-2">
+      <div className="mb-10 grid gap-6 max-sm:mb-5 max-sm:gap-5 lg:grid-cols-2">
 
         {/* Sorteo actual */}
-        <section className="rounded-[24px] border
+        <section className="mobile-card rounded-[24px] border
           border-[var(--border-color)]
           bg-[var(--bg-secondary)] p-3 sm:p-6">
           <div className="mb-5 flex items-center
@@ -384,13 +373,13 @@ export default function AdminDashboard() {
         </section>
 
         {/* Accesos rápidos */}
-        <section className="rounded-[24px] border
+        <section className="mobile-card rounded-[24px] border
           border-[var(--border-color)]
           bg-[var(--bg-secondary)] p-3 sm:p-6">
-          <h2 className="mb-5 text-lg font-semibold">
+          <h2 className="mb-5 text-lg font-semibold max-sm:mb-3">
             Accesos rápidos
           </h2>
-          <div className="space-y-3">
+          <div className="max-sm:grid max-sm:grid-cols-4 max-sm:gap-2 sm:space-y-3">
             {[
               {
                 icon: Users,
@@ -431,28 +420,20 @@ export default function AdminDashboard() {
               <button
                 key={label}
                 onClick={action}
-                className="flex w-full items-center gap-4
-                  rounded-2xl border
-                  border-[var(--border-color)]
-                  bg-[var(--bg-card)] p-4 text-left
-                  transition hover:border-gold/50
-                  hover:-translate-y-0.5"
+                className="flex w-full min-w-0 items-center gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 text-left transition hover:border-gold/50 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold max-sm:min-h-11 max-sm:flex-col max-sm:gap-1 max-sm:rounded-[14px] max-sm:border-0 max-sm:p-1 max-sm:text-center"
               >
-                <div className={`flex h-12 w-12 shrink-0
-                  items-center justify-center rounded-xl
-                  bg-[var(--bg-tertiary)] ${color}`}>
-                  <Icon size={20} />
+                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-tertiary)] max-sm:size-11 max-sm:rounded-full ${color}`}>
+                  <Icon size={20} aria-hidden="true" className="max-sm:size-[22px]" />
                 </div>
-                <div className="flex-1">
-                  <p className="font-semibold">{label}</p>
-                  <p className="text-sm
-                    text-[var(--text-secondary)]">
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold max-sm:line-clamp-2 max-sm:text-xs max-sm:leading-tight">{label}</p>
+                  <p className="text-sm text-[var(--text-secondary)] max-sm:hidden">
                     {desc}
                   </p>
                 </div>
                 <ChevronRight size={16}
                   className="text-[var(--text-muted)]
-                    shrink-0" />
+                    shrink-0 max-sm:hidden" />
               </button>
             ))}
           </div>
@@ -460,12 +441,12 @@ export default function AdminDashboard() {
       </div>
 
       {/* APARIENCIA DE TEMPORADA */}
-      <section className="mb-10">
+      <section className="mb-10 max-sm:mb-5">
         <AppearanceManager />
       </section>
 
       {/* RESERVAS RECIENTES */}
-      <section className="mb-10 rounded-[24px] border
+      <section className="mobile-card mb-10 rounded-[24px] border max-sm:mb-5
         border-[var(--border-color)]
         bg-[var(--bg-secondary)] p-3 sm:p-6">
         <div className="mb-5 flex items-center
@@ -491,7 +472,7 @@ export default function AdminDashboard() {
         </div>
 
         {apptLoading && (
-          <div className="space-y-3">
+          <div className="space-y-3 max-sm:space-y-2">
             {[1,2,3,4,5].map(i => (
               <div key={i} className="animate-pulse h-14
                 rounded-xl bg-[var(--bg-tertiary)]" />
@@ -511,7 +492,7 @@ export default function AdminDashboard() {
 
         {!apptLoading && appointments.length > 0 && (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[540px]">
+            <table className="w-full min-w-[540px] max-sm:min-w-0 max-sm:table-fixed max-sm:[&_th]:break-words max-sm:[&_th]:pe-1 max-sm:[&_th]:text-[10px] max-sm:[&_th]:tracking-normal max-sm:[&_td]:break-words max-sm:[&_td]:py-2 max-sm:[&_td]:pe-1 max-sm:[&_td]:text-xs max-sm:[&_td_p]:text-xs">
               <thead>
                 <tr className="border-b
                   border-[var(--border-color)] text-left">
@@ -546,7 +527,7 @@ export default function AdminDashboard() {
                       transition">
                     <td className="py-4 pr-4">
                       <div className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 shrink-0
+                        <div className="flex h-8 w-8 shrink-0 max-sm:hidden
                           items-center justify-center
                           rounded-full bg-gold/15
                           text-sm font-bold text-gold">
@@ -566,7 +547,7 @@ export default function AdminDashboard() {
                       {formatDate(appt.date)} {appt.time}
                     </td>
                     <td className="py-4 pr-4">
-                      <div className="flex flex-wrap items-center gap-2 text-sm text-gold">
+                      <div className="flex flex-wrap items-center gap-2 text-sm text-gold max-sm:gap-1 max-sm:text-xs">
                         {appt.discountReason === 'birthday' && appt.originalPrice !== undefined && (
                           <span className="text-[var(--text-muted)] line-through">
                             {formatPrice(appt.originalPrice)}
@@ -583,7 +564,7 @@ export default function AdminDashboard() {
                       </div>
                     </td>
                     <td className="py-4">
-                      <span className={`rounded-full px-3 py-1
+                      <span className={`rounded-full px-3 py-1 max-sm:inline-block max-sm:max-w-full max-sm:px-1 max-sm:text-[10px]
                         text-xs font-semibold
                         ${STATUS_STYLES[appt.status] ?? ''}`}>
                         {STATUS_LABELS[appt.status] ?? appt.status}
@@ -597,15 +578,15 @@ export default function AdminDashboard() {
         )}
       </section>
 
-      {/* RESEÑAS PENDIENTES — siempre visible */}
-      <section className="rounded-[24px] border
+      {/* RESEÑAS — siempre visible */}
+      <section className="mobile-card rounded-[24px] border
         border-[var(--border-color)]
         bg-[var(--bg-secondary)] p-3 sm:p-6">
         <div className="mb-5 flex items-center
           justify-between">
           <div>
             <h2 className="text-lg font-semibold">
-              Reseñas pendientes
+              Reseñas
             </h2>
             <p className="text-sm text-[var(--text-secondary)]">
               {pendingReviews.length > 0
@@ -621,7 +602,7 @@ export default function AdminDashboard() {
           )}
         </div>
 
-        {pendingReviews.length === 0 ? (
+        {reviews.length === 0 ? (
           <div className="py-8 text-center">
             <Star size={28} className="mx-auto mb-3
               text-[var(--text-muted)] opacity-40" />
@@ -631,13 +612,12 @@ export default function AdminDashboard() {
           </div>
         ) : (
           <div className="space-y-4">
-            {pendingReviews.map((review) => (
+            {reviews.map((review) => (
               <div key={review._id}
                 className="rounded-2xl border
                   border-[var(--border-color)]
                   bg-[var(--bg-card)] p-4">
-                <div className="flex items-start
-                  justify-between gap-4">
+                <div className="flex min-w-0 flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center
                       gap-3 mb-2">
@@ -653,6 +633,9 @@ export default function AdminDashboard() {
                           text-[var(--text-primary)]">
                           {review.authorName}
                         </p>
+                        {review.status === 'approved' && (
+                          <p className="text-xs text-[var(--text-muted)]">Aprobada</p>
+                        )}
                         <div className="flex gap-0.5">
                           {[1,2,3,4,5].map(s => (
                             <Star key={s} size={12}
@@ -671,34 +654,47 @@ export default function AdminDashboard() {
                     </p>
                   </div>
 
-                  <div className="flex shrink-0 gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    {review.status === 'pending' && (
+                      <>
+                        <button
+                          onClick={() =>
+                            handleReviewAction(review._id, 'approve')}
+                          disabled={actioningReviewId === review._id}
+                          className="flex items-center gap-1.5
+                            rounded-xl bg-green-500/15 px-3 py-1.5
+                            text-xs font-semibold text-green-400
+                            transition hover:bg-green-500/25
+                            disabled:opacity-50
+                            disabled:cursor-not-allowed"
+                        >
+                          <CheckCircle2 size={13} />
+                          Aprobar
+                        </button>
+                        <button
+                          onClick={() =>
+                            handleReviewAction(review._id, 'reject')}
+                          disabled={actioningReviewId === review._id}
+                          className="flex items-center gap-1.5
+                            rounded-xl bg-red-500/10 px-3 py-1.5
+                            text-xs font-semibold text-red-400
+                            transition hover:bg-red-500/20
+                            disabled:opacity-50
+                            disabled:cursor-not-allowed"
+                        >
+                          <XCircle size={13} />
+                          Rechazar
+                        </button>
+                      </>
+                    )}
                     <button
-                      onClick={() =>
-                        handleReviewAction(review._id, 'approve')}
-                      disabled={actioningReviewId === review._id}
-                      className="flex items-center gap-1.5
-                        rounded-xl bg-green-500/15 px-3 py-1.5
-                        text-xs font-semibold text-green-400
-                        transition hover:bg-green-500/25
-                        disabled:opacity-50
-                        disabled:cursor-not-allowed"
+                      type="button"
+                      onClick={() => deleteReview(review._id)}
+                      disabled={isDeleting || actioningReviewId === review._id}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 disabled:opacity-50"
                     >
-                      <CheckCircle2 size={13} />
-                      Aprobar
-                    </button>
-                    <button
-                      onClick={() =>
-                        handleReviewAction(review._id, 'reject')}
-                      disabled={actioningReviewId === review._id}
-                      className="flex items-center gap-1.5
-                        rounded-xl bg-red-500/10 px-3 py-1.5
-                        text-xs font-semibold text-red-400
-                        transition hover:bg-red-500/20
-                        disabled:opacity-50
-                        disabled:cursor-not-allowed"
-                    >
-                      <XCircle size={13} />
-                      Rechazar
+                      <Trash2 size={13} aria-hidden="true" />
+                      Eliminar
                     </button>
                   </div>
                 </div>

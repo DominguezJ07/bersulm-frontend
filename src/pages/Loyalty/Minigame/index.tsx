@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useEffect, useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
@@ -53,9 +54,7 @@ export default function LoyaltyMinigame() {
         setCards(initialCards)
         setPhase('playing')
       } catch (err: unknown) {
-        const msg =
-          (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          'Error al iniciar el minijuego'
+        const msg = getApiErrorMessage(err, 'Error al iniciar el minijuego')
         setError(msg)
         setPhase('error')
       }
@@ -95,9 +94,7 @@ export default function LoyaltyMinigame() {
         await new Promise((r) => setTimeout(r, 800))
         setPhase('result')
       } catch (err: unknown) {
-        const msg =
-          (err as { response?: { data?: { message?: string }; status?: number } })?.response?.data
-            ?.message || 'Error al revelar la carta'
+        const msg = getApiErrorMessage(err, 'Error al revelar la carta')
         const status = (err as { response?: { status?: number } })?.response?.status
 
         if (status === 409) {
@@ -109,7 +106,7 @@ export default function LoyaltyMinigame() {
         }
 
         if (status === 400 && msg.includes('reward_pending')) {
-          setError('No tienes un premio pendiente')
+          setError(msg)
           setPhase('error')
           return
         }

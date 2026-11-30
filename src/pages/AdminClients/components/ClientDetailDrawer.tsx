@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { formatShortDate } from '@/lib/dates'
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useClientDetail } from '../hooks/useClientDetail'
 import { ClientOverview } from './detail/ClientOverview'
 import { ClientAppointments } from './detail/ClientAppointments'
@@ -93,6 +94,7 @@ export function ClientDetailDrawer({
     client,
     isLoading,
     isError,
+    error,
     refetch,
     setStatus,
     isUpdatingStatus,
@@ -259,7 +261,7 @@ export function ClientDetailDrawer({
                 No se pudo cargar la información del cliente
               </h3>
               <p className="text-xs text-[var(--text-secondary)]">
-                Ocurrió un error al obtener la ficha detallada. Verifica tu conexión o intenta nuevamente.
+                {getApiErrorMessage(error, 'Ocurrió un error al obtener la ficha detallada. Verifica tu conexión o intenta nuevamente.')}
               </p>
               <button
                 type="button"

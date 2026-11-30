@@ -66,25 +66,20 @@ export function useLeague() {
     // Mis movimientos
     entriesData: entriesQuery.data,
     isLoadingEntries: entriesQuery.isLoading,
-    isErrorEntries: entriesQuery.isError,
+    errorEntries: entriesQuery.error,
     refetchEntries: entriesQuery.refetch,
     entriesPage,
     setEntriesPage,
     // Productos
     products: productsQuery.data ?? [],
     isLoadingProducts: productsQuery.isLoading,
-    isErrorProducts: productsQuery.isError,
+    errorProducts: productsQuery.error,
     refetchProducts: productsQuery.refetch,
     // Última temporada
     lastSeason: lastSeasonQuery.data,
     isLoadingLastSeason: lastSeasonQuery.isLoading,
-    // Refresco global
-    refetchAll: () => {
-      currentQuery.refetch()
-      if (isAuthenticated) entriesQuery.refetch()
-      productsQuery.refetch()
-      lastSeasonQuery.refetch()
-    },
+    errorLastSeason: lastSeasonQuery.error,
+    refetchLastSeason: lastSeasonQuery.refetch,
   }
 }
 

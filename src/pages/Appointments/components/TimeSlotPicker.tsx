@@ -6,6 +6,7 @@ export interface TimeSlotPickerProps {
   selectedTime: string
   loading: boolean
   error: string
+  notice?: string
   onSelect: (time: string) => void
   selectedDate: Date | null
 }
@@ -15,6 +16,7 @@ export function TimeSlotPicker({
   selectedTime,
   loading,
   error,
+  notice,
   onSelect,
   selectedDate,
 }: TimeSlotPickerProps) {
@@ -96,6 +98,12 @@ export function TimeSlotPicker({
               className="h-11 animate-pulse rounded-xl bg-[var(--bg-tertiary)]"
             />
           ))}
+        </div>
+      )}
+
+      {notice && (
+        <div role="alert" className="mt-4 rounded-xl bg-red-500/10 p-4 text-sm text-red-400">
+          {notice}
         </div>
       )}
 

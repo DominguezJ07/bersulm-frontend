@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useEffect, useCallback } from 'react'
 import toast from 'react-hot-toast'
 import { adminService } from '@/services/admin.service'
@@ -63,7 +64,7 @@ export function useAdminDashboard(): UseAdminDashboardReturn {
       appointmentsResult.status === 'rejected' &&
       raffleResult.status === 'rejected'
     ) {
-      setError('Error al cargar el dashboard')
+      setError(getApiErrorMessage(appointmentsResult.reason, 'Error al cargar el dashboard'))
     }
 
     setIsLoading(false)
@@ -91,9 +92,7 @@ export function useAdminDashboard(): UseAdminDashboardReturn {
         const label = newStatus === 'confirmed' ? 'confirmada' : 'completada'
         toast.success(`Reserva ${label} correctamente`)
       } catch (err: unknown) {
-        const msg =
-          (err as { response?: { data?: { message?: string } } })
-            ?.response?.data?.message || 'Error al actualizar el estado'
+        const msg = getApiErrorMessage(err, 'Error al actualizar el estado')
         toast.error(msg)
       } finally {
         setUpdatingId(null)

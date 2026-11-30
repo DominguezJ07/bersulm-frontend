@@ -17,7 +17,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div
-      className={`mb-10 flex flex-col gap-4 ${
+      className={`mb-10 flex flex-col gap-4 max-sm:mb-3 max-sm:gap-2 ${
         align === 'center'
           ? 'items-center text-center'
           : 'sm:flex-row sm:items-end sm:justify-between'

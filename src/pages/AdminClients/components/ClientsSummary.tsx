@@ -50,20 +50,20 @@ export function ClientsSummary({
   return (
     <div className="space-y-4">
       {/* Tarjetas resumen */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 max-sm:gap-2 sm:gap-4 lg:grid-cols-4">
         {cards.map((card, idx) => {
           const Icon = card.icon
           return (
             <div
               key={idx}
-              className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 sm:p-5 shadow-sm transition hover:border-gold/30"
+              className="mobile-card rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 sm:p-5 shadow-sm transition hover:border-gold/30"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex max-sm:min-w-0 items-center justify-between max-sm:gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                   {card.title}
                 </span>
                 <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-2xl border ${card.bg} ${card.color}`}
+                  className={`flex h-10 w-10 max-sm:size-8 max-sm:shrink-0 items-center justify-center rounded-2xl border ${card.bg} ${card.color}`}
                 >
                   <Icon size={18} />
                 </div>
@@ -73,7 +73,7 @@ export function ClientsSummary({
                 {isLoading ? (
                   <div className="h-8 w-16 animate-pulse rounded bg-[var(--bg-tertiary)]" />
                 ) : (
-                  <span className="text-2xl font-bold tabular-nums text-[var(--text-primary)] sm:text-3xl">
+                  <span className="text-2xl max-sm:text-[22px] font-bold tabular-nums text-[var(--text-primary)] sm:text-3xl">
                     {card.value.toLocaleString('es-CO')}
                   </span>
                 )}

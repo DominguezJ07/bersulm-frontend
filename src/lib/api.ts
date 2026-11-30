@@ -1,6 +1,7 @@
 import axios, { type InternalAxiosRequestConfig } from 'axios'
 import toast from 'react-hot-toast'
 import { STORAGE_KEYS } from '@/constants/storage'
+import { getApiErrorCode, getApiErrorMessage } from './apiError'
 import { clearStoredSession, notifyAuthExpired } from './authSession'
 
 interface CustomRequestConfig extends InternalAxiosRequestConfig {
@@ -103,7 +104,7 @@ async function requestNewAccessToken(): Promise<string> {
       return handleAuthFailure(error)
     }
 
-    toast.error('Problema de conexión. Intenta de nuevo.', {
+    toast.error(getApiErrorMessage(error, 'Problema de conexión. Intenta de nuevo.'), {
       id: 'refresh-connection-error',
     })
     throw error
@@ -116,12 +117,14 @@ api.interceptors.response.use(
     const originalRequest = error?.config as CustomRequestConfig | undefined
     const requestUrl: string = originalRequest?.url || ''
 
-    // 1. Ante 403 con response.data.code === 'ACCOUNT_BLOCKED':
+    // 1. El formulario muestra el error de cuenta bloqueada al iniciar sesión.
     if (
       error?.response?.status === 403 &&
-      error?.response?.data?.code === 'ACCOUNT_BLOCKED'
+      getApiErrorCode(error) === 'ACCOUNT_BLOCKED'
     ) {
-      toast.error('Tu cuenta está bloqueada. Contacta a la barbería.')
+      if (requestUrl !== '/auth/login') {
+        toast.error(getApiErrorMessage(error, 'Tu cuenta está bloqueada. Contacta a la barbería.'))
+      }
       return handleAuthFailure(error)
     }
 

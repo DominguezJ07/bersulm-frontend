@@ -21,7 +21,7 @@ export function TestimonialsSection({
 }: TestimonialsSectionProps) {
   if (reviews.length === 0) {
     return (
-      <section className="py-24">
+      <section className="py-24 max-sm:py-2.5">
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)]">
           <div className="mx-auto max-w-xl rounded-3xl border border-dashed border-[var(--border-color)] p-10 text-center">
             <MessageSquareQuote size={32} className="mx-auto text-gold" />
@@ -45,7 +45,7 @@ export function TestimonialsSection({
   }
 
   return (
-    <section className="py-24">
+    <section className="py-24 max-sm:py-2.5">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)]">
         <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
           {/* Izquierda */}

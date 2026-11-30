@@ -1,8 +1,11 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { appointmentsService } from '@/services/appointments.service'
 import { useAuth } from './useAuth'
 import toast from 'react-hot-toast'
 import type { CreateAppointmentPayload, TimeSlot } from '@/types'
+
+export const ADMIN_CANCELLED_APPOINTMENTS_KEY = ['appointments', 'cancelled-by-admin'] as const
 
 export function useAppointments() {
   const { isAuthenticated } = useAuth()
@@ -27,9 +30,7 @@ export function useAppointments() {
       toast.success('Reserva confirmada con éxito')
     },
     onError: (error: unknown) => {
-      const msg =
-        (error as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message || 'Error al crear la reserva'
+      const msg = getApiErrorMessage(error, 'Error al crear la reserva')
       toast.error(msg)
     },
   })

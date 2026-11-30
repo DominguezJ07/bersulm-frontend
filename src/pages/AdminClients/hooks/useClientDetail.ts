@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import { adminUsersService } from '@/services/adminUsers.service'
@@ -33,7 +34,7 @@ export function useClientDetail(userId: string | null) {
     },
     onError: (err: any) => {
       toast.error(
-        err?.response?.data?.message || 'Error al actualizar estado del cliente'
+        getApiErrorMessage(err, 'Error al actualizar estado del cliente')
       )
     },
   })
@@ -51,7 +52,7 @@ export function useClientDetail(userId: string | null) {
     },
     onError: (err: any) => {
       toast.error(
-        err?.response?.data?.message || 'Error al agregar a la lista del sorteo'
+        getApiErrorMessage(err, 'Error al agregar a la lista del sorteo')
       )
     },
   })

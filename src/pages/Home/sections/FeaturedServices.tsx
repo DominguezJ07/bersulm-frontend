@@ -21,7 +21,7 @@ export function FeaturedServices({
   const displayedServices = services.slice(0, 3)
 
   return (
-    <section id="servicios-section" className="py-24 bg-[var(--bg-secondary)]/40">
+    <section id="servicios-section" className="py-24 max-sm:py-2.5 bg-[var(--bg-secondary)]/40">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)]">
         <SectionHeading
           eyebrow="Servicios"

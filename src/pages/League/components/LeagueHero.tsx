@@ -63,12 +63,12 @@ export function LeagueHero({ current, isAuthenticated, isLoading }: LeagueHeroPr
   const pointsToTop3 = me ? Math.max(1, top3Points - me.points + 1) : 0
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-gradient-to-b from-[var(--bg-secondary)] via-[var(--bg-secondary)] to-[var(--bg-primary)] p-3 sm:p-8 shadow-sm">
+    <section className="mobile-card mobile-hero relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-gradient-to-b from-[var(--bg-secondary)] via-[var(--bg-secondary)] to-[var(--bg-primary)] p-3 sm:p-8 shadow-sm">
       {/* Resplandor decorativo */}
       <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
-      <div className="pointer-events-none absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-gold/5 blur-3xl" />
+      <div className="pointer-events-none absolute -left-20 -bottom-20 h-64 w-64 max-sm:bottom-0 rounded-full bg-gold/5 blur-3xl" />
 
-      <div className="relative z-10 flex flex-col gap-6">
+      <div className="relative z-10 flex flex-col gap-6 max-sm:gap-3">
         {/* Cabecera: Eyebrow + Título + Countdown */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1">
@@ -109,8 +109,8 @@ export function LeagueHero({ current, isAuthenticated, isLoading }: LeagueHeroPr
         {isLoading ? (
           <div className="h-32 w-full animate-pulse rounded-2xl bg-[var(--bg-tertiary)]" />
         ) : isAuthenticated ? (
-          <div className="rounded-2xl border border-gold/30 bg-gradient-to-r from-gold/15 via-gold/10 to-transparent p-3 sm:p-6 shadow-sm">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mobile-card rounded-2xl border border-gold/30 bg-gradient-to-r from-gold/15 via-gold/10 to-transparent p-3 sm:p-6 shadow-sm">
+            <div className="flex flex-col gap-4 max-sm:gap-2 sm:flex-row sm:items-center sm:justify-between">
               {/* Puntos y Posición */}
               <div className="flex min-w-0 flex-wrap items-center gap-3 sm:gap-6">
                 <div>
@@ -155,7 +155,7 @@ export function LeagueHero({ current, isAuthenticated, isLoading }: LeagueHeroPr
                     </p>
                     <Link
                       to={ROUTES.RESERVAS}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gold px-4 py-2 text-xs font-bold text-on-accent shadow-md shadow-gold/25 transition hover:brightness-110"
+                      className="mobile-primary-action inline-flex items-center gap-1.5 rounded-xl bg-gold px-4 py-2 text-xs font-bold text-on-accent shadow-md shadow-gold/25 transition hover:brightness-110"
                     >
                       <Calendar size={14} />
                       <span>Reservar cita</span>
@@ -181,7 +181,7 @@ export function LeagueHero({ current, isAuthenticated, isLoading }: LeagueHeroPr
             </div>
           </div>
         ) : (
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border max-sm:gap-2 max-sm:rounded-[14px] max-sm:p-3 border-[var(--border-color)] bg-[var(--bg-secondary)] p-5">
             <div className="space-y-1">
               <p className="text-sm font-bold text-[var(--text-primary)]">
                 ¿Quieres saber qué puesto ocupas en la tabla?
@@ -192,7 +192,7 @@ export function LeagueHero({ current, isAuthenticated, isLoading }: LeagueHeroPr
             </div>
             <Link
               to={ROUTES.LOGIN}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gold px-4 py-2 text-xs font-bold text-on-accent shadow-md shadow-gold/25 transition hover:brightness-110 shrink-0"
+              className="mobile-primary-action inline-flex items-center gap-1.5 rounded-xl bg-gold px-4 py-2 text-xs font-bold text-on-accent shadow-md shadow-gold/25 transition hover:brightness-110 shrink-0"
             >
               <LogIn size={14} />
               <span>Inicia sesión para ver tus puntos</span>

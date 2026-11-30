@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Plus, Edit2, Eye, EyeOff, Trash2, ShoppingBag, Sparkles } from 'lucide-react'
+import { ProductImage } from '@/components/ProductImage'
 import { useLeagueProducts } from '../hooks/useLeagueProducts'
 import { ProductFormModal } from './ProductFormModal'
 import type { AdminLeagueProduct } from '@/types/league'
@@ -13,7 +14,7 @@ export function ProductsTab() {
     updateProduct,
     isUpdating,
     toggleActive,
-    isToggling,
+    togglingIds,
     deleteProduct,
     isDeleting,
   } = useLeagueProducts()
@@ -121,17 +122,11 @@ export function ProductsTab() {
               >
                 {/* Imagen */}
                 <div className="relative aspect-square w-full bg-[var(--bg-primary)] overflow-hidden">
-                  {p.imageUrl ? (
-                    <img
-                      src={p.imageUrl}
-                      alt={p.name}
-                      className="h-full w-full max-w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-[var(--text-muted)]">
-                      <ShoppingBag size={36} strokeWidth={1.5} className="max-sm:size-6" />
-                    </div>
-                  )}
+                  <ProductImage
+                    src={p.imageUrl}
+                    alt={p.name}
+                    className="transition duration-300 group-hover:scale-105"
+                  />
 
                   {/* Badges superiores */}
                   <div className="absolute inset-x-1 top-1 flex min-w-0 flex-wrap items-center justify-between gap-0.5 sm:inset-x-2.5 sm:top-2.5 sm:gap-1 pointer-events-none">
@@ -188,8 +183,11 @@ export function ProductsTab() {
                       <button
                         type="button"
                         onClick={() => toggleActive({ id: p._id, isActive: !isActive })}
-                        disabled={isToggling}
-                        className="flex h-8 min-w-0 flex-1 items-center justify-center sm:w-8 sm:flex-none rounded-xl border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-gold hover:text-gold transition"
+                        role="switch"
+                        aria-label={`Visibilidad en tienda de ${p.name}`}
+                        aria-checked={isActive}
+                        disabled={togglingIds.includes(p._id)}
+                        className="flex h-8 min-w-0 flex-1 items-center justify-center sm:w-8 sm:flex-none rounded-xl border border-[var(--border-color)] text-[var(--text-secondary)] hover:border-gold hover:text-gold transition disabled:opacity-50"
                         title={isActive ? 'Ocultar producto' : 'Mostrar producto'}
                       >
                         {isActive ? <EyeOff size={14} /> : <Eye size={14} />}

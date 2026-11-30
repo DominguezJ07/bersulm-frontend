@@ -121,13 +121,13 @@ export function AgendaToolbar({
 
         {/* Filtro de estado segmentado */}
         <div className="max-w-full overflow-x-auto py-0.5">
-          <div className="inline-flex rounded-full bg-[var(--bg-primary)] p-1">
+          <div className="inline-flex rounded-full max-sm:flex-wrap max-sm:rounded-[14px] bg-[var(--bg-primary)] p-1">
             {STATUS_OPTIONS.map((opt) => (
               <button
                 key={opt.key}
                 type="button"
                 onClick={() => onStatus(opt.key)}
-                className={`rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+                className={`mobile-secondary-action rounded-full px-3 max-sm:px-2 py-1.5 text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                   status === opt.key
                     ? 'bg-gold text-on-accent'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'

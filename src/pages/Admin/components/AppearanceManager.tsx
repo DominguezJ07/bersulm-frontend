@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Sparkles, RotateCcw, Calendar, X, Clock, Palette } from 'lucide-react'
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useAppearanceAdmin } from '../hooks/useAppearanceAdmin'
 import { ThemePreviewCard } from './ThemePreviewCard'
 import { ScheduleList } from './ScheduleList'
@@ -203,9 +204,7 @@ export function AppearanceManager() {
         </h3>
         {themesError ? (
           <div className="rounded-2xl bg-red-500/10 p-4 text-sm text-red-400">
-            {(themesError as { response?: { data?: { message?: string } }; message?: string })?.response?.data?.message ||
-              (themesError as { message?: string })?.message ||
-              'No se pudieron cargar los temas'}
+            {getApiErrorMessage(themesError, 'No se pudieron cargar los temas')}
           </div>
         ) : isLoading && themes.length === 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

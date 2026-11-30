@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { authService } from '@/services/auth.service'
 import { useAuth } from './useAuth'
@@ -43,9 +44,7 @@ export function useAuthProfile() {
       toast.success('Cumpleaños actualizado correctamente')
     },
     onError: (error: unknown) => {
-      const msg =
-        (error as { response?: { data?: { message?: string } } })?.response
-          ?.data?.message || 'Error al actualizar el cumpleaños'
+      const msg = getApiErrorMessage(error, 'Error al actualizar el cumpleaños')
       toast.error(msg)
     },
   })

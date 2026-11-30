@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
@@ -37,9 +38,7 @@ export function useServicePoints() {
       queryClient.invalidateQueries({ queryKey: ['league'] })
     },
     onError: (err: unknown) => {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message || (err as Error)?.message || 'Error al actualizar puntos de Liga'
+      const msg = getApiErrorMessage(err, 'Error al actualizar puntos de Liga')
       toast.error(msg)
     },
     onSettled: () => {

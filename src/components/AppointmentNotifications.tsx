@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '@/hooks/useAuth'
+import { ADMIN_CANCELLED_APPOINTMENTS_KEY } from '@/hooks/useAppointments'
 import { onSocketEvent } from '@/lib/socket'
 import toast from 'react-hot-toast'
 import { PostCompletionReviewModal } from './PostCompletionReviewModal'
@@ -217,9 +218,18 @@ export function AppointmentNotifications() {
           status?: string
           serviceName?: string
           clientName?: string
+          cancelReason?: string
+        }
+        const appointmentId = d._id
+        if (appointmentId) {
+          queryClient.setQueryData<string[]>(ADMIN_CANCELLED_APPOINTMENTS_KEY, (ids = []) =>
+            ids.includes(appointmentId) ? ids : [...ids, appointmentId],
+          )
         }
         toast.error(
-          `❌ Tu cita del ${d.date} a las ${d.time} fue cancelada`,
+          d.cancelReason
+            ? `Cancelada por la barbería: ${d.cancelReason}`
+            : `❌ Tu cita del ${d.date} a las ${d.time} fue cancelada`,
           { duration: 8000 }
         )
         queryClient.invalidateQueries({

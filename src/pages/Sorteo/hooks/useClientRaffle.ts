@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { rafflesService } from '@/services/raffles.service'
 import { onSocketEvent } from '@/lib/socket'
@@ -71,7 +71,6 @@ export function useClientRaffle() {
   const timeLeft = secondsToTimeLeft(secondsLeft)
 
   const [celebration, setCelebration] = useState<RaffleWinnerPayload | null>(null)
-  const clearCelebration = useCallback(() => setCelebration(null), [])
 
   useEffect(() => {
     const unsubs: (() => void)[] = []
@@ -110,7 +109,6 @@ export function useClientRaffle() {
     history: history ?? null,
     latestResult,
     celebration,
-    clearCelebration,
     isLoading,
   }
 }

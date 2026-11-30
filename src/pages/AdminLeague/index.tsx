@@ -87,10 +87,10 @@ export default function AdminLeague() {
         />
       </Helmet>
 
-      <main className="min-h-dvh bg-[var(--bg-primary)] px-4 sm:px-8 py-8 sm:py-12 text-[var(--text-primary)]">
-        <div className="mx-auto max-w-[var(--container-max)] space-y-8">
+      <main className="min-h-dvh bg-[var(--bg-primary)] px-4 sm:px-8 py-8 max-sm:py-5 sm:py-12 text-[var(--text-primary)]">
+        <div className="mx-auto max-w-[var(--container-max)] space-y-8 max-sm:space-y-5">
           {/* Encabezado */}
-          <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[var(--border-color)] pb-6">
+          <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 max-sm:gap-3 border-b border-[var(--border-color)] pb-6 max-sm:pb-3">
             <div className="space-y-1">
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--gold-text)]">
                 Administración
@@ -109,7 +109,7 @@ export default function AdminLeague() {
               <button
                 type="button"
                 onClick={() => handleOpenAddPoints()}
-                className="inline-flex items-center gap-2 rounded-2xl bg-gold px-5 py-2.5 text-sm font-bold text-on-accent shadow-md transition hover:brightness-110 active:scale-95"
+                className="mobile-primary-action inline-flex items-center gap-2 rounded-2xl bg-gold px-5 py-2.5 text-sm font-bold text-on-accent shadow-md transition hover:brightness-110 active:scale-95"
               >
                 <Plus size={18} />
                 <span>Sumar puntos</span>
@@ -121,7 +121,7 @@ export default function AdminLeague() {
           <div
             role="tablist"
             aria-label="Pestañas de la Liga"
-            className="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar border-b border-[var(--border-color)] pb-px"
+            className="flex items-center gap-1 max-sm:flex-wrap sm:gap-2 overflow-x-auto no-scrollbar border-b border-[var(--border-color)] pb-px"
           >
             {tabs.map(({ id, label, icon: Icon }) => {
               const isActive = activeTab === id
@@ -134,7 +134,7 @@ export default function AdminLeague() {
                   aria-selected={isActive}
                   aria-controls={`panel-${id}`}
                   onClick={() => handleTabChange(id)}
-                  className={`flex items-center gap-2 rounded-t-2xl px-4 sm:px-6 py-3 text-xs sm:text-sm font-bold transition whitespace-nowrap border-b-2 ${
+                  className={`mobile-secondary-action flex items-center gap-2 max-sm:gap-1 rounded-t-2xl px-4 max-sm:px-2 sm:px-6 py-3 text-xs sm:text-sm font-bold transition whitespace-nowrap border-b-2 ${
                     isActive
                       ? 'border-gold bg-[var(--bg-secondary)] text-gold'
                       : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]/50'

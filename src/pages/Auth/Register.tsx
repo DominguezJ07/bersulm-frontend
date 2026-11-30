@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { getApiErrorMessage } from '@/lib/apiError'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -57,7 +58,7 @@ export default function Register() {
       await registerUser(payload)
       navigate('/login', { replace: true })
     } catch (err) {
-      setServerError(err instanceof Error ? err.message : 'Ocurrió un error al crear la cuenta')
+      setServerError(getApiErrorMessage(err, 'Ocurrió un error al crear la cuenta'))
     }
   }
 

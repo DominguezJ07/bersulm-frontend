@@ -1,4 +1,5 @@
 import { Clock, Check } from 'lucide-react'
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useBirthdayPerk } from '@/hooks/useBirthdayPerk'
 import { getCategoryMeta } from '@/components/services/serviceCategoryMeta'
 import type { Service } from '@/types'
@@ -78,7 +79,7 @@ export function ServiceSelector({
   if (error) {
     return (
       <section className="text-center py-20">
-        <p className="text-red-400">Error cargando servicios. Intenta de nuevo.</p>
+        <p className="text-red-400">{getApiErrorMessage(error, 'Error cargando servicios. Intenta de nuevo.')}</p>
       </section>
     )
   }

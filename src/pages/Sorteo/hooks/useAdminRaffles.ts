@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -124,7 +125,7 @@ export function useAdminRaffles() {
       if (data?._id) selectRaffle(data._id)
     },
     onError: (err: any) => {
-      const msg = err?.response?.data?.message || err?.message || 'Error al crear sorteo'
+      const msg = getApiErrorMessage(err, 'Error al crear sorteo')
       toast.error(msg)
     },
   })
@@ -137,7 +138,7 @@ export function useAdminRaffles() {
       queryClient.invalidateQueries({ queryKey: ['raffle'] })
     },
     onError: (err: any) => {
-      const msg = err?.response?.data?.message || err?.message || 'Error al actualizar sorteo'
+      const msg = getApiErrorMessage(err, 'Error al actualizar sorteo')
       toast.error(msg)
     },
   })
@@ -150,7 +151,7 @@ export function useAdminRaffles() {
       queryClient.invalidateQueries({ queryKey: ['raffle'] })
     },
     onError: (err: any) => {
-      const msg = err?.response?.data?.message || err?.message || 'Error al extender sorteo'
+      const msg = getApiErrorMessage(err, 'Error al extender sorteo')
       toast.error(msg)
     },
   })
@@ -163,7 +164,7 @@ export function useAdminRaffles() {
       queryClient.invalidateQueries({ queryKey: ['raffle'] })
     },
     onError: (err: any) => {
-      const msg = err?.response?.data?.message || err?.message || 'Error al cancelar sorteo'
+      const msg = getApiErrorMessage(err, 'Error al cancelar sorteo')
       toast.error(msg)
     },
   })
@@ -175,7 +176,7 @@ export function useAdminRaffles() {
       queryClient.invalidateQueries({ queryKey: ['raffle'] })
     },
     onError: (err: any) => {
-      const msg = err?.response?.data?.message || err?.message || 'Error al eliminar sorteo'
+      const msg = getApiErrorMessage(err, 'Error al eliminar sorteo')
       toast.error(msg)
     },
   })
@@ -183,8 +184,7 @@ export function useAdminRaffles() {
   const spinMutation = useMutation({
     mutationFn: (id: string) => rafflesAdminService.spin(id),
     onError: (err: any) => {
-      const msg =
-        err?.response?.data?.message || err?.message || 'Error al girar la ruleta'
+      const msg = getApiErrorMessage(err, 'Error al girar la ruleta')
       toast.error(msg)
     },
   })

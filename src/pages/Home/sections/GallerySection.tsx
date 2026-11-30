@@ -59,7 +59,7 @@ export function GallerySection({
   ) : undefined
 
   return (
-    <section className="bg-[var(--bg-secondary)]/40 py-24">
+    <section className="bg-[var(--bg-secondary)]/40 py-24 max-sm:py-2.5">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)]">
         <SectionHeading
           eyebrow="Galería"

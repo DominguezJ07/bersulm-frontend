@@ -1,15 +1,15 @@
 import { useNavigate } from 'react-router-dom'
-import { Scissors, Phone, Mail, MapPin, Clock } from 'lucide-react'
+import { CalendarDays, Home, Scissors, Settings, Wallet, Phone, Mail, MapPin, Clock } from 'lucide-react'
 import { ROUTES } from '@/constants/routes'
 import { LogoOrnament, DecorStrip } from '@/components/season'
 import logoBersulm from '@/assets/logo-bersulm-512.png'
 
 const navLinks = [
-  { label: 'Inicio', path: ROUTES.HOME },
-  { label: 'Servicios', path: ROUTES.SERVICES },
-  { label: 'Reservas', path: ROUTES.RESERVAS },
-  { label: 'Fidelidad', path: ROUTES.LOYALTY },
-  { label: 'Ajustes', path: ROUTES.SETTINGS },
+  { label: 'Inicio', path: ROUTES.HOME, Icon: Home },
+  { label: 'Servicios', path: ROUTES.SERVICES, Icon: Scissors },
+  { label: 'Reservas', path: ROUTES.RESERVAS, Icon: CalendarDays },
+  { label: 'Fidelidad', path: ROUTES.LOYALTY, Icon: Wallet },
+  { label: 'Ajustes', path: ROUTES.SETTINGS, Icon: Settings },
 ]
 
 const servicesLinks = [
@@ -26,8 +26,8 @@ export function Footer() {
   return (
     <footer className="relative bg-surface-dark text-[var(--text-primary)]">
       <DecorStrip position="footer" />
-      <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)] py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-y-8 gap-x-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)] py-10 max-sm:py-5 sm:px-6 lg:px-8">
+        <div className="grid gap-y-8 gap-x-0 max-sm:gap-y-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-[14px] uppercase tracking-[0.35em] text-gold">
               <div className="relative flex h-10 w-10 items-center justify-center rounded-full">
@@ -41,15 +41,18 @@ export function Footer() {
 
           <div className="space-y-4">
             <h3 className="text-[14px] font-medium uppercase tracking-[0.35em] text-gold">Navegación</h3>
-            <ul className="space-y-3 text-[14px] text-[var(--text-secondary)]">
-              {navLinks.map((link) => (
-                <li key={link.label}>
+            <ul className="text-[14px] text-[var(--text-secondary)] max-sm:grid max-sm:grid-cols-4 max-sm:gap-2 sm:space-y-3">
+              {navLinks.map(({ label, path, Icon }) => (
+                <li key={label} className="min-w-0">
                   <button
                     type="button"
-                    onClick={() => navigate(link.path)}
-                    className="text-left transition font-medium text-[var(--text-secondary)] hover:text-gold"
+                    onClick={() => navigate(path)}
+                    className="text-left font-medium text-[var(--text-secondary)] transition hover:text-gold max-sm:focus-visible:outline-2 max-sm:focus-visible:outline-offset-2 max-sm:focus-visible:outline-gold max-sm:flex max-sm:h-full max-sm:min-h-11 max-sm:w-full max-sm:flex-col max-sm:items-center max-sm:gap-1 max-sm:rounded-[14px] max-sm:p-1 max-sm:text-center"
                   >
-                    {link.label}
+                    <span aria-hidden="true" className="hidden size-11 shrink-0 items-center justify-center rounded-full bg-[var(--bg-tertiary)] max-sm:flex">
+                      <Icon size={22} />
+                    </span>
+                    <span className="max-sm:line-clamp-2 max-sm:text-xs max-sm:leading-tight">{label}</span>
                   </button>
                 </li>
               ))}
@@ -96,7 +99,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-gold pt-6 text-center text-[12px] text-[var(--text-muted)]">
+        <div className="mt-10 border-t border-gold pt-6 max-sm:mt-5 max-sm:pt-3 text-center text-[12px] text-[var(--text-muted)]">
           &copy; 2026 BERSULM. Todos los derechos reservados.
         </div>
       </div>

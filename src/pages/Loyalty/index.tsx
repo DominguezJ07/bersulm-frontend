@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { Award } from 'lucide-react'
@@ -67,8 +68,8 @@ export default function Loyalty() {
     try {
       await useReward(rewardId)
       toast.success(`¡Premio "${rewardName}" usado con éxito!`)
-    } catch {
-      toast.error('No se pudo usar el premio. Intenta de nuevo.')
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'No se pudo usar el premio. Intenta de nuevo.'))
     }
   }
 
@@ -97,9 +98,9 @@ export default function Loyalty() {
   const displayName = authUser?.name || 'Miembro BERSULM'
 
   return (
-    <main className="bg-[var(--bg-primary)] px-6 pb-16 pt-8 text-[var(--text-primary)] sm:px-8 lg:px-10">
+    <main className="bg-[var(--bg-primary)] px-6 pb-16 pt-8 max-sm:pt-5 text-[var(--text-primary)] sm:px-8 lg:px-10">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-8 text-left">
+        <header className="mb-8 max-sm:mb-5 text-left">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--gold-text)]">
             Programa de fidelidad
           </p>
@@ -113,7 +114,7 @@ export default function Loyalty() {
 
         {card && (
           <>
-            <section className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,440px)_1fr] lg:items-stretch">
+            <section className="mt-8 grid gap-6 max-sm:mt-5 max-sm:gap-3 lg:grid-cols-[minmax(0,440px)_1fr] lg:items-stretch">
               <div className="flex flex-col items-center lg:items-start">
                 <LoyaltyMemberCard
                   name={displayName}
@@ -141,7 +142,7 @@ export default function Loyalty() {
         )}
 
         {!card && (
-          <div className="mx-auto mt-8 max-w-lg rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-10 text-center">
+          <div className="mobile-card mx-auto mt-8 max-sm:mt-5 max-w-lg rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-10 text-center">
             <Award size={40} className="mx-auto text-gold" />
             <h2 className="mt-4 text-xl font-semibold text-[var(--text-primary)]">
               Tu tarjeta te está esperando
@@ -152,7 +153,7 @@ export default function Loyalty() {
             <button
               type="button"
               onClick={() => navigate(ROUTES.RESERVAS)}
-              className="mt-6 rounded-full bg-gold px-6 py-3 text-sm font-bold text-on-accent transition hover:brightness-110 active:scale-[0.98]"
+              className="mobile-primary-action mt-6 max-sm:mt-3 rounded-full bg-gold px-6 py-3 text-sm font-bold text-on-accent transition hover:brightness-110 active:scale-[0.98]"
             >
               Reservar ahora
             </button>

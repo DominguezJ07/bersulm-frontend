@@ -1,4 +1,5 @@
 import api from '@/lib/api'
+import type { ApiResponse } from '@/types'
 import type {
   AdminLeagueStandingItem,
   AdminLeagueStandingsResponse,
@@ -110,6 +111,11 @@ export const leagueAdminService = {
   closeSeason: async (season: string, force = false): Promise<AdminSeasonData> => {
     const res = await api.post(`/league/admin/seasons/${season}/close`, { force })
     return res.data?.data ?? res.data
+  },
+
+  reopenSeason: async (season: string): Promise<ApiResponse<AdminSeasonData>> => {
+    const res = await api.post(`/league/admin/seasons/${season}/reopen`)
+    return res.data
   },
 
   recalculateSeason: async (season: string): Promise<{ message?: string }> => {

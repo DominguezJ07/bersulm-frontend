@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Package, Sparkles } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
+import { ProductImage } from '@/components/ProductImage'
 import type { LeagueProduct } from '@/types/league'
 
 interface ProductCardProps {
@@ -7,25 +7,17 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const [imgError, setImgError] = useState(false)
-
   return (
     <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-2 sm:p-4 shadow-sm transition hover:border-gold/40">
       <div className="space-y-3">
         {/* Imagen aspect-square o Placeholder con ícono Package */}
         <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)]">
-          {product.imageUrl && !imgError ? (
-            <img
-              src={product.imageUrl}
-              alt={product.name}
-              onError={() => setImgError(true)}
-              className="h-full w-full max-w-full object-cover transition-transform duration-300 hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-[var(--text-muted)]">
-              <Package size={36} className="text-gold/40 max-sm:size-6" />
-            </div>
-          )}
+          <ProductImage
+            src={product.imageUrl}
+            alt={product.name}
+            className="transition-transform duration-300 hover:scale-105"
+            iconClassName="size-6 text-gold/40 sm:size-9"
+          />
 
           {/* Chip dorado con los puntos */}
           <div className="absolute right-1 top-1 inline-flex max-w-full items-center gap-0.5 whitespace-nowrap sm:right-2.5 sm:top-2.5 sm:gap-1 rounded-xl border border-gold/40 bg-[var(--bg-secondary)]/90 backdrop-blur-xs px-1 py-0.5 text-[10px] sm:px-2.5 sm:py-1 sm:text-xs font-extrabold text-gold shadow-sm">

@@ -1,6 +1,7 @@
-import { Star, MessageSquare } from 'lucide-react'
+import { Star, MessageSquare, Trash2 } from 'lucide-react'
 import type { ClientReviewDetail } from '@/types/adminUsers'
 import { formatShortDate } from '@/lib/dates'
+import { useDeleteReview } from '@/hooks/useReviews'
 
 interface ClientReviewsProps {
   reviews: ClientReviewDetail[]
@@ -22,6 +23,8 @@ const STATUS_CONFIG: Record<string, { label: string; className: string }> = {
 }
 
 export function ClientReviews({ reviews }: ClientReviewsProps) {
+  const { deleteReview, isDeleting } = useDeleteReview()
+
   if (!reviews || reviews.length === 0) {
     return (
       <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-8 text-center text-xs text-[var(--text-muted)] space-y-1.5">
@@ -89,6 +92,15 @@ export function ClientReviews({ reviews }: ClientReviewsProps) {
             <p className="text-xs leading-relaxed text-[var(--text-secondary)] whitespace-pre-wrap">
               {rev.comment ? `"${rev.comment}"` : <em>Sin texto adicional.</em>}
             </p>
+            <button
+              type="button"
+              onClick={() => deleteReview(rev._id)}
+              disabled={isDeleting}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 disabled:opacity-50"
+            >
+              <Trash2 size={13} aria-hidden="true" />
+              Eliminar
+            </button>
           </div>
         )
       })}

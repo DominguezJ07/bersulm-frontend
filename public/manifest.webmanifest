@@ -1,0 +1,9 @@
+{
+  "id": "/",
+  "name": "BERSULM - Barbería Premium",
+  "short_name": "Bersulm",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone"
+}

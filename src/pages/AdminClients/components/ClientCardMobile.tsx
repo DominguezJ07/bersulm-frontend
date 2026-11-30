@@ -34,11 +34,11 @@ export function ClientCardMobile({ client, onSelect }: ClientCardMobileProps) {
           onSelect(id)
         }
       }}
-      className="group relative min-w-0 cursor-pointer rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 shadow-sm transition hover:border-gold/40 focus:border-gold focus:outline-none"
+      className="mobile-card group relative min-w-0 cursor-pointer rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 shadow-sm transition hover:border-gold/40 focus:border-gold focus:outline-none"
     >
       {/* Cabecera: Avatar + Nombre/Email + Estado */}
       <div className="flex min-w-0 items-start justify-between gap-2">
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-3 max-sm:gap-2 min-w-0">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-xs font-bold text-gold ring-1 ring-gold/25 overflow-hidden">
             {getInitials(client.name)}
           </div>
@@ -67,7 +67,7 @@ export function ClientCardMobile({ client, onSelect }: ClientCardMobileProps) {
       </div>
 
       {/* Grid de detalles: Código + Teléfono */}
-      <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-[var(--border-color)] pt-3 text-xs">
+      <div className="mt-3.5 max-sm:mt-2 grid grid-cols-2 gap-2 border-t border-[var(--border-color)] pt-3 text-xs">
         <div>
           <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
             Código

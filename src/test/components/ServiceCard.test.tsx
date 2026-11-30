@@ -5,6 +5,8 @@ import { ServiceCard } from '@/components/services/ServiceCard'
 import type { Service } from '@/types'
 
 const mockNavigate = vi.fn()
+const auth = vi.hoisted(() => ({ isAuthenticated: true }))
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => auth }))
 vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual('react-router-dom')
   return {
@@ -58,6 +60,23 @@ describe('ServiceCard', () => {
         serviceId: 'srv-1',
       },
     })
+  })
+
+  it('sends a guest to login with the selected service', () => {
+    mockNavigate.mockClear()
+    auth.isAuthenticated = false
+
+    try {
+      render(
+        <BrowserRouter>
+          <ServiceCard service={activeService} />
+        </BrowserRouter>
+      )
+      fireEvent.click(screen.getByRole('button', { name: 'Reservar Corte Degradado' }))
+      expect(mockNavigate).toHaveBeenCalledWith('/login?redirect=/reservas&servicio=srv-1')
+    } finally {
+      auth.isAuthenticated = true
+    }
   })
 
   it('handles inactive service: shows inactive badge and disabled button', () => {

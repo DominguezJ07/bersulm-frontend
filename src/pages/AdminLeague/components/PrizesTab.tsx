@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Trophy, Award, Lock, CheckCircle2, RotateCw, AlertTriangle, RefreshCw, Calendar, Sparkles } from 'lucide-react'
+import { Trophy, Award, Lock, LockOpen, CheckCircle2, RotateCw, AlertTriangle, RefreshCw, Calendar, Sparkles } from 'lucide-react'
 import { useLeagueSeason } from '../hooks/useLeagueSeason'
 import type { LeaguePrize } from '@/types/league'
 
@@ -40,6 +40,8 @@ export function PrizesTab({ season }: PrizesTabProps) {
     isUpdatingPrizes,
     closeSeason,
     isClosing,
+    reopenSeason,
+    isReopening,
     recalculateSeason,
     isRecalculating,
   } = useLeagueSeason(season)
@@ -96,12 +98,18 @@ export function PrizesTab({ season }: PrizesTabProps) {
   const handleClose = async (force = false) => {
     const monthName = getMonthName(season)
     const warning = force
-      ? `ATENCIÓN: La temporada aún no ha finalizado. ¿Estás seguro de FORZAR el cierre de ${monthName}? Se congelarán los ganadores de forma permanente.`
-      : `¿Confirmas el cierre de la Liga de ${monthName}? Los ganadores del top 3 quedarán congelados de forma definitiva.`;
+      ? `ATENCIÓN: La temporada aún no ha finalizado. ¿Estás seguro de FORZAR el cierre de ${monthName}? Se congelarán los ganadores.`
+      : `¿Confirmas el cierre de la Liga de ${monthName}? Los ganadores del top 3 quedarán congelados.`;
 
     const ok = window.confirm(warning)
     if (!ok) return
     await closeSeason(force)
+  }
+
+  const handleReopen = () => {
+    if (window.confirm(`¿Deseas reabrir la Liga de ${getMonthName(season)}? Se quitarán los ganadores de este cierre.`)) {
+      reopenSeason()
+    }
   }
 
   const isClosed = seasonData?.status === 'closed'
@@ -169,6 +177,18 @@ export function PrizesTab({ season }: PrizesTabProps) {
               <RefreshCw size={14} className={isRecalculating ? 'animate-spin' : ''} />
               <span>Recalcular ranking</span>
             </button>
+
+            {isClosed && (
+              <button
+                type="button"
+                onClick={handleReopen}
+                disabled={isReopening}
+                className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-bold text-on-accent transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-50"
+              >
+                <LockOpen size={14} aria-hidden="true" />
+                Reabrir liga
+              </button>
+            )}
 
             {!isClosed && isMonthEnded && (
               <button

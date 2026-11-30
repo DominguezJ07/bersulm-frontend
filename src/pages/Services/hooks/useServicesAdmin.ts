@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useCallback } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { servicesService } from '@/services/services.service'
@@ -14,7 +15,7 @@ interface ServiceFormData {
   order: number
 }
 
-export function useServicesAdmin() {
+export function useServicesAdmin(isAdmin: boolean) {
   const queryClient = useQueryClient()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingService, setEditingService] =
@@ -62,9 +63,7 @@ export function useServicesAdmin() {
         invalidateServices()
         closeModal()
       } catch (err: unknown) {
-        const msg =
-          (err as { response?: { data?: { message?: string } } })
-            ?.response?.data?.message || 'Error al guardar el servicio'
+        const msg = getApiErrorMessage(err, 'Error al guardar el servicio')
         toast.error(msg)
       } finally {
         setIsSubmitting(false)
@@ -82,8 +81,8 @@ export function useServicesAdmin() {
         const action = service.isActive ? 'desactivado' : 'activado'
         toast.success(`Servicio ${action} correctamente`)
         invalidateServices()
-      } catch {
-        toast.error('Error al cambiar el estado del servicio')
+      } catch (error) {
+        toast.error(getApiErrorMessage(error, 'Error al cambiar el estado del servicio'))
       } finally {
         setTogglingId(null)
       }
@@ -93,6 +92,7 @@ export function useServicesAdmin() {
 
   const { data: allServicesRaw = [] } = useQuery<Service[]>({
     queryKey: ['services', 'all'],
+    enabled: isAdmin,
     queryFn: async () => {
       const res = await servicesService.getAll()
       const data = res?.data ?? (res as unknown as { services: Service[] }).services

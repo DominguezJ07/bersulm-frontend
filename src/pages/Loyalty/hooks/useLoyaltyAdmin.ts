@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useRef, useCallback } from 'react'
 import toast from 'react-hot-toast'
 import { loyaltyService } from '@/services/loyalty.service'
@@ -72,9 +73,9 @@ export function useLoyaltyAdmin() {
       const raw = response as unknown as Record<string, unknown> | null
       const data = raw?.data ?? response
       setUserCard((data as LoyaltyCard) ?? null)
-    } catch {
+    } catch (error) {
       setUserCard(null)
-      toast.error('Error al obtener la tarjeta del usuario')
+      toast.error(getApiErrorMessage(error, 'Error al obtener la tarjeta del usuario'))
     } finally {
       setUserCardLoading(false)
     }
@@ -92,8 +93,8 @@ export function useLoyaltyAdmin() {
       await loyaltyService.addVisit(selectedUser._id || selectedUser.id || '')
       toast.success('Visita agregada correctamente')
       handleDeselectUser()
-    } catch {
-      toast.error('Error al agregar la visita')
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Error al agregar la visita'))
     } finally {
       setIsAddingVisit(false)
     }

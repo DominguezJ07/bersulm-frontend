@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { ShoppingBag, RotateCw } from 'lucide-react'
 import type { LeagueProduct } from '@/types/league'
 import { ProductCard } from './ProductCard'
@@ -5,14 +6,14 @@ import { ProductCard } from './ProductCard'
 interface ProductGridProps {
   products?: LeagueProduct[]
   isLoading?: boolean
-  isError?: boolean
+  error?: unknown
   onRetry?: () => void
 }
 
 export function ProductGrid({
   products = [],
   isLoading,
-  isError,
+  error,
   onRetry,
 }: ProductGridProps) {
   return (
@@ -50,10 +51,10 @@ export function ProductGrid({
             </div>
           ))}
         </div>
-      ) : isError ? (
+      ) : error ? (
         <div className="rounded-3xl border border-red-500/30 bg-red-500/10 p-6 text-center space-y-2">
-          <p className="text-xs text-red-300">
-            No se pudieron cargar los productos de la tienda.
+          <p role="alert" className="text-xs text-red-300">
+            {getApiErrorMessage(error, 'No se pudieron cargar los productos de la tienda.')}
           </p>
           {onRetry && (
             <button

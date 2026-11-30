@@ -52,7 +52,7 @@ export const adminService = {
   ): Promise<ApiResponse<AdminAppointment>> => {
     const response = await api.patch(
       `/appointments/${appointmentId}/cancel-admin`,
-      { reason: reason || 'Cancelada por administrador' }
+      { cancelReason: reason || 'Cancelada por administrador' }
     )
     return response.data
   },

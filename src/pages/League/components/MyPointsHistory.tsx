@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { History, PlusCircle, MinusCircle, ChevronLeft, ChevronRight, RotateCw } from 'lucide-react'
 import type { LeagueEntriesResponse } from '@/types/league'
 import { formatShortDate } from '@/lib/dates'
@@ -5,7 +6,7 @@ import { formatShortDate } from '@/lib/dates'
 interface MyPointsHistoryProps {
   entriesData?: LeagueEntriesResponse
   isLoading?: boolean
-  isError?: boolean
+  error?: unknown
   onRetry?: () => void
   page: number
   onPageChange: (newPage: number) => void
@@ -14,7 +15,7 @@ interface MyPointsHistoryProps {
 export function MyPointsHistory({
   entriesData,
   isLoading,
-  isError,
+  error,
   onRetry,
   page,
   onPageChange,
@@ -52,10 +53,10 @@ export function MyPointsHistory({
               </div>
             ))}
           </div>
-        ) : isError ? (
+        ) : error ? (
           <div className="p-6 text-center space-y-2">
-            <p className="text-xs text-red-300">
-              No se pudo cargar el historial de movimientos.
+            <p role="alert" className="text-xs text-red-300">
+              {getApiErrorMessage(error, 'No se pudo cargar el historial de movimientos.')}
             </p>
             {onRetry && (
               <button

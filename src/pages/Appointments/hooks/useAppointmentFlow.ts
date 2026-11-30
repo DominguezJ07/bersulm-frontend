@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useAppointmentQuote } from '@/hooks/useAppointmentQuote'
 import { appointmentsService } from '@/services/appointments.service'
 import { formatISODate } from '@/lib/format'
+import { getApiErrorCode, getApiErrorMessage } from '@/lib/apiError'
 import type { Service, TimeSlot, Appointment } from '@/types'
 
 function generateAllSlots(): string[] {
@@ -42,8 +43,11 @@ export function useAppointmentFlow() {
   const [confirmedBooking, setConfirmedBooking] = useState<Appointment | null>(null)
   const [slots, setSlots] = useState<TimeSlot[]>([])
   const [slotsLoading, setSlotsLoading] = useState(false)
+  const [slotsError, setSlotsError] = useState('')
+  const [slotsRevision, setSlotsRevision] = useState(0)
   const [submitting, setSubmitting] = useState(false)
   const [requestError, setRequestError] = useState('')
+  const [bookingLimitReached, setBookingLimitReached] = useState(false)
 
   const { data: services, isLoading: servicesLoading, error: servicesError } = useServices()
   const { data: quote } = useAppointmentQuote(selectedService?._id || selectedService?.id)
@@ -51,8 +55,15 @@ export function useAppointmentFlow() {
   useEffect(() => {
     if (location.state?.selectedService) {
       setSelectedService(location.state.selectedService as Service)
+      return
     }
-  }, [location.state])
+
+    const serviceId = new URLSearchParams(location.search).get('servicio')
+    if (serviceId) {
+      const service = services?.find(({ _id, id }) => (_id || id) === serviceId)
+      if (service) setSelectedService((current) => current ?? service)
+    }
+  }, [location.search, location.state, services])
 
   useEffect(() => {
     if (!selectedDate) {
@@ -63,6 +74,7 @@ export function useAppointmentFlow() {
     let mounted = true
     async function loadSlots() {
       setSlotsLoading(true)
+      setSlotsError('')
       try {
         const date = formatISODate(selectedDate)
         if (!date) return
@@ -83,8 +95,8 @@ export function useAppointmentFlow() {
         }))
 
         setSlots(allSlots)
-      } catch {
-        if (mounted) setRequestError('Error cargando horarios')
+      } catch (error) {
+        if (mounted) setSlotsError(getApiErrorMessage(error, 'Error cargando horarios'))
       } finally {
         if (mounted) setSlotsLoading(false)
       }
@@ -94,12 +106,13 @@ export function useAppointmentFlow() {
     return () => {
       mounted = false
     }
-  }, [selectedDate])
+  }, [selectedDate, slotsRevision])
 
   const handleNext = useCallback(() => {
     if (step === 0 && selectedService) {
       setStep(1)
     } else if (step === 1 && selectedDate && selectedTime) {
+      setRequestError('')
       setStep(2)
     }
   }, [step, selectedService, selectedDate, selectedTime])
@@ -111,6 +124,8 @@ export function useAppointmentFlow() {
       return
     }
     if (step > 0) {
+      setRequestError('')
+      setBookingLimitReached(false)
       setStep(step - 1)
     }
   }, [confirmed, step])
@@ -123,11 +138,14 @@ export function useAppointmentFlow() {
     setSelectedTime('')
     setCalendarMonth(new Date(new Date().getFullYear(), new Date().getMonth(), 1))
     setSlots([])
+    setSlotsError('')
     setRequestError('')
+    setBookingLimitReached(false)
   }, [])
 
   const handleConfirm = useCallback(async () => {
     setRequestError('')
+    setBookingLimitReached(false)
 
     if (!isAuthenticated || !user) {
       navigate('/login', { state: { from: location } })
@@ -145,28 +163,26 @@ export function useAppointmentFlow() {
       setConfirmed(true)
       setConfirmedBooking(result.data ?? null)
     } catch (err: unknown) {
-      const error = err as {
-        response?: {
-          data?: { message?: string; error?: string }
-          status?: number
-        }
-        message?: string
-      }
-      const msg =
-        error?.response?.data?.message ||
-        error?.response?.data?.error ||
-        error?.message ||
-        'Error al crear la reserva'
+      const status = (err as { response?: { status?: number } })?.response?.status
+      const message = getApiErrorMessage(err, 'Error al crear la reserva')
 
-      if (error?.response?.status === 409) {
-        if (/cumpleaños|birthday|descuento/i.test(msg)) {
-          setRequestError(msg)
-          queryClient.invalidateQueries({ queryKey: ['appointment-quote'] })
-        } else {
-          setRequestError('Este horario ya no está disponible')
-        }
+      if (getApiErrorCode(err) === 'ACTIVE_APPOINTMENTS_LIMIT') {
+        setBookingLimitReached(true)
+        setRequestError(message)
+        const queryKey = ['booking-limit']
+        void queryClient.invalidateQueries({ queryKey })
+        void queryClient.prefetchQuery({ queryKey, queryFn: appointmentsService.getBookingLimit })
+      } else if (status === 409 && /cumpleaños|birthday|descuento/i.test(message)) {
+        setRequestError(message)
+        void queryClient.invalidateQueries({ queryKey: ['appointment-quote'] })
+      } else if (status === 409) {
+        setRequestError(getApiErrorMessage(err, 'Esa hora acaba de ocuparse, elige otra.'))
+        setSelectedTime('')
+        setSlots([])
+        setSlotsRevision((revision) => revision + 1)
+        setStep(1)
       } else {
-        setRequestError(msg)
+        setRequestError(message)
       }
     } finally {
       setSubmitting(false)
@@ -200,11 +216,13 @@ export function useAppointmentFlow() {
     confirmedBooking,
     slots,
     slotsLoading,
+    slotsError,
     services: (services ?? []) as Service[],
     servicesLoading,
     servicesError,
     submitting,
     requestError,
+    bookingLimitReached,
     canContinueStep1,
     canContinueStep2,
     isAuthenticated,

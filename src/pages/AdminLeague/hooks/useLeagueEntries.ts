@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useEffect } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
@@ -44,9 +45,7 @@ export function useLeagueEntries(season: string, userId?: string) {
       invalidate()
     },
     onError: (err: unknown) => {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message || 'Error al revertir movimiento'
+      const msg = getApiErrorMessage(err, 'Error al revertir movimiento')
       toast.error(msg)
     },
   })

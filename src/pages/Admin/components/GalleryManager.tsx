@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useRef } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
@@ -125,10 +126,7 @@ export function GalleryManager() {
       refetch()
       queryClient.invalidateQueries({ queryKey: ['gallery'] })
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })
-          ?.response?.data?.message
-        || 'Error al añadir la foto'
+      const msg = getApiErrorMessage(err, 'Error al añadir la foto')
       toast.error(msg)
     } finally {
       setIsSubmitting(false)
@@ -143,8 +141,8 @@ export function GalleryManager() {
       toast.success('Foto eliminada')
       refetch()
       queryClient.invalidateQueries({ queryKey: ['gallery'] })
-    } catch {
-      toast.error('Error al eliminar la foto')
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Error al eliminar la foto'))
     } finally {
       setDeletingId(null)
     }

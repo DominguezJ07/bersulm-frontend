@@ -9,6 +9,13 @@ import type {
 } from '@/types'
 
 export const appointmentsService = {
+  getBookingLimit: async (): Promise<{ active: number; max: number; canBook: boolean }> => {
+    const response = await api.get<ApiResponse<{ active: number; max: number; canBook: boolean }>>(
+      '/appointments/me/booking-limit',
+    )
+    return response.data.data
+  },
+
   getAppointments: async (params?: {
     page?: number
     limit?: number

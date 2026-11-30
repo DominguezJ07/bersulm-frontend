@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from '@/lib/apiError'
 import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -101,8 +102,8 @@ function GalleryManagerInline({
       await api.delete(`/gallery/${id}`)
       toast.success('Foto eliminada')
       await queryClient.invalidateQueries({ queryKey: ['gallery'] })
-    } catch {
-      toast.error('Error al eliminar')
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Error al eliminar'))
     } finally {
       setDeletingId(null)
     }
@@ -125,8 +126,8 @@ function GalleryManagerInline({
       toast.success('Foto actualizada')
       setEditingItem(null)
       await queryClient.invalidateQueries({ queryKey: ['gallery'] })
-    } catch {
-      toast.error('Error al actualizar')
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Error al actualizar'))
     } finally {
       setIsSaving(false)
     }
@@ -500,10 +501,7 @@ export default function Home() {
       setGalleryCategory('cortes')
       await queryClient.invalidateQueries({ queryKey: ['gallery'] })
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })
-          ?.response?.data?.message
-        || 'Error al añadir la foto'
+      const msg = getApiErrorMessage(err, 'Error al añadir la foto')
       toast.error(msg)
     } finally {
       setIsUploading(false)

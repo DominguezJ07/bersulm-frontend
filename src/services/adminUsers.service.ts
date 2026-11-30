@@ -6,6 +6,7 @@ import type {
   AdminClientsSummary,
   AdminUserStatusUpdateResponse,
   BackfillCodesResponse,
+  Birthday,
 } from '@/types/adminUsers'
 
 export const adminUsersService = {
@@ -29,6 +30,11 @@ export const adminUsersService = {
 
   setStatus: async (id: string, isActive: boolean): Promise<AdminUserStatusUpdateResponse> => {
     const res = await api.patch(`/auth/admin/users/${id}/status`, { isActive })
+    return res.data.data
+  },
+
+  setBirthday: async (id: string, birthday: Birthday) => {
+    const res = await api.patch(`/auth/admin/users/${id}/birthday`, { birthday })
     return res.data.data
   },
 

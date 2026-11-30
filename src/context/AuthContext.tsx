@@ -161,14 +161,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const userId = userData._id || userData.id || ''
       const { connectSocket } = await import('@/lib/socket')
       connectSocket(tokenValue, userId)
-
-      try {
-        const { requestFcmToken } = await import('@/lib/firebase')
-        const fcmToken = await requestFcmToken()
-        if (fcmToken) {
-          await authService.sendFcmToken(fcmToken)
-        }
-      } catch { /* FCM not critical */ }
     } finally {
       setIsLoading(false)
     }
@@ -208,24 +200,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           })
         }
       }
-    } catch (err: unknown) {
-      const apiError = err as {
-        response?: {
-          data?: {
-            message?: string
-            error?: string
-            errors?: string[]
-          }
-        }
-        message?: string
-      }
-      const msg =
-        apiError?.response?.data?.message ||
-        apiError?.response?.data?.error ||
-        apiError?.response?.data?.errors?.[0] ||
-        apiError?.message ||
-        'Error al conectar con el servidor'
-      throw new Error(msg)
     } finally {
       setIsLoading(false)
     }

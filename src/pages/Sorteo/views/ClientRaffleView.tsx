@@ -5,7 +5,6 @@ import {
   SorteoCountdown,
   LatestWinnerCard,
   RaffleHistoryList,
-  WinnerModal,
 } from '../components'
 
 const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000
@@ -18,7 +17,6 @@ export function ClientRaffleView() {
     history,
     latestResult,
     celebration,
-    clearCelebration,
     isLoading,
   } = useClientRaffle()
 
@@ -29,10 +27,24 @@ export function ClientRaffleView() {
     return Date.now() - spunTime <= FORTY_EIGHT_HOURS_MS
   }, [latestResult?.spunAt])
 
+  const winner = celebration
+    ? { ...(latestResult?.raffleId === celebration.raffleId ? latestResult : undefined), ...celebration }
+    : latestResult
+  const showWinnerFirst = Boolean(celebration) || isWithin48h
+  const winnerCard = winner && (
+    <LatestWinnerCard
+      key={winner.raffleId}
+      prizeName={winner.prizeName}
+      winnerDisplayName={winner.winnerDisplayName}
+      spunAt={winner.spunAt}
+      prizeImage={winner.prizeImage}
+    />
+  )
+
   const isReady = Boolean(next?.source === 'raffle' && secondsLeft <= 0)
 
   return (
-    <main className="bg-[var(--bg-primary)] px-6 pt-8 pb-24 text-[var(--text-primary)] sm:px-8 lg:px-10">
+    <main className="bg-[var(--bg-primary)] px-6 pt-8 pb-24 max-sm:pt-5 text-[var(--text-primary)] sm:px-8 lg:px-10">
       <Helmet>
         <title>Sorteo | BERSULM</title>
         <meta
@@ -41,7 +53,7 @@ export function ClientRaffleView() {
         />
       </Helmet>
 
-      <header className="mb-8 space-y-3">
+      <header className="mb-8 space-y-3 max-sm:mb-5">
         <p className="text-sm uppercase tracking-[0.35em] text-gold">
           Sorteo mensual
         </p>
@@ -53,16 +65,8 @@ export function ClientRaffleView() {
         </p>
       </header>
 
-      <div className="space-y-8">
-        {/* (1) Si latestResult y su spunAt es de las últimas 48 h → LatestWinnerCard arriba */}
-        {latestResult && isWithin48h && (
-          <LatestWinnerCard
-            prizeName={latestResult.prizeName}
-            winnerDisplayName={latestResult.winnerDisplayName}
-            spunAt={latestResult.spunAt}
-            prizeImage={latestResult.prizeImage}
-          />
-        )}
+      <div className="space-y-8 max-sm:space-y-5">
+        {showWinnerFirst && winnerCard}
 
         {/* (2) SorteoCountdown */}
         {isLoading && !next ? (
@@ -79,27 +83,12 @@ export function ClientRaffleView() {
           />
         ) : null}
 
-        {/* (3) Si latestResult existe pero tiene más de 48 h → LatestWinnerCard debajo del contador */}
-        {latestResult && !isWithin48h && (
-          <LatestWinnerCard
-            prizeName={latestResult.prizeName}
-            winnerDisplayName={latestResult.winnerDisplayName}
-            spunAt={latestResult.spunAt}
-            prizeImage={latestResult.prizeImage}
-          />
-        )}
+        {!showWinnerFirst && winnerCard}
 
         {/* (4) RaffleHistoryList */}
         <RaffleHistoryList history={history} isLoading={isLoading} />
       </div>
 
-      {/* Modal de celebración cuando llega el socket raffle:winner */}
-      <WinnerModal
-        isOpen={Boolean(celebration)}
-        winnerName={celebration?.winnerDisplayName ?? null}
-        prizeName={celebration?.prizeName ?? null}
-        onClose={clearCelebration}
-      />
     </main>
   )
 }

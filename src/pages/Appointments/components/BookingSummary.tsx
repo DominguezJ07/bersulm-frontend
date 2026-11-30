@@ -12,6 +12,7 @@ export interface BookingSummaryProps {
   requestError: string
   onBack: () => void
   onConfirm: () => void
+  onViewAppointments?: () => void
 }
 
 function formatServicePrice(service: Service | null): string {
@@ -45,6 +46,7 @@ export function BookingSummary({
   requestError,
   onBack,
   onConfirm,
+  onViewAppointments,
 }: BookingSummaryProps) {
   const hasDiscount = Boolean(quote && quote.discountPercent > 0)
   const finalPrice = hasDiscount ? quote?.finalPrice : selectedService?.price
@@ -62,10 +64,10 @@ export function BookingSummary({
     hasDiscount && quote ? quote.originalPrice - quote.finalPrice : 0
 
   return (
-    <section className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)]">
+    <section className="mx-auto max-w-4xl overflow-hidden rounded-3xl max-sm:rounded-[14px] border border-[var(--border-color)] bg-[var(--bg-secondary)]">
       <div className="grid min-w-0 md:grid-cols-[minmax(0,1fr)_320px]">
         {/* IZQUIERDA */}
-        <div className="min-w-0 p-4 sm:p-8">
+        <div className="min-w-0 p-4 max-sm:p-3 sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
             Resumen
           </p>
@@ -73,9 +75,9 @@ export function BookingSummary({
             Revisa y confirma
           </h2>
 
-          <dl className="mt-6 divide-y divide-[var(--border-color)]">
+          <dl className="mt-6 max-sm:mt-3 divide-y divide-[var(--border-color)]">
             {/* 1. Servicio */}
-            <div className="flex items-center gap-4 py-4">
+            <div className="flex items-center gap-4 py-4 max-sm:gap-3 max-sm:py-2">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
                 <ServiceIcon size={20} aria-hidden="true" />
               </div>
@@ -90,7 +92,7 @@ export function BookingSummary({
             </div>
 
             {/* 2. Fecha */}
-            <div className="flex items-center gap-4 py-4">
+            <div className="flex items-center gap-4 py-4 max-sm:gap-3 max-sm:py-2">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
                 <CalendarDays size={20} aria-hidden="true" />
               </div>
@@ -105,7 +107,7 @@ export function BookingSummary({
             </div>
 
             {/* 3. Hora */}
-            <div className="flex items-center gap-4 py-4">
+            <div className="flex items-center gap-4 py-4 max-sm:gap-3 max-sm:py-2">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
                 <Clock size={20} aria-hidden="true" />
               </div>
@@ -120,7 +122,7 @@ export function BookingSummary({
             </div>
 
             {/* 4. Duración */}
-            <div className="flex items-center gap-4 py-4">
+            <div className="flex items-center gap-4 py-4 max-sm:gap-3 max-sm:py-2">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
                 <Timer size={20} aria-hidden="true" />
               </div>
@@ -137,7 +139,7 @@ export function BookingSummary({
         </div>
 
         {/* DERECHA */}
-        <div className="flex min-w-0 flex-col border-t border-dashed border-[var(--border-color)] bg-[var(--bg-tertiary)] p-6 sm:p-8 md:border-t-0 md:border-l">
+        <div className="flex min-w-0 flex-col border-t border-dashed border-[var(--border-color)] bg-[var(--bg-tertiary)] p-6 max-sm:p-3 sm:p-8 md:border-t-0 md:border-l">
           <div className="space-y-3">
             <div className="flex justify-between text-sm">
               <span className="text-[var(--text-secondary)]">Subtotal</span>
@@ -175,7 +177,16 @@ export function BookingSummary({
 
           {requestError && (
             <div className="mt-4 rounded-xl bg-red-500/10 p-3 text-sm text-red-400">
-              {requestError}
+              <p role="alert">{requestError}</p>
+              {onViewAppointments && (
+                <button
+                  type="button"
+                  onClick={onViewAppointments}
+                  className="mt-2 rounded-full border border-[var(--border-color)] px-4 py-2 font-semibold text-[var(--text-primary)] hover:border-gold focus-visible:outline-2 focus-visible:outline-gold"
+                >
+                  Ver mis citas
+                </button>
+              )}
             </div>
           )}
 

@@ -14,7 +14,7 @@ interface FaqSectionProps {
 
 export function FaqSection({ faqs, openIndex, onToggle }: FaqSectionProps) {
   return (
-    <section className="bg-[var(--bg-secondary)]/40 py-24">
+    <section className="bg-[var(--bg-secondary)]/40 py-24 max-sm:py-2.5">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--page-px)]">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           {/* Izquierda */}

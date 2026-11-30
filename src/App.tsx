@@ -10,7 +10,7 @@ import { PrivateRoute } from './components/routes'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { AppointmentNotifications } from './components/AppointmentNotifications'
 import { BirthdayGreetingModal } from './components/BirthdayGreetingModal'
-import { onForegroundMessage } from './lib/firebase'
+import { onForegroundMessage, registerFirebaseWorker } from './lib/firebase'
 
 const Home = lazy(() => import('./pages/Home'))
 const Services = lazy(() => import('./pages/Services'))
@@ -36,6 +36,7 @@ function PageLoader() {
 
 function App() {
   useEffect(() => {
+    void registerFirebaseWorker()
     const unsubscribe = onForegroundMessage(({ title, body }) => {
       if (title || body) {
         toast(body || title || 'Nueva notificación', {

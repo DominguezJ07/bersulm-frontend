@@ -37,17 +37,17 @@ export function ProfileHeader({
   }
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)]">
+    <section className="overflow-hidden rounded-3xl max-sm:rounded-[14px] border border-[var(--border-color)] bg-[var(--bg-secondary)]">
       {/* Portada */}
       <div
         aria-hidden
-        className="h-24 bg-[radial-gradient(circle_at_20%_0%,var(--accent-glow),transparent_60%),linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary))]"
+        className="h-24 max-sm:h-16 bg-[radial-gradient(circle_at_20%_0%,var(--accent-glow),transparent_60%),linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary))]"
       />
 
       {/* Cuerpo */}
-      <div className="px-6 pb-6">
+      <div className="px-6 pb-6 max-sm:px-3 max-sm:pb-3">
         {/* Avatar */}
-        <div className="-mt-12 relative h-24 w-24">
+        <div className="-mt-12 relative h-24 w-24 max-sm:-mt-8 max-sm:size-16">
           <div className="h-full w-full overflow-hidden rounded-full ring-4 ring-[var(--bg-secondary)] bg-gold/15">
             {avatarUrl ? (
               <img
@@ -145,7 +145,7 @@ export function ProfileHeader({
         <button
           type="button"
           onClick={onEdit}
-          className="mt-5 w-full rounded-full border border-[var(--border-color)] py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-gold hover:text-gold"
+          className="mobile-secondary-action mt-5 w-full rounded-full border border-[var(--border-color)] py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-gold hover:text-gold"
         >
           Editar perfil
         </button>

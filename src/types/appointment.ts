@@ -9,6 +9,7 @@ export interface Appointment {
   discountPercent?: number
   discountReason?: 'birthday' | null
   notes?: string
+  cancelReason?: string
   status?: 'pending' | 'confirmed' | 'cancelled' | 'completed'
   service?: { _id: string; name: string; category?: string; durationMin?: number } | null
 }

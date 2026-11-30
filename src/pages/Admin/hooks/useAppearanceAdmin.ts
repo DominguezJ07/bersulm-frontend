@@ -1,13 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
+import { getApiErrorMessage } from '@/lib/apiError'
 import { appearanceService } from '@/services/appearance.service'
 import { useSeasonTheme } from '@/context/SeasonThemeContext'
 import type { ActivateThemePayload, CreateSchedulePayload } from '@/types/appearance'
-
-function getErrorMessage(error: unknown, fallback: string): string {
-  const err = error as { response?: { data?: { message?: string } }; message?: string }
-  return err?.response?.data?.message || err?.message || fallback
-}
 
 export function useAppearanceAdmin() {
   const queryClient = useQueryClient()
@@ -45,7 +41,7 @@ export function useAppearanceAdmin() {
       toast.success(`Tema ${data.name || ''} activado correctamente`)
     },
     onError: (err) => {
-      toast.error(getErrorMessage(err, 'Error al activar el tema'))
+      toast.error(getApiErrorMessage(err, 'Error al activar el tema'))
     },
   })
 
@@ -56,7 +52,7 @@ export function useAppearanceAdmin() {
       toast.success('Se restableció la apariencia automática')
     },
     onError: (err) => {
-      toast.error(getErrorMessage(err, 'Error al restablecer apariencia'))
+      toast.error(getApiErrorMessage(err, 'Error al restablecer apariencia'))
     },
   })
 
@@ -67,7 +63,7 @@ export function useAppearanceAdmin() {
       toast.success('Tema programado exitosamente')
     },
     onError: (err) => {
-      toast.error(getErrorMessage(err, 'Error al programar el tema'))
+      toast.error(getApiErrorMessage(err, 'Error al programar el tema'))
     },
   })
 
@@ -78,7 +74,7 @@ export function useAppearanceAdmin() {
       toast.success(`Se programaron ${data.created} temas (${data.skipped} ya existían)`)
     },
     onError: (err) => {
-      toast.error(getErrorMessage(err, 'Error al cargar calendario sugerido'))
+      toast.error(getApiErrorMessage(err, 'Error al cargar calendario sugerido'))
     },
   })
 
@@ -89,7 +85,7 @@ export function useAppearanceAdmin() {
       toast.success('Programación eliminada')
     },
     onError: (err) => {
-      toast.error(getErrorMessage(err, 'Error al eliminar la programación'))
+      toast.error(getApiErrorMessage(err, 'Error al eliminar la programación'))
     },
   })
 

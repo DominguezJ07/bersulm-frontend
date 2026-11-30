@@ -1,4 +1,5 @@
 import { Scissors, AlertCircle } from 'lucide-react'
+import { getApiErrorMessage } from '@/lib/apiError'
 import type { Service } from '@/types'
 import { ServiceCard } from './ServiceCard'
 import { ServiceCardSkeleton } from './ServiceCardSkeleton'
@@ -54,7 +55,7 @@ export function ServicesGrid({
           Ocurrió un error al cargar los servicios
         </h3>
         <p className="mt-1 max-w-md text-xs sm:text-sm text-[var(--text-secondary)]">
-          Por favor, verifica tu conexión o intenta recargar la página en unos momentos.
+          {getApiErrorMessage(error, 'Por favor, verifica tu conexión o intenta recargar la página en unos momentos.')}
         </p>
       </div>
     )
